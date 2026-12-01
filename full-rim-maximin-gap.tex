@@ -1,0 +1,490 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=28mm,right=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A strict gap between full-rim maximin and least-extremal webs in smooth AdS3 matter},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfsubject={Covariant geodesic webs in a spacetime with matter}}
+\pagestyle{plain}
+\setlength{\headheight}{15pt}\setlength{\emergencystretch}{1.7em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Lren}{L_{\mathrm{ren}}}
+\newcommand{\Mfull}{M_{\mathrm{full,ren}}}
+\newcommand{\Wext}{W_{\mathrm{ext,ren}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\ttdefault}{\rmdefault}
+\begin{document}\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A strict gap between full-rim maximin and least-extremal webs in smooth AdS$_3$ matter\par}
+\vspace{1em}
+\texttt{admin@cosmosgeek.org}\qquad\texttt{b321014@iiit-bh.ac.in}\\[.6em]
+{\small 2 December 2026}
+\end{center}
+\begin{abstract}
+A covariant three-way partition can be assigned a geometric cost by maximizing the minimum separating length over spatial slices, or by minimizing the length among spacetime-stationary separating networks. For binary holographic surfaces, restricted maximin agrees with the least-extremal prescription under its established hypotheses. We construct smooth, one-boundary, asymptotically anti-de Sitter matter geometries in three dimensions where the corresponding three-way values differ. The entire boundary Cauchy circle is fixed. In a common renormalization scheme the maximin value is zero, whereas the infimum over all regular admissible stationary webs lies between positive multiples of the square of a small deformation parameter. A regular tripod attains the latter infimum. The matter obeys null convergence and has a smooth conserved effective Einstein stress tensor. All three selected binary HRT-plus-divider budgets remain strictly larger than the stationary-web value. The example therefore separates two geometric prescriptions without violating the proposed tripartite signal inequality. Its mechanism is a family of calibrated spatial tripods whose average cancels a temporal forcing that each individual tripod detects. We distinguish this full-rim result from the untested anchor-only maximin prescription and from a boundary-theory counterexample.
+\end{abstract}
+
+\section{Question, result, and relation to existing work}\label{sec:intro}
+On a spatial disk colored by three boundary arcs, the least separating network is a natural three-way analogue of a minimal binary cut. In a Lorentzian spacetime, however, one must also choose how to handle time. Two operations that agree for suitable binary extremal surfaces need not agree for networks with free junctions. One can first minimize on each slice and then maximize over slices. Alternatively one can require every edge and junction to be stationary in spacetime and then take the least value among the resulting admissible networks. The distinction concerns the order and domain of optimization, rather than the familiar possibility of several stationary saddles.
+
+For binary surfaces, Wall's maximin construction establishes the connection with the Hubeny--Rangamani--Takayanagi (HRT) extremal-surface prescription and proves covariant entropy inequalities \cite{wall}. Marolf, Wall and Wang fix a complete boundary Cauchy slice in their restricted construction and prove agreement with HRT when the stated regularity and stability conditions hold \cite{mww}. Gadde, Krishna and Sharma propose the least-extremal soap-film prescription for covariant multi-entropy and conjecture agreement with a maximin prescription \cite[Sec.~IV.A]{gks}. Their statement refers to Wall's prescription without specifying the full-rim restriction used here. Our theorem concerns that restriction explicitly. We do not infer a failure of an anchor-only prescription.
+
+The construction below supplies an asymptotic matter example, a lower bound for \emph{every} regular stationary competitor, and a genuine stationary minimizer. It is independent of the separate direct signal comparison for moving partitions of the global vacuum disk. A smooth change of coordinates in vacuum, or a formula for one unequal-time tripod, cannot produce the matter geometry or the separation of the two selectors proved here.
+
+The physical signal inequality that motivated the construction is
+\begin{equation}
+ S_3(A{:}B{:}C)\le S(C)+\tfrac12 S_R(A{:}B).
+ \label{eq:signal}
+\end{equation}
+Here $S_3$ denotes tripartite replica multi-entropy and $S_R$ reflected entropy. The static geometric signal comparison is known \cite{signal}. Our example satisfies the corresponding least-extremal geometric comparison strictly for each distinguished party. It rules out a particular unrestricted transfer between two web values as a way to prove that comparison. The interpretation in terms of boundary entropies requires further dictionaries and a physical bulk state, as discussed in Section~\ref{sec:scope}.
+
+\subsection{Conventions and competing classes}\label{sec:classes}
+We use signature $(-,+,+)$ and set the asymptotic AdS radius to one. The spacetime is $\mathbb R_t\times S$, where $S$ is a smooth open disk. Outside a compact set its metric will be static, with
+\begin{equation}
+ h=\dd r^2+\sinh^2r\,\dd\theta^2,
+ \qquad g=-N(r)^2\dd t^2+h,
+ \qquad N(r)=a_0\cosh r+b_0\sinh r,
+ \label{eq:end}
+\end{equation}
+where $a_0+b_0>0$, $b_0\ge0$, and $N>0$ on this end. The conformal boundary is an ordinary timelike cylinder. There are no branes, orbifold points, additional boundaries, or winding sectors. We prescribe its entire circle $t=0$, with three marks at angles $0,2\pi/3,4\pi/3$, and label the intervening arcs $A,B,C$.
+
+An admissible section is a complete achronal graph $t=f(x)$ over $S$ with this full boundary trace. Acausal means that no two distinct points are causally related. We allow weak achronal graphs in the slice optimization, using the nonnegative induced length density, and require a regular stationary web to have an acausal carrying section. The explicit stationary competitors constructed below have uniformly spacelike Lipschitz carrying sections. Finite partitions on a graph are embedded, rectifiable finite networks with chambers labeled $A,B,C$ and the prescribed traces. An interface is counted once. Allowing finite-perimeter partitions gives the same maximin value by the recovery described below.
+
+A \emph{regular stationary web} is a proper embedded finite geodesic network with three ordinary ideal ends, one at each transition. Every edge is spacelike. After suppressing degree-two subdivisions, its free vertices obey unit-tension balance
+\begin{equation}
+                \sum_{e\ni v}U_{e,v}=0,
+ \label{eq:balance}
+\end{equation}
+where $U_{e,v}$ is the outgoing physical unit tangent. It separates the labels on an acausal full-rim section. We allow any finite number of vertices, redundant bounded chambers and closed components in the competing class. Thus a lower bound proved below is not restricted to tripods or a selected topology. An ordinary end is a single outgoing geodesic tail in the static exterior, with finite conserved temporal and angular momenta, $t=O(e^{-2r})$, $\theta-\theta_i=O(e^{-2r})$, and the corresponding differentiated estimates. These estimates follow from the exterior equations given in Section~\ref{sec:existence}. Nonregular infinite networks and extra ideal ends are outside this declared class.
+
+Fix the defining function $z=e^{-r}$. If a curve or network $K$ has $n_K$ ordinary ends, its finite part is
+\begin{equation}
+ \Lren(K)=\lim_{R\to\infty}\bigl(|K\cap\{r\le R\}|-n_K R\bigr).
+ \label{eq:ren}
+\end{equation}
+For the web selector set
+\begin{equation}
+                     \Wext=\inf_W\Lren(W).
+ \label{eq:wext}
+\end{equation}
+The finite part is taken separately for each fixed stationary web before this infimum. We make no interchange of an infimum with a cutoff limit.
+
+For the slice selector, truncate the disk at $r=R$, prescribe the full finite rim $t=0$, and let $m_R(f)$ be the infimum of three-color separating length on that graph with the three radial marks as terminals. Define
+\begin{equation}
+ M_R=\sup_f m_R(f),\qquad
+ \Mfull=\lim_{R\to\infty}(M_R-3R).
+ \label{eq:mfull}
+\end{equation}
+The proof establishes this limit by upper and lower estimates uniform over all test graphs. We make no assertion that every asymptotic graph has a renormalized minimum, or that taking a finite part on each such graph commutes with the supremum and infimum. The cutoff definition \eqref{eq:mfull} is the maximin selector used throughout.
+
+For a distinguished party, write $G$ for the selected least binary extremal chord separating that party from the other two. Write $e$ for the least regular extremal relative divider in the appropriate side of $G$, with one ideal end at the remaining mark, a free orthogonal foot on $G$, and the required wedge homology. We verify selection and admissibility in Section~\ref{sec:binary}. The common-scheme budget is
+\begin{equation}
+                         B_C=\Lren(G)+\Lren(e).
+ \label{eq:budget}
+\end{equation}
+The union has three ends, exactly as a separating web.
+
+\begin{theorem}\label{thm:main}
+There is a smooth one-parameter family $g_\eta$ on the ordinary one-boundary disk spacetime just specified, with smooth conserved effective Einstein stress tensor and
+$\Ric_{g_\eta}(k,k)\ge0$ for every null $k$, such that for some constants $c,C,\eta_0>0$ and every $0<|\eta|<\eta_0$,
+\begin{equation}
+       \Mfull=0,
+       \qquad c\eta^2\le\Wext\le C\eta^2
+                 <\min\{B_A,B_B,B_C\}.
+ \label{eq:gap}
+\end{equation}
+A regular tripod attains $\Wext$. Each binary budget is selected in its actual wedge and satisfies
+\begin{equation}
+               B_j=\tfrac12\log(27/16)+o(1)
+                       \quad(\eta\to0).
+ \label{eq:binarylimit}
+\end{equation}
+All finite parts use \eqref{eq:ren}. The geometries are time dependent for $\eta\ne0$, have a smooth ordinary AdS end, and obey null convergence globally after the temporal extension constructed below. No microscopic matter model or boundary CFT dual is asserted.
+\end{theorem}
+
+\paragraph{Proof roadmap.}
+First construct a spatial metric with a two-dimensional family of exactly minimizing calibrated tripods. A positive static lapse supplies a strict null-curvature margin where a deformation will be supported. Choose a tensor forcing whose average over these tripods cancels pointwise. This makes every slice admit a cut with renormalized cost at most zero. Conversely, every stationary web maximizes time on its own projection. A low-cost projection must be close to one of the calibrated tripods, and a localized time variation detects a definite forcing on one of its arms. That gives a uniform positive quadratic lower bound. An ideal-end shooting construction and a compact spatial minimization produce a stationary tripod at quadratic cost. We then verify all binary selections and prove attainment of the stationary infimum. No step transfers a maximin upper bound to a stationary web.
+
+\section{A calibrated family of spatial tripods}\label{sec:lens}
+Let $h_{\rm hyp}$ be the curvature $-1$ metric on $\mathbb H^2$, with exponential coordinates $x$ centered at $o$ and $r=|x|$. Let $v_1,v_2,v_3$ be Euclidean unit vectors at mutual angles $120^\circ$, and put $a_i=v_i\cdot x$. Let $P_i$ be the forward ideal endpoint in direction $v_i$. The increasing hyperbolic Busemann functions are
+\begin{equation}
+ u_i(x)=-\log\left(\cosh r-\frac{a_i}{r}\sinh r\right).
+ \label{eq:busemann}
+\end{equation}
+The expression is smooth at $r=0$. They satisfy
+\begin{equation}
+ |\dd u_i|_{h_{\rm hyp}}=1,\qquad
+ \nabla^2u_i=-h_{\rm hyp}+\dd u_i\otimes\dd u_i,
+ \qquad u_i\le a_i.
+ \label{eq:busemann-properties}
+\end{equation}
+For the last inequality, restrict to the radial geodesic from $o$ and integrate the nonpositive second derivative. Equality away from $o$ requires that radial geodesic to be the complete line $\mathbb Rv_i$.
+
+Choose a small fixed $R_0>0$ and the equilateral triangle
+\begin{equation}
+          D=\{x:a_i(x)\le R_0,\ i=1,2,3\}.
+ \label{eq:triangle}
+\end{equation}
+Choose $L>5$ fixed, and a smooth cutoff $\sigma$ that is zero on $D$, positive outside $D$, and one for $r\ge L R_0$. Flat positive functions of the violated defining inequalities, followed by a smooth saturation, give such a cutoff. Its first two derivatives are $O(R_0^{-1})$ and $O(R_0^{-2})$. Set
+\begin{equation}
+                 \beta_i=(1-\sigma)a_i+\sigma u_i.
+ \label{eq:beta}
+\end{equation}
+Then $\sum_i\beta_i=0$ on $D$ and is strictly negative outside $D$. Moreover it tends to $-\infty$ uniformly at infinity. Near any one marked direction at most one $u_i$ can be $r+O(1)$, while the other two are $-r+O(1)$. Away from these directions all three decrease.
+
+\begin{lemma}\label{lem:spatial}
+For $R_0$ sufficiently small, there is a complete smooth metric $h$, Euclidean on $D$ and equal to $h_{\rm hyp}$ off a compact set, for which all three functions $\beta_i$ are global unit eikonals,
+\begin{equation}                 |\dd\beta_i|_h=1.\label{eq:eikonal}\end{equation}
+For every $p\in D$, the three forward gradient rays of $\beta_i$ form an embedded tripod from $p$ to $P_1,P_2,P_3$, with renormalized total length zero. Every regular spatial three-color partition has renormalized length at least zero.
+\end{lemma}
+\begin{proof}
+In the interpolation ball solve for the symmetric contravariant form $Q$ from the three linear equations
+\begin{equation}       Q(\dd\beta_i,\dd\beta_i)=1,\qquad i=1,2,3.\label{eq:Q}\end{equation}
+The three dyads $v_i\otimes v_i$ form a basis of symmetric $2\times2$ matrices. Their trace and trace-free coordinates are proportional to $(1,\cos2\theta_i,\sin2\theta_i)$. On this ball, $u_i-a_i=O(R_0^2)$ and $\dd u_i-\dd a_i=O(R_0)$. Thus $\dd\beta_i=v_i+O(R_0)$, their first derivatives are bounded, and \eqref{eq:Q} has a uniformly invertible coefficient matrix. Its solution is $Q=I+O(R_0)$ with bounded first derivative. It is positive definite for small $R_0$. Set $h=Q^{-1}$. On $D$ this is Euclidean. Where $\sigma=1$ within the ball, $h_{\rm hyp}^{-1}$ solves the same system, so this metric glues smoothly to $h_{\rm hyp}$. No inversion is attempted far down the end.
+
+The gradient of a smooth unit eikonal has geodesic integral curves: differentiating $|\nabla\beta_i|^2=1$ gives $\nabla_{\nabla\beta_i}\nabla\beta_i=0$. Along a forward ray $\beta_i$ increases at unit speed. Completeness and this increase force escape from every compact set. On the hyperbolic exterior it is a Busemann gradient ray and has forward endpoint $P_i$. On $D$ it is the straight ray $p+s v_i$ until exit. At radial depth $R$, its angle differs from $P_i$ by $O(e^{-2R})$ and $\beta_i=R+o(1)$. Its finite part from $p$ is therefore $-\beta_i(p)$.
+
+For any connected drawing joining three finite points $q_i$ on these rays, extract a tree with three leaves and a hub $y$, allowing one arm to have zero length. Orient its arms toward the $q_i$. Calibration gives
+\begin{equation}
+ L_h(T)\ge\sum_i\bigl(\beta_i(q_i)-\beta_i(y)\bigr)
+                   \ge\sum_i\beta_i(q_i).
+ \label{eq:calibration}
+\end{equation}
+The three rays from $p\in D$ realize equality. Each is simple. A second intersection between two arms would create a positive detour or duplicate segment that can be removed while retaining a connected drawing through all three $q_i$, contradicting \eqref{eq:calibration}. Hence their union is embedded.
+
+Every three-color separating network contains a connected component joining all three transitions. One way to see this is to assign three distinct labels in $\mathbb Z_2^2$ to the chambers. The three boundary jumps are the three distinct nonzero elements. The sum of incident jumps at each internal vertex is zero. Consequently each component has zero total terminal jump, and no proper nonempty subset of these three jumps sums to zero. The spanning component contains a three-terminal subtree; other edges have nonnegative spatial length. Letting the endpoints go to infinity in \eqref{eq:calibration} gives the lower bound zero, attained by the calibrated family. The same argument on the finite radial disk has exact values $\beta_i(q_i)=R$ at the three radial marks.
+\end{proof}
+
+The Euclidean core is essential to the construction: it gives a continuum of spatial minima. We do not claim that this degeneracy is generic. The smoothing in \eqref{eq:Q} makes the construction ordinary and nonsingular even at the corners of $D$; all cutoff derivatives vanish to every order when entering $D$.
+
+\section{Null convergence and the temporal forcing}\label{sec:metric}
+\subsection{A lapse with a strict compact curvature margin}
+The function $r^2$ is strictly $h$-convex. In the interpolation region its coordinate Hessian is $2I$ and the connection correction is $O(R_0)$, because the connection is bounded and $|\dd r^2|=O(R_0)$. Outside that region strict convexity is the hyperbolic one. For a static metric $g_0=-N^2\dd t^2+h$ on a surface of Gaussian curvature $K_h$, a spatial unit vector $T$ gives
+\begin{equation}
+ \Ric_{g_0}(N^{-1}\partial_t+T,N^{-1}\partial_t+T)
+          =K_h+N^{-1}\nabla_h^2N(T^\perp,T^\perp).
+ \label{eq:static-ncc}
+\end{equation}
+Thus null convergence is equivalent to $\nabla_h^2N+K_hNh\ge0$.
+
+On a compact ball containing the spatial modification, take $N=e^{A r^2}$. Since
+$\nabla^2N=N(A\nabla^2r^2+A^2\dd r^2\otimes\dd r^2)$, large fixed $A$ gives a strict positive margin in \eqref{eq:static-ncc}. In a hyperbolic annulus continue this radial lapse by
+\begin{equation}                    N''-N=\varrho(r)\ge0,\label{eq:lapseODE}\end{equation}
+initially using the already prescribed value, and then smoothly tapering $\varrho$ to zero. At the initial radius choose $A$ so that $N'\cosh r-N\sinh r>0$. This quantity has derivative $\varrho\cosh r\ge0$, which verifies the angular Hessian inequality. The radial inequality is \eqref{eq:lapseODE}. Positivity and positive outward derivative persist. Eventually the lapse has the form \eqref{eq:end}; its coefficient $b_0=N'\cosh r-N\sinh r$ is nonnegative. The metric has a smooth conformal compactification with defining function $e^{-r}$ and curvature tending to that of radius-one AdS. Rescaling time by a constant can normalize the leading boundary lapse.
+
+\subsection{Forcing invisible to the average}
+Choose a smooth probability density $\pi$ supported on $D$ and positive in its interior. Put
+\begin{equation}
+ \rho_i(x)=\int_0^\infty\pi(x-sv_i)\,\dd s.
+ \label{eq:beamdensity}
+\end{equation}
+Let $\chi$ be smooth, supported on $D$, and positive in its interior. There is a unique smooth symmetric tensor $K$ with
+\begin{equation}
+ K(v_1,v_1)=K(v_2,v_2)=\chi\rho_3,
+ \qquad K(v_3,v_3)=-\chi(\rho_1+\rho_2).
+ \label{eq:forcing}
+\end{equation}
+The invertibility of the three directional evaluations was proved in \eqref{eq:Q}. All coefficients extend smoothly by zero across $\partial D$. Their decisive cancellation is
+\begin{equation}                    \sum_i\rho_i K(v_i,v_i)=0.\label{eq:cancellation}\end{equation}
+
+Choose a large fixed $T_0$ and a smooth function $\psi(t)$ equal to $t$ for $|t|\le T_0$, constant outside a larger interval, and bounded together with its first two derivatives. Define
+\begin{equation}
+             g_\eta=-N^2\dd t^2+h+2\eta\psi(t)K.
+ \label{eq:metric}
+\end{equation}
+For small $|\eta|$ this is a smooth Lorentzian metric with spatial part uniformly comparable to $h$. It obeys NCC globally. Indeed the perturbation is supported in a compact spatial region with a uniform strict margin for $g_0$; its $C^2$ norm is $O(|\eta|)$ uniformly in time. Normalize null vectors in a fixed positive metric there and use continuity of Ricci and of the null cones. Outside that region the metric is unchanged.
+
+There is a uniform bounded slab containing every full-rim achronal graph. The optical metric $h/N^2$ extends to a smooth positive metric on the compactified disk and has finite diameter $D_{\rm opt}$. For small $|\eta|$, the spatial part of \eqref{eq:metric} lies between $h/2$ and $2h$. A spatial optical path from a point to the boundary lifts to a causal path in clock time at most $\sqrt2$ times its optical length. A point with $|t|>\sqrt2D_{\rm opt}$ would therefore be timelike related to a point of the prescribed rim. Take $T_0>2D_{\rm opt}$. All admissible sections, webs, and the local variations used below lie where
+\begin{equation}                    g_\eta=-N^2\dd t^2+h+2\eta tK.\label{eq:affinemetric}\end{equation}
+The time taper creates no extra competing graphs outside this slab. Finally set
+$T_{ab}=(G_{ab}-g_{ab})/(8\pi G_N)$, using cosmological constant $\Lambda=-1$. This is a smooth conserved effective stress tensor by the contracted Bianchi identity; its null contractions are nonnegative. No additional equation of state is required or claimed.
+
+\section{The exact full-rim maximin value}\label{sec:maximin}
+On a graph $t=f(x)$, the length of a projected tangent $V$ in the slab is
+\begin{equation}
+ \mathcal L_\eta(V;f)=
+ \sqrt{h(V,V)+2\eta fK(V,V)-N^2\bigl(\dd f(V)\bigr)^2}.
+ \label{eq:density}
+\end{equation}
+For $h$-unit $V$, the square-root supporting inequality at the zero graph gives
+\begin{equation}                \mathcal L_\eta(V;f)\le1+\eta fK(V,V).\label{eq:supportzero}\end{equation}
+It holds on the entire real domain, including null slopes.
+
+Lift the calibrated tripod with hub $p$ to this graph and average its length over $p$ with density $\pi$. Where $K$ is nonzero, the rays are straight with tangents $v_i$. Fubini's theorem and \eqref{eq:cancellation} give
+\begin{equation}
+ \int_D\pi(p)\sum_i\int_{\gamma_{i,p}} fK(V,V)\,\dd s_h\dd p
+       =\int_D f(x)\sum_i\rho_i(x)K(v_i,v_i)\,\dd x=0.
+ \label{eq:average}
+\end{equation}
+Every undeformed tripod has zero spatial finite part. We now implement this averaged comparison at a finite rim, so no existence of a finite part for an arbitrary lifted graph is required.
+
+Here is the required uniform cutoff version, with a genuine prescribed partition trace. Put $\varepsilon=e^{-R}$ and truncate each calibrated ray slightly inside the rim, at $z=\varepsilon+c\varepsilon^2$ for a fixed $c>0$. Its angular distance from its exact mark is $O(\varepsilon^2)$, uniformly for $p\in D$. Connect it to $(z,\theta)=(\varepsilon,\theta_i)$ through the interior of a rectangle with radial and angular coordinate widths $O(\varepsilon^2)$. The spatial connector has $h$-length $O(\varepsilon)$. The three rectangles are disjoint and lie where $K=0$, so on every achronal graph their lifted lengths are at most their spatial lengths. Except for the terminal point, the connector lies strictly inside the disk; it therefore preserves the prescribed three-color boundary trace. The retained end value of $\beta_i$ is $R+O(\varepsilon)$. Equations~\eqref{eq:supportzero}--\eqref{eq:average} therefore give
+\begin{equation}                    M_R\le3R+O(e^{-R}),\label{eq:uniformM}\end{equation}
+with a constant independent of the graph. On the zero-time graph, \eqref{eq:calibration} at the exact radial marks gives $m_R(0)\ge3R$. This proves $\Mfull=0$ and the existence of the limit in \eqref{eq:mfull}.
+
+For completeness, the maximin value is unchanged if finite-perimeter three-color partitions are admitted. On the zero graph the induced metric is smooth and positive. Strict partition recovery approximates the labeled partition simultaneously by polyhedral partitions, with convergence of interface measure; independently approximating its chambers would not suffice \cite[Theorem~2.1 and Corollary~2.4]{bcg}. Exact boundary traces can be retained by gluing in a collar to the three fixed arc labels. The trace convergence permits collar levels for which the mismatch length tends to zero; joining the three prescribed jumps across the collar costs a further quantity tending to zero. Apply this construction in finitely many boundary and interior charts. Smooth metric weights preserve the limiting lengths. The finite-network label-jump argument and calibration bound therefore pass to the finite-perimeter partition on the zero graph. On every other graph, including a weak achronal one, the upper comparison already uses genuine finite trial networks and is unchanged when competitors are enlarged. The two bounds squeeze the same maximin limit. No general recovery assertion on a degenerating null metric, or lower semicontinuity of a chosen network on varying slices, is needed.
+
+\section{A uniform lower bound for every stationary web}\label{sec:lower}
+\subsection{Stationarity maximizes time on a fixed projection}
+For fixed $x$ and $V$, the radicand in \eqref{eq:density} is affine in the height $f$ and concave in the slope $\dd f(V)$. Its nonnegative domain is convex, and its square root is jointly concave on that domain. Let $W$ be any regular stationary competitor and let $\pi W$ denote its spatial projection. Compare its actual clock with a small smooth compactly supported trial clock $f$, retaining the projected drawing. The interpolation remains spacelike because its two endpoints are spacelike and the joint domain is convex. The tangent-plane inequality, integrated along all edges, gives
+\begin{equation}
+            \Lren(W)\ge \Lren\bigl((\pi W,f)\bigr).
+ \label{eq:clockmax}
+\end{equation}
+The first variation at the actual web vanishes on every edge, cancels at every vertex by \eqref{eq:balance}, and vanishes at infinity. To justify the last assertion, on a static tail $E=N^2\dot t$ is constant and $t=O(e^{-2r})$; the boundary work is a signed $E(f-t)\to0$. This argument is per fixed web and needs no momentum bound uniform over the competing class.
+
+The projected network is embedded because its carrying section is a graph. Extract a three-terminal subtree $T$ as in Lemma~\ref{lem:spatial}. Its other edges have nonnegative length after the test lift and no additional ideal ends. Thus \eqref{eq:clockmax} bounds $\Lren(W)$ below by the tested length of $T$. Writing $p$ for its hub and orienting its arms toward the marks, define its spatial deficit
+\begin{equation}
+ d(T)=L_{h,\mathrm{ren}}(T)
+ =-\sum_i\beta_i(p)+\sum_i\int_{\gamma_i}
+                 \bigl(1-\dd\beta_i(V)\bigr)\,\dd s_h\ge0.
+ \label{eq:deficit}
+\end{equation}
+The endpoint correction is zero in our scheme. On every ordinary end, both the geodesic and its projection have angular displacement $O(e^{-2r})$, so $\beta_i-r\to0$ there.
+
+\subsection{Low spatial deficit locates a detectable arm}
+If $d(T)$ stays bounded away from zero, the zero clock in \eqref{eq:clockmax} already gives a fixed positive lower bound. Consider a sequence with $d(T)\to0$. Its hubs stay in a common compact set. Indeed a hub at large radius $r_p$ has renormalized distance at least $r_p-O(1)$ to each of the two noncoincident marks, and at least $-r_p-O(1)$ to the third. These inequalities follow from the hyperbolic distance formula on the end, or by cutting a path at the compact core and applying the radial distance bounds. The sum diverges. A convergent subsequence has hub limit $p_*\in D$ by \eqref{eq:deficit}.
+
+For each oriented arm,
+\begin{equation}
+ \int |V-\nabla\beta_i|_h^2\,\dd s_h
+       =2\int(1-\dd\beta_i(V))\,\dd s_h\le2d(T).
+ \label{eq:beamclose}
+\end{equation}
+On bounded arclength intervals the smooth gradient ODE and Cauchy--Schwarz imply uniform convergence to the calibrated ray from $p_*$. The directions converge in $L^2$. This includes limits on edges or corners of $D$.
+
+Choose $i$ with $v_i\cdot p_*\le0$. For $R_0/3\le s\le2R_0/3$, the segment $p_*+sv_i$ lies in the fixed inset $a_j\le5R_0/6$ for every $j$. On this inset $|K(v_i,v_i)|$ has a positive lower bound and one sign. A small ball around the midpoint meets no other near-calibrated arm. In fact its points $y$ satisfy $\beta_j(y)<\beta_j(p_*)-R_0/8$ for $j\ne i$, whereas every visit of arm $j$ obeys $\beta_j(y)\ge\beta_j(p)-d(T)$. Visits of arm $i$ occur at bounded arclength, since an initial segment ending at $y$ has
+\begin{equation}                    s_h\le\beta_i(y)-\beta_i(p)+d(T).\label{eq:prefix}\end{equation}
+Choose a smooth bump $\phi$ supported in this ball, with the sign of $K(v_i,v_i)$ and positive magnitude on a smaller concentric ball. Then \eqref{eq:beamclose} gives
+\begin{equation}                    \int_T\phi K(V,V)\,\dd s_h\ge c_1>0.\label{eq:detect}\end{equation}
+Compactness of $D$ yields finitely many such bumps, a common gradient bound, a common positive $c_1$, and a deficit threshold $d_0>0$. Thus some bump works for every subtree with $d(T)<d_0$. No single bump is asserted to work for all hub positions.
+
+Use the trial clock $f=a\eta\phi$, where $a>0$ is fixed and small. Its global graph is strictly spacelike for small $\eta$. On its support Taylor expansion of \eqref{eq:density}, with the bounded visited arclength from \eqref{eq:prefix}, gives
+\begin{equation}
+ \int_T(\mathcal L_\eta(V;a\eta\phi)-1)\,\dd s_h
+          \ge a\eta^2 c_1-C_1a^2\eta^2.
+ \label{eq:bumpgain}
+\end{equation}
+The square-root remainder is uniform after reducing $|\eta|$, and is absorbed into the displayed quadratic term. Fix $a$ so that the right side is at least $c_2\eta^2$. Combine \eqref{eq:clockmax}, \eqref{eq:deficit}, and \eqref{eq:bumpgain}. If $d(T)\ge d_0$, use the zero clock instead. After decreasing $\eta_0$ this proves
+\begin{equation}                         \Wext\ge c\eta^2.\label{eq:lowergap}\end{equation}
+The quantifier is over every stationary competitor. Neither attainment of the infimum nor temporal stability in a restricted topology was assumed.
+
+\section{Existence of an affordable stationary tripod}\label{sec:existence}
+We construct a smooth local family of ideal-ended geodesics near the calibrated rays, rather than assume a globally smooth distance function through a lens. On the static exterior, outgoing unit spacelike geodesics have constants $E=N^2\dot t$, $P=\sinh^2r\,\dot\theta$ and satisfy
+\begin{equation}
+ \dot r^2=1+E^2/N^2-P^2/\sinh^2r,
+ \quad \frac{\dd t}{\dd r}=\frac{E}{N^2\dot r},
+ \quad \frac{\dd\theta}{\dd r}=\frac{P}{\sinh^2r\,\dot r}.
+ \label{eq:shootend}
+\end{equation}
+Integrating backward from a fixed ideal event to a large transverse radius gives a smooth two-parameter family. The integrals and their bounded-parameter derivatives converge. Continue inward by the smooth geodesic ODE, using arclength as a third parameter.
+
+At $\eta=0$, $t=E=0$, the spatial endpoint differential with respect to the beam parameter and arclength is nonsingular. The global smooth unit eikonal supplies a gradient-flow coordinate transverse to the ray, whose Jacobi amplitude never vanishes at a finite parameter. On the hyperbolic end this beam parameter is a regular function of $P$. The temporal derivative at a hub $x$ is
+\begin{equation}
+ \frac{\partial t_{\rm hub}}{\partial E}=-A_i(x),
+             \qquad A_i(x)=\int_{x}^{P_i}N^{-2}\,\dd s_h>0.
+ \label{eq:A}
+\end{equation}
+The integral is finite and the other two temporal derivatives vanish at the reference ray. The inverse function theorem gives a unique local branch from each nearby event $(x,t)$ to $(P_i,0)$ for small $\eta$. Compactness of $D$ provides one neighborhood $U$ on which these local branches patch in a small tube around the original family. Their renormalized lengths $\ell_i(x,t,\eta)$ are smooth by \eqref{eq:shootend} and the interior ODE.
+
+Set $H=\sum_i\ell_i$. At $(x,0,0)$,
+\begin{equation}
+ H_t=0,\qquad H_{tt}=-\sum_i A_i(x)^{-1}<0,
+ \qquad H(x,0,0)=-\sum_i\beta_i(x).
+ \label{eq:H}
+\end{equation}
+The first variation at the hub is $\partial_t\ell_i=E_i$, so the second equality follows from \eqref{eq:A}. Solve $H_t=0$ for $t=t_*(x,\eta)$ on a compact neighborhood $V\Subset U$ of $D$. At $\eta=0$, the reduced action $H(x,t_*(x,\eta),\eta)$ is zero on $D$ and strictly positive on $\partial V$. Its minimum on $V$ is therefore interior for small $\eta$. Both its spatial derivatives and $H_t$ vanish there, giving the full vector balance \eqref{eq:balance}. The three branches are genuine unit spacelike geodesics.
+
+At any fixed $x\in D$, the first $\eta$ derivative of this reduced action at zero vanishes. The reference curves have $t=0$, so the metric variation $2tK$ contributes zero, and stationarity cancels curve variations. Hence the reduced minimum is at most $C\eta^2$.
+
+These stationary tripods are admissible. The reference rays are embedded, have $120^\circ$ angles at their hub, and meet different ideal endpoints. Their compactified projections have uniformly controlled local chord-to-subarc ratios, uniformly for hubs in $D$. The nearby shooting family preserves these properties. Its time function, including the zero boundary circle, has Lipschitz norm tending to zero in a fixed compactified optical metric. On compact edges this follows from smooth ODE dependence, at the hub from the nonzero angles, and at infinity from \eqref{eq:shootend}. A Lipschitz extension over the disk with the same small constant is strictly spacelike in \eqref{eq:metric}, and may be smoothed away from the web. The projected tripod separates the three arcs with the correct labels. We have proved nonemptiness and
+\begin{equation}                         \Wext\le C\eta^2.\label{eq:uppergap}\end{equation}
+
+\section{The actual binary budgets}\label{sec:binary}
+Fix distinct $i,j,k$. Let $G_{ij}$ be the unmodified hyperbolic chord from $P_i$ to $P_j$ at $t=0$. Its closest distance to $o$ is
+$r_* =\operatorname{arctanh}(1/2)=\tfrac12\log3$. Choose the interpolation radius $LR_0$ much smaller than $r_*$. Then $G_{ij}$ misses the modified spatial metric and the forcing, and
+\begin{equation}                         \Lren(G_{ij})=2\log\sin(\pi/3)=\log(3/4).\label{eq:Gcost}\end{equation}
+Every projected path that visits the interpolation ball at $q$ has finite part at least $-\beta_i(q)-\beta_j(q)\ge-O(LR_0)$ by calibration. This is strictly larger than \eqref{eq:Gcost} for our choice of $R_0$. Paths avoiding the ball have their ordinary hyperbolic costs, with equality only on $G_{ij}$. Thus $G_{ij}$ is the unique spatial minimizer.
+
+For any stationary binary competitor, the clock comparison \eqref{eq:clockmax} gives its spacetime finite part at least its projected spatial finite part. Consequently $G_{ij}$ remains the unique least binary extremal chord for small $\eta$. The disk has no winding sector. Extra closed components of a binary separator have positive length and can be removed without changing the remaining geodesics or the boundary homology.
+
+At $\eta=0$ the relative divider runs from the unique maximum $q_0$ of $\beta_k$ on $G_{ij}$ toward $P_k$ along $\nabla\beta_k$. The chord lies in the hyperbolic region, so along its unit arclength
+\begin{equation}
+             (\beta_k)''=-1+((\beta_k)')^2<0.
+ \label{eq:foot}
+\end{equation}
+The strict sign follows because the chord shares neither endpoint with $P_k$. The function tends to $-\infty$ at both ends. At its maximum $\beta_k(q_0)=-r_*$, its second derivative is $-1$, and the calibrated ray is orthogonal to the chord. It lies on the $P_k$ side and cannot return to $G_{ij}$ because $\beta_k$ increases strictly along it. Every relative competitor from a foot $q$ costs at least $-\beta_k(q)$, with equality only on this gradient ray. Its static finite part is $r_*$.
+
+The ideal shooting argument of Section~\ref{sec:existence} applies near $(q_0,0)$ with the foot constrained to $G_{ij}$. The spatial foot Hessian is one by \eqref{eq:foot}. Its unique critical foot therefore persists for small $\eta$, producing an orthogonal extremal divider $e_\eta$. Its projection is embedded, its foot is transverse, and its time has small Lipschitz norm. Hence $G_{ij}\cup e_\eta$ lies on a strictly spacelike full-rim section and divides the selected wedge with the required traces.
+
+We must also exclude a cheaper relative phase. Suppose along $\eta_j\to0$ there were stationary admissible dividers of cost at most that of $e_{\eta_j}$. Their projected costs are at most $r_*+o(1)$. Calibration forces their feet to converge to $q_0$ and their oriented calibration deficits to zero. Compact projected subarcs converge to the same static ray. Their boosts are uniformly small as well. Along any such geodesic, with physical unit tangent, the temporal momentum satisfies
+\begin{equation}
+      |E'|\le C|\eta_j|(1+E^2),\qquad \dot t=E/N^2,
+ \label{eq:Econtrol}
+\end{equation}
+on the compact forcing region and is constant outside it. For any fixed $c>0$, on an interval $|E|\ge c/2$ one has
+$|\dd(\arctan E)/\dd t|\le C_c|\eta_j|$. The total clock range is uniformly bounded by the full-rim slab. If $|E|$ reached $c$, its sign could not disappear before either end for sufficiently large $j$. This contradicts the zero clock at both the foot and the ideal endpoint. Thus $E\to0$ uniformly.
+
+The geodesic ODE now gives compact $C^1$ convergence. At a sufficiently large transverse radius its outward radial speed is positive and its angular momentum is bounded. Formula~\eqref{eq:shootend} then keeps it outward all the way to its assigned mark and gives convergence of the shooting parameters and finite parts. It belongs to the unique local mixed-endpoint branch, so equals $e_{\eta_j}$. Any redundant relative component can be removed by assigning the two labels on the two sides of the retained simple $P_k$-to-spine arc. Its positive finite length cannot improve the least phase. This proves phase completeness for all sufficiently small $\eta$.
+
+Combining \eqref{eq:Gcost} and \eqref{eq:foot}, for each choice of $k$,
+\begin{equation}
+ \Lren(G_{ij})+\Lren(e_\eta)
+       =\log(3/4)+\tfrac12\log3+o(1)
+       =\tfrac12\log(27/16)+o(1)>0.
+ \label{eq:surplus}
+\end{equation}
+The forcing need not preserve the threefold symmetry, but the same separate phase argument works in each row. Equations~\eqref{eq:uppergap} and \eqref{eq:surplus} prove the last inequality in \eqref{eq:gap}. This calculation is independent of identifying any entropy with a web selector.
+
+\section{Attainment over the full regular stationary class}\label{sec:attainment}
+The strict lower and upper bounds already separate the two infima. We now justify the additional attainment statement without assuming that low-cost stationary networks have tripod topology.
+
+\begin{lemma}[Virial and projection control]\label{lem:virial}
+For every regular stationary web in the slab, with physical arclength $s$, temporal derivative $\dot t$, and $q=|\dot x|_h$,
+\begin{equation}
+ \int_W\left(N^2\dot t^{\,2}+(q-1)^2\right)\dd s
+       =2\bigl(\Lren(W)-L_{h,\mathrm{ren}}(\pi W)\bigr).
+ \label{eq:virial}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The unit constraint is $1=q^2+2\eta tK(\dot x,\dot x)-N^2\dot t^2$. The first variation under $t\partial_t$ gives
+$\eta\int tK(\dot x,\dot x)\dd s=\int N^2\dot t^2\dd s$. Vertex terms cancel by balance, and the tail terms $tE$ tend to zero. Hence $\int(q^2-1)\dd s=-\int N^2\dot t^2\dd s$. Rearranging $2(1-q)=N^2\dot t^2+(q-1)^2$ after integration proves \eqref{eq:virial}. All difference integrals converge on the static ordinary tails by \eqref{eq:shootend}.
+\end{proof}
+
+Fix $C_*>0$ and consider a sequence $\eta_j\to0$ of competing webs $W_j$ with $\Lren(W_j)\le C_*\eta_j^2$. Their projected spanning subtrees have calibration deficit $O(\eta_j^2)$, and the total projected length of unused edges is $O(\eta_j^2)$. Their hubs converge, after a subsequence, to $p\in D$. Equation~\eqref{eq:virial} controls the integrated temporal tilt.
+
+The height on the marked subtree tends uniformly to zero. On an oriented arm, \eqref{eq:prefix} gives $s_h\le r(x)+C$ along every initial segment. Thus $\int N^{-2}\dd s$ is uniformly bounded: the core has bounded visited arclength and the end contributes an exponentially convergent integral. Also $\dd s\le(1+C|\eta_j|)\dd s_h$ by the unit constraint and the slab bound. Integrate $\dot t$ from its zero ideal value and apply Cauchy--Schwarz to \eqref{eq:virial}.
+
+Introduce the positive metric $g_+=g_{\eta_j}+2N^2\dd t^2$. Associate to a physical unit tangent $U$ its unoriented $g_+$-unit line with weight $|U|_+^2\dd s$. This defines a one-varifold $V_j$, meaning a positive measure on position and unoriented tangent line. Its first variation in the positive metric obeys
+\begin{equation}       |\delta V_j(X)|\le C\int |X|_+\,\dd\|V_j\|.\label{eq:varfirst}\end{equation}
+Indeed put $\mathcal A=\nabla^{g_{\eta_j}}-\nabla^+$ and test physical stationarity with the covector $X^{\flat_+}$. The particular weight gives the exact identity
+\begin{equation}
+ \delta_+V_j(X)=\int g_+(\nabla^+_U X,U)\,\dd s
+              =\int g_+(X,\mathcal A(U,U))\,\dd s.
+ \label{eq:connectiondifference}
+\end{equation}
+The norm of $\mathcal A$ bounds the last integrand by a constant times $|X|_+|U|_+^2$. Vertex terms are zero because the vector sum of the physical tangents is zero. Ordinary positive arclength without the displayed weight would not give \eqref{eq:connectiondifference}. The bound is uniform on the slab, including the end. There, $g_+=N^2\dd t^2+\dd r^2+\sinh^2r\,\dd\theta^2$ has uniform local charts after rescaling $t$ and $\theta$ by their values at the chart center, and uniformly bounded curvature and logarithmic warp derivatives.
+
+The radial first-variation argument for a positive one-varifold with \eqref{eq:varfirst} gives, for fixed small $0<a<b<b_0$,
+\begin{equation}
+       \frac{\|V_j\|(B_a(y))}{2a}
+       \le e^{Cb}\frac{\|V_j\|(B_b(y))}{2b}.
+ \label{eq:monotonicity}
+\end{equation}
+This is the usual bounded-mean-curvature monotonicity \cite{allard,allardnotes}. It follows by testing the first variation with smooth approximations to $\chi(d(y,\cdot))\nabla(d^2/2)$: the tangential derivative gives the nonnegative perpendicular radial term, while curvature and \eqref{eq:varfirst} contribute at most a constant times the ball mass. Integration of the resulting differential inequality gives \eqref{eq:monotonicity}. The Euclidean first-variation formula and density statements are given explicitly in \cite[Sec.~VI, Theorems~9--10]{allardnotes}; the bounded smooth metric error is absorbed in $e^{Cb}$. At a genuine vertex its density is
+\begin{equation}                    \Theta(V_j,y)=\tfrac12\sum_{e\ni y}|U_e|_+\ge\tfrac32.\label{eq:densityvertex}\end{equation}
+
+We record upper mass bounds to apply this estimate at all possible vertices, not only a presumed central one. A $g_+$ ball of radius $b$ projects inside an $h$ ball of radius $(1+C|\eta_j|)b$. Its mass is at most this factor times the projected length in that ball plus $O(\eta_j^2)$, because $|U|_+^2=1+2N^2\dot t^2$. Between any two visits of one oriented arm to an $h$ ball of radius $a$, its arclength is at most $2a+O(\eta_j^2)$ by calibration. Unused edges contribute $O(\eta_j^2)$ globally. The entire $i$th arm lies in $\{\beta_i\ge\beta_i(p_j)-O(\eta_j^2)\}$. These three horoball regions have disjoint fixed-radius neighborhoods far enough down the hyperbolic end. Hence at most one arm meets a small ball outside a common compact set. In a compact set away from $p$, the same assertion follows from convergence to the disjoint calibrated rays. Late visits to a compact set have bounded arclength by \eqref{eq:prefix}.
+
+It follows that every sequence of true vertices converges to $(0,p)$. Otherwise the upper mass ratio tends to at most one, or zero away from the limiting drawing, contradicting \eqref{eq:densityvertex} through \eqref{eq:monotonicity}. This also excludes escape down an end. At centers $y_j\to(0,p)$ the sharper bound
+\begin{equation}               \limsup_j\|V_j\|(B_b(y_j))\le3b\label{eq:centralmass}\end{equation}
+holds for small fixed $b$. Every visit of arm $i$ then has initial parameter at most $\beta_i(x)-\beta_i(p_j)+O(\eta_j^2)\le b+o(1)$, and the unused edges have vanishing mass. Monotonicity and $b\downarrow0$ imply that all true vertices are trivalent and their incident $|U_e|_+$ tend to one. In particular their temporal boosts tend to zero.
+
+There cannot be two distinct true vertices. If there were, choose a closest pair at positive $g_+$ distance $d_j\to0$ and rescale normal coordinates by $d_j^{-1}$ and mass by $d_j^{-1}$. Monotonicity and \eqref{eq:centralmass} give bounded mass on each rescaled ball. Weak compactness of positive measures on the position-line bundle gives a limiting Euclidean one-varifold. Equation~\eqref{eq:varfirst} rescales with bound $Cd_j$ and makes the limit stationary. Its density is at least $3/2$ at both limiting centers, at distance one, and its mass ratio about either is at most $3/2$ at every radius. Here the density passage uses ball estimates, rather than an assumption that point densities pass to weak limits: apply monotonicity at each moving center at original radius $r d_j$, and compare its upper bound to a fixed original radius $b$. Enclose the moving balls between slightly contracted and enlarged balls about the limiting centers, pass to radii whose limiting spheres have zero mass, and then remove the enlargement. For the upper bound take $j\to\infty$ before $b\downarrow0$. The limiting mass is exactly $3r$ at every continuity radius about either center, hence at every radius by the radial identity. Equality in the Euclidean radial first-variation formula forces the displacement from each center to belong to the tangent line almost everywhere. Both displacements must be collinear, so the support lies on the line between the centers.
+
+But the three unit outgoing germs at the first center have vanishing time components and balance, so their spatial limiting directions are at $120^\circ$. Each survives a fixed positive rescaled interval. Initial positive-metric speeds are bounded, geodesic acceleration is uniformly bounded in the compact chart, and no other vertex is closer than $d_j$. A geodesic with these initial data cannot return to its starting point at a vanishing parameter. Thus three noncollinear line segments of positive limiting mass survive, a contradiction.
+
+There is therefore one true vertex in every sufficiently low-cost web. The spanning component is its three geodesic arms. Any other component is a closed stationary geodesic and has total positive-metric mass $O(\eta_j^2)$. Applied to that component alone, monotonicity at a point of density at least one gives a fixed positive ball mass, excluding it.
+
+These tripods converge in $C^1$ on compact subarcs to the calibrated family, by the geodesic ODE and the incident tangent bounds. At a sufficiently large radius their outgoing momenta converge; \eqref{eq:shootend} controls the rest of each ideal end. They therefore lie in the local shooting family of Section~\ref{sec:existence}. Let its reduced minimum have value at most $C_0\eta^2$, and take $C_*>C_0$. Any cheaper stationary competitor belongs to that same family and cannot be below its reduced minimum. This proves attainment and completes Theorem~\ref{thm:main}.
+
+\section{Clock concavity and its limits}\label{sec:clocklimits}
+The fixed-support inequality \eqref{eq:clockmax} is an essential ingredient, but it has the direction $M_{\rm full}\le L(W)$ when a common coloring can be lifted to every section. It does not imply $W_{\rm ext}\le M_{\rm full}$. The following exact criterion places the later clock calculations in a single statement.
+
+\begin{proposition}\label{prop:clock}
+Fix a spatial tangent and a positive time-independent weight $wN$. Let $a(t)$ and $b(t)>0$ be $C^2$ functions on an interval. The density
+\begin{equation}
+                  F(t,p)=wN\sqrt{b(t)^2-(p-a(t))^2}
+ \label{eq:clockdensity}
+\end{equation}
+has a convex spacelike jet domain and is jointly concave there if
+\begin{equation}                        b''+|a''|\le0.\label{eq:sharpclock}\end{equation}
+Conversely, concavity on all spacelike slopes implies \eqref{eq:sharpclock}. Equivalently, all its partial Legendre upper supports are concave in $t$.
+\end{proposition}
+\begin{proof}
+Write $q=p-a(t)$ and $s=\sqrt{b^2-q^2}$. Along a jet direction $(v,u)$, direct differentiation gives
+\begin{equation}
+ \frac{D^2F[(v,u),(v,u)]}{wN}
+ =\frac{(bb''+qa'')v^2}{s}
+ -\frac{\bigl[b(u-a'v)-qb'v\bigr]^2}{s^3}.
+ \label{eq:hessianclock}
+\end{equation}
+Condition \eqref{eq:sharpclock} makes the first term nonpositive for $|q|<b$. It also makes $a+b$ concave and $a-b$ convex, so the domain $a-b<p<a+b$ is convex. This proves sufficiency. For necessity choose $u=a'v+(q/b)b'v$ to cancel the square, and let $q\to\pm b$. The resulting inequalities are $b''\pm a''\le0$.
+
+For a metric $-N(x)^2(\dd t-\omega_t)^2+h_t$, put $a=\omega_t(V)$ and $b=|V|_{h_t}/N$. For unit tension $w=1$, the upper support with charge $c$ is
+\begin{equation}
+ R_1(t;V,c)=b(t)\sqrt{N^2+c^2}-ca(t),\qquad
+ \mathcal L(t,p)=\inf_c\{R_1(t;V,c)+cp\}.
+ \label{eq:Routh}
+\end{equation}
+Its second derivative is $\sqrt{N^2+c^2}\,b''-ca''$. Requiring this to be nonpositive for every real $c$ is equivalent to \eqref{eq:sharpclock}, by taking $c\to\pm\infty$ and using $|c|\le\sqrt{N^2+c^2}$. For tension $w>0$ the support is $R_w=b\sqrt{(wN)^2+c^2}-ca$, giving the same condition. The statement here does not cover a time-dependent lapse without the additional terms obtained by differentiating it.
+\end{proof}
+
+For \eqref{eq:affinemetric}, $a=0$ and $b=N^{-1}\sqrt{h(V,V)+2\eta tK(V,V)}$ is concave, so the criterion applies. It says nothing about selecting a spatial support, resolving a causal contact, or recovering an integral separating network from a relaxed current. Those are extra issues in a general existence theorem.
+
+NCC alone does not supply \eqref{eq:sharpclock}. On the local product
+\begin{equation}
+ g=-\dd t^2+\rho(t)^2(\dd x^2+\dd y^2),\qquad
+ \rho(t)=1+3t+t^2,\qquad |t|\le1/5,
+ \label{eq:frw}
+\end{equation}
+the null Ricci contraction is
+\begin{equation}
+ \Ric(k,k)=\frac{\rho'^2-\rho\rho''}{\rho^2}(k^t)^2
+       =\frac{7+6t+2t^2}{\rho^2}(k^t)^2>0.
+ \label{eq:frwncc}
+\end{equation}
+Yet $\rho''=2$. For a unit spatial direction the jets
+\begin{equation}
+ (t,p)=(-1/10,141/200),\qquad (1/10,261/200)
+ \label{eq:jets}
+\end{equation}
+are strictly spacelike, since $\rho(-1/10)=142/200$ and $\rho(1/10)=262/200$. Their midpoint $(0,201/200)$ is not spacelike. This is a local NCC countertest to a clock-concavity inference, not another asymptotically AdS signal counterexample.
+
+\section{Physical scope and precise prior-work comparison}\label{sec:scope}
+The geometry in Theorem~\ref{thm:main} obeys the classical Einstein equation with a stress tensor defined from its metric. This makes smoothness, conservation, and NCC checkable. It does not exhibit a solution of a chosen microscopic matter action or establish a holographic state in a specified CFT. A full string-theory realization is outside the claim.
+
+The fixed full circle is essential. If $M_{\rm anchor}$ allows the boundary Cauchy curve to vary through the three fixed transition events, then $M_{\rm full}\le M_{\rm anchor}$. Our proof does not bound the latter below $W_{\rm ext}$. It therefore does not refute every interpretation of the covariant maximin conjecture in \cite{gks}. Nor does it challenge the binary restricted-maximin theorem \cite{mww}, whose object has no free three-way junction and whose stability hypotheses must be retained.
+
+The result also differs from finite-wall failures of HRT entropy inequalities studied by Grado-White, Marolf and Weinberg \cite{cutoff}. We take a common ideal-boundary limit and prove a nonzero finite-part gap. The uniform upper bound \eqref{eq:uniformM} and the per-web endpoint work in \eqref{eq:clockmax} are separate ingredients. The infimum in \eqref{eq:wext} is over finite parts of fixed webs; no equality with a limit of cutoff infima is used.
+
+Covariant bit threads and recent minimax work give binary HRT constructions and, in the latter case, partial results on cooperating time-sheets \cite{hh,minimax}. They do not provide an equality between the two ramified selectors compared here. The recent BTZ probing-time result \cite{anegawa} adopts a multiway maximin prescription and separately assumes regular spacetime-stationary representatives. Its late-time exclusion concerns a fixed vacuum black-hole setting. Our matter example concerns existence, selection, and a strict gap for the full-rim prescription. These distinctions limit the novelty assessment to the primary sources actually inspected, rather than asserting exhaustive priority.
+
+If one additionally assumes a consistent covariant holographic dictionary, the entropy finite parts in a common scheme would obey
+\begin{equation}
+ S^{\rm ren}(C)=\frac{\Lren(G)}{4G_N},\qquad
+ S_R^{\rm ren}(A{:}B)=\frac{2\Lren(e)}{4G_N},\qquad
+ S_3^{\rm ren}(A{:}B{:}C)=\frac{\Wext}{4G_N}.
+ \label{eq:dictionary}
+\end{equation}
+The factor two is the reflected-surface normalization \cite{df}. The last identification requires the proposed least-extremal multi-entropy prescription, replica continuation, and physical saddle selection. Under those assumptions the selected budgets in our example imply \eqref{eq:signal} strictly for each party. The unrestricted time-dependent matter signal inequality remains open.
+
+\paragraph{Known countertests and limits.}
+The lower bound covers all finite regular topologies, not only one expensive stationary tripod. The shooting construction proves that the stationary class is nonempty, and Section~\ref{sec:attainment} verifies attainment. The three binary phase arguments exclude a cheaper omitted relative phase. The mechanism deliberately uses degenerate calibrated spatial minima; no generic-gap theorem is claimed. A bound for arbitrary matter, anchor-only maximin, infinite or nonregular webs, different asymptotic topology, or an unconditional entropy theorem would require additional work. Proposition~\ref{prop:clock} is a fixed-support calculus statement and is not a substitute for those obligations.
+
+\appendix
+\section{AI assistance and review status}
+OpenAI ChatGPT in Pro mode performed substantive mathematical reconstruction, calculations, drafting, source comparison, and revisions under human direction. Separate AI review agents examined distinct proof and prior-art questions and the assembled manuscript. The interface description does not independently verify an exact backend model or build. These internal checks are not external peer review or formal verification, and no Lean-verified claim is made.
+
+\begin{thebibliography}{99}
+\bibitem{wall} A.~C.~Wall, \emph{Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy}, Class. Quantum Grav. \textbf{31} (2014) 225007, \arx{1211.3494}.
+\bibitem{mww} D.~Marolf, A.~C.~Wall and Z.~Wang, \emph{Restricted Maximin surfaces and HRT in generic black hole spacetimes}, JHEP \textbf{05} (2019) 127, \arx{1901.03879}.
+\bibitem{gks} A.~Gadde, V.~Krishna and T.~Sharma, \emph{A new multi-partite entanglement measure and its holographic dual}, \arx{2206.09723}, version 3, Sec.~IV.A.
+\bibitem{signal} V.~Balasubramanian, M.~J.~Kang, C.~Cummings, C.~Murdia and S.~F.~Ross, \emph{Purely GHZ-like entanglement is forbidden in holography}, Phys. Rev. Lett. \textbf{136} (2026) 031602, \arx{2509.03621}, version 3, Sec.~III.
+\bibitem{cutoff} B.~Grado-White, D.~Marolf and S.~J.~Weinberg, \emph{Radial Cutoffs and Holographic Entanglement}, \arx{2008.07022}, version 2.
+\bibitem{hh} M.~Headrick and V.~E.~Hubeny, \emph{Covariant bit threads}, JHEP \textbf{07} (2023) 180, \arx{2208.10507}.
+\bibitem{minimax} B.~Grado-White, G.~Grimaldi, M.~Headrick and V.~E.~Hubeny, \emph{Minimax surfaces and the holographic entropy cone}, JHEP \textbf{05} (2025) 104, \arx{2502.09894}.
+\bibitem{anegawa} T.~Anegawa and N.~Iizuka, \emph{A Bound on Wormhole Probing Time from Holographic Multi-Entropy}, \arx{2611.19035}, version 1.
+\bibitem{df} S.~Dutta and T.~Faulkner, \emph{A canonical purification for the entanglement wedge cross-section}, JHEP \textbf{03} (2021) 178, \arx{1905.00577}.
+\bibitem{bcg} A.~Braides, S.~Conti and A.~Garroni, \emph{Density of polyhedral partitions}, Calc. Var. Partial Differential Equations \textbf{56} (2017) 28, \arx{2105.14530}, \href{https://doi.org/10.1007/s00526-017-1108-x}{doi:10.1007/s00526-017-1108-x}.
+\bibitem{allard} W.~K.~Allard, \emph{On the first variation of a varifold}, Ann. of Math. \textbf{95} (1972) 417--491, \href{https://doi.org/10.2307/1970868}{doi:10.2307/1970868}.
+\bibitem{allardnotes} W.~K.~Allard, \emph{Notes on the theory of varifolds}, Ast\'erisque \textbf{154--155} (1987) 73--93, \href{https://www.numdam.org/article/AST_1987__154-155__73_0.pdf}{primary text at Numdam}, Sec.~VI.
+\end{thebibliography}
+\end{document}
