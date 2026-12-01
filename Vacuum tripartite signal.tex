@@ -1,0 +1,733 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=29mm,right=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A tripartite holographic signal bound for moving partitions of the vacuum AdS3 disk},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfsubject={Geometric comparison for the selected HRT surface and wedge divider}}
+\pagestyle{plain}
+\setlength{\headheight}{15pt}\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Lren}{L_{\mathrm{ren}}}
+\DeclareMathOperator{\csch}{csch}
+\DeclareMathOperator{\arcosh}{arcosh}
+\begin{document}\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A tripartite holographic signal bound for\\[.18em] moving partitions of the vacuum AdS$_3$ disk\par}
+\vspace{.9em}
+{\small \href{mailto:admin@cosmosgeek.org}{\texttt{admin@cosmosgeek.org}}\qquad
+\href{mailto:b321014@iiit-bh.ac.in}{\texttt{b321014@iiit-bh.ac.in}}}
+\end{center}
+\begin{abstract}
+A three-way division of a boundary circle in anti-de Sitter space admits two geometric descriptions. One seeks a stationary network separating all three regions. The other first cuts off one region with an extremal curve and then divides the remaining two inside their entanglement wedge. In the universal cover of the global three-dimensional vacuum, we show that the network can be chosen to cost at most the two selected cuts together. The boundary circle may move in time, each region may have several intervals, and the conclusion applies separately to each tied choice of cuts. The network lies on an acausal disk spanning the entire specified circle. The proof minimizes an auxiliary real functional on marked trees, proves that its minimizer is a spacetime geodesic forest, and bounds its value when the two binary cuts supply the trial data. Two four-endpoint examples test independent phase choices. The implication for boundary multi-entropy requires separate holographic dictionaries.
+\end{abstract}
+\section{The two costs}\label{sec:setup}
+Picture a disk whose rim carries three colors. An interior wall counts once even though it bounds two colored regions. On a time-reflection slice, any way of cutting the disk into those regions bounds the cost of the cheapest partition from above. In particular one may first separate \(C\) from \(A\cup B\), then separate \(A\) from \(B\) on the remaining side. This is the spatial argument of Balasubramanian et al.~\cite{signal}. For a moving rim the proposed covariant observable instead selects a network stationary under variations in spacetime. At a point where the second cut meets the first, the two tangents along the first cancel, leaving the unit tangent of the second. Thus the physical cuts themselves generally fail the junction equation. We construct a balanced network within their total length. The boundary question motivating this comparison is whether the tripartite multi-entropy \(S_3(A{:}B{:}C)\) can exceed \(S(C)+S_R(A{:}B)/2\), where \(S(C)\) is the entropy of \(C\) and \(S_R\) is reflected entropy. Section~\ref{sec:dictionary} gives the separate assumptions that connect these entropies to lengths.
+
+\paragraph{Geometry and boundary data.}
+Use the universal cover of global three-dimensional anti-de Sitter space (\(\AdS_3\)), the ordinary simply connected vacuum with no branes or identifications. Set the curvature radius to one. Global conformal coordinates have metric
+\begin{equation}
+ g=\sec^2\rho\,(-dt^2+d\rho^2+\sin^2\rho\,d\phi^2),
+ \qquad t\in\mathbb R,\quad 0\leq\rho<\pi/2,\quad\phi\in\mathbb R/(2\pi\mathbb Z).
+ \label{eq:opt}
+\end{equation}
+The boundary at \(\rho=\pi/2\) is a cylinder. The prescribed rim \(\gamma\) is the graph \(t=f(\phi)\) of a smooth periodic function with \(|f'|<1\). This is precisely a smooth strictly spacelike boundary Cauchy circle. The closed spatial hemisphere in \eqref{eq:opt}, with its round distance, is the \emph{optical disk}. Null curves travel at unit optical speed. An acausal section contains no two distinct points joined by a causal curve. A graph over the disk with Lipschitz constant strictly less than one in optical distance is an acausal spatial section. Piecewise smooth or Lipschitz sections suffice for spatial homology.
+
+Take a finite set of distinct marks on \(\gamma\) and label the successive open arcs \(A,B,C\), with a label change at each mark. Each of the three parties has nonempty trace and may have several components. Closures at their common endpoints are understood. The union of the three parties is the whole boundary slice, whose vacuum state is pure. The trace of a bulk region is its collection of open arcs at the rim. A region can have more than one connected component. Spatial homology here means that the relevant curves and rim arcs bound the required regions on a section. This convention also specifies what it means to separate labels when several intervals carry the same label.
+
+\paragraph{The selected binary pair.}
+Distinguish \(C\) and write \(AB=A\cup B\). Make the following regularity, selection and homology assumptions.
+\begin{enumerate}
+\item \(G=\Gamma_{AB}\) is a selected Hubeny--Rangamani--Takayanagi (HRT) multicurve \cite{hrt}, meaning a least-length admissible spacelike extremal curve system with the boundary and spatial homology of \(AB\). In the vacuum disk its smooth components are disjoint boundary-to-boundary geodesics (called spines below), ending once at each \(C\)-transition. The same system with complementary homology has the length for \(C\). Length comparisons between phases use common finite parts as defined below.
+\item In the entanglement wedge of this particular \(G\), choose a regular extremal divider \(e\) with relative \(A{:}B\) homology. More explicitly, there is an acausal wedge section \(R\), bounded by \(AB\) and \(G\), completable to an acausal disk with rim \(\gamma\). Its domain of dependence (the points whose inextendible causal curves meet \(R\), with the usual conformal boundary convention) is that wedge. On \(R\) the divider cuts the \(AB\) region into two labelled regions with the traces \(A,B\). A share of \(G\) may bound either region. The components of \(e\) are disjoint smooth spacelike geodesic arcs, with one ordinary ideal end for each transition internal to \(AB\) and any other endpoints free on \(G\). At a free endpoint the physical tangent of \(e\) is orthogonal to \(G\), as follows by varying the foot along the spine. Proper embeddedness includes distinct free feet and interior disjointness from \(G\). The empty divider is allowed.
+\item Both systems have finitely many components and regular ideal ends, with no other accumulation. A physical least-extremal divider is one allowed choice. The geometric argument works for any pair meeting these binary hypotheses. A tied HRT choice specifies its own wedge, and tied dividers are handled separately within that wedge.
+\end{enumerate}
+\paragraph{The stationary cost.}
+An admissible regular web is a finite, properly embedded graph on some spatial disk with the entire rim \(\gamma\). Its faces admit the three labels with the specified traces, each wall separates unlike labels, and there is one ideal end per transition. Length counts each open edge once with unit tension. Spacetime stationarity means every edge is a spacelike geodesic, and at a free vertex the sum of the outgoing unit tangents is zero as a spacetime vector. This is the fixed-anchor first-variation equation, allowing the vertex to vary in time as well as in space. A bivalent subdivision of a smooth geodesic has no effect. Our witness is a forest (a graph without cycles) with trivalent free vertices and possibly entire two-ended geodesics. If a least web exists, its length equals the infimum defined below.
+
+\paragraph{One cutoff.}
+Fix a smooth boundary defining function \(z\), positive in the interior, vanishing simply at infinity. Truncate every physical ideal end at \(z=\epsilon\) in this same scheme. An ordinary end is an asymptotically radial unit-speed geodesic end with a finite endpoint offset, as derived in Section~\ref{sec:matrix}. The time and angle approach their endpoint with error of order \(z^2\) in global radial coordinates. For a finite system \(K\) with \(N_K\) such ends write
+\[
+ \Lren(K)=\lim_{\epsilon\downarrow0}\bigl(|K|_\epsilon-N_K\log(1/\epsilon)\bigr).
+\]
+Here \(|K|_\epsilon\) is its proper length inside the cutoff. Define \(W_{\rm ext,ren}\) as the infimum of \(\Lren\) over regular separating spacetime-stationary webs. A maximin cost would instead optimize a slice minimum over spanning slices. Our argument works directly with spacetime stationarity.
+
+\begin{theorem}[Vacuum disk comparison]\label{th:main}
+For the rim, finite partition and binary data above, for each choice of distinguished party and each admissible selected pair \(G,e\), there is a regular stationary separating forest \(T\) on an acausal section spanning \(\gamma\) with
+\begin{equation}
+ \lim_{\epsilon\downarrow0}\bigl(|T|_\epsilon-|G|_\epsilon-|e|_\epsilon\bigr)\leq 0 .
+ \label{eq:signal}
+\end{equation}
+Consequently \(W_{\rm ext,ren}\leq \Lren(G)+\Lren(e)\). The witness may depend on the selected pair. Restoring the AdS radius multiplies all lengths and matched differences by that radius.
+\end{theorem}
+
+\paragraph{Proof roadmap.}
+We first replace spacetime vertex positions with positive internal edge parameters and real endpoint offsets on plane trees. The linear geodesic equation determines their embedding data. The resulting real functional has a minimum even when several edges shrink together. Its critical equations recover unit spacelike geodesics and force balance. The geodesics must also lie on one disk with the prescribed rim, and a collapsed junction must resolve into a legal three-color wall system. Ordered boundary coordinates settle both. Finally we insert \(G\cup e\) into the same functional. Each unbalanced foot contributes a signed error whose sign is fixed by the side of its spine containing the wedge cell. The two four-mark tests in Section~\ref{sec:tests} exhibit the role of phase selection explicitly.
+
+\section{Boundary rays and geodesic lengths}\label{sec:matrix}
+Identify the ambient vector space with real \(2\times2\) matrices. The symmetric bilinear form
+\[
+ B(X,Y)=\tfrac12\bigl(\det(X+Y)-\det X-\det Y\bigr)
+\]
+has signature \((2,2)\). The determinant-one quadric has tangent metric \(-B\). Its universal cover gives \eqref{eq:opt}. For example, take
+\[
+ X=\begin{pmatrix}x_{-1}+x_1&x_2+x_0\\ x_2-x_0&x_{-1}-x_1\end{pmatrix},
+ \qquad\begin{aligned}(x_{-1},x_0)&=\sec\rho\,(\cos t,\sin t),\\
+ (x_1,x_2)&=\tan\rho\,(\cos\phi,\sin\phi).\end{aligned}
+\]
+Then \(\det X=x_{-1}^2+x_0^2-x_1^2-x_2^2=1\). A boundary point is represented by a nonzero rank-one null matrix up to positive scale. Its \emph{decoration} \(P_i=\lim zX\) is fixed by the common defining function and the given lift. The two projective factors of a rank-one matrix give the two chiral (light-cone) coordinates on the rim. The angular variables \(\phi+t\) and \(\phi-t\) both increase with \(\phi\). Thus the two induced projective orders agree. A simultaneous reversal of their cyclic traversal is harmless. Below we read affine lists in their common increasing order. For distinct rim points the shorter angular separation exceeds their absolute time separation. The global formula for \(B\) then gives \(B(P_i,P_j)>0\). In paired affine charts sending a common rim point to infinity the other coherently lifted marks have the form
+\[
+ P_i=c_i P(u_i,v_i),\qquad P(u,v)=
+ \begin{pmatrix}uv&u\\v&1\end{pmatrix},\quad c_i>0,\qquad
+ P_\infty=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+Here \(2B(P_\infty,P_i)=c_i\). The two lists \(u_i,v_i\) have the same order starting after the pole. Independent orientation-preserving projective transformations in the two factors are vacuum isometries. In the resulting chart the line element is \((d\zeta^2+du\,dv)/\zeta^2\) for \(\zeta=1/X_{22}>0\), \(u=X_{12}/X_{22}, v=X_{21}/X_{22}\). This chart coordinate need not equal the defining function chosen for length comparisons.
+
+A unit spacelike geodesic on the quadric solves \(X''=X\) because its acceleration is normal and differentiating its unit-speed and norm constraints fixes the coefficient. Along an outgoing ray, \(X(s)=e^s e^{-a_i}P_i+O(e^{-s})\) for proper parameter \(s\) measured from a chosen vertex. Thus its cutoff parameter is \(\log(1/\epsilon)+a_i+o(1)\). Dividing the two exponentials by the growing factor shows that the projective boundary coordinates have errors \(O(e^{-2s})\), giving the radial approach used above. Scaling \(P_i\) by \(e^{\omega_i}\) adds \(\omega_i\) to this offset. The unit geodesic between two ideal ends has the explicit form
+\[
+ X(s)=\frac{e^sP_i+e^{-s}P_j}{\sqrt{2B(P_i,P_j)}} ,
+ \qquad \Lren(ij)=\log\bigl(2B(P_i,P_j)\bigr).
+\]
+The limiting norm-one and unit-speed conditions follow by polarization. All ideal length statements below refer to these endpoint decorations.
+\section{A real variational problem for ideal trees}\label{sec:tree}
+A single geodesic is determined by its ideal ends, but a web has unknown
+junctions. Varying their spacetime positions is a saddle problem. We instead
+vary a finite set of real edge parameters. For each choice of parameters a
+linear equation determines four matrix entries at every junction. The matrices
+are allowed to leave the AdS quadric during this construction. The equations
+for the edge parameters will put the entire graph back on the quadric.
+
+\subsection{Topology and the scalar equation}
+A plane forest is an abstract forest drawn without crossings in a closed disk.
+Its leaves are precisely the marked transitions on the rim, in the specified
+cyclic order. We retain the drawings for which the complementary sectors can be
+assigned the prescribed chamber labels, with different labels on the two sides
+of each edge. A label may occur in several faces. We remember only the plane
+type and the labeling. Suppress unmarked vertices of degree two and allow a
+component consisting of a single chord. All other vertices have degree at
+least three. A tree with $n$ leaves has
+$\sum_v(\deg v-2)=n-2$, summing over internal vertices. Thus there are only
+finitely many reduced types for a fixed boundary partition. We will exhibit
+an admissible starting type using the binary cuts.
+
+Consider one component with $n\ge3$ leaves. Write $v_i$ for the junction
+incident to leaf $i$. Give each finite edge $h$ a parameter length
+$l_h>0$ and give ray $i$ a real shift $a_i$. In the determinant model let
+$P_i$ be its fixed decorated ideal matrix and set $A_i=e^{-a_i}P_i$.
+For tentative vertex matrices $Q_v$, the interpolation between $Q_v$ and
+$Q_w$ at coordinate $t\in[0,l]$ and the interpolation on ray $i$,
+respectively, are
+\begin{align}
+ X(t)&=\frac{\sinh(l-t)}{\sinh l}Q_v
+             +\frac{\sinh t}{\sinh l}Q_w,\label{eq:interpolate}\\
+ X_i(t)&=e^{-t}Q_{v_i}+(e^t-e^{-t})A_i,\qquad t\ge0 .
+ \label{eq:ray-form}
+\end{align}
+Both solve $X''=X$ in the vector space of real matrices. Setting the sum
+of outgoing derivatives equal to zero at each junction gives $DQ=d$, where
+$d_v=2\sum_{i:v_i=v} A_i$. A finite edge contributes the block
+\[
+  \begin{pmatrix}\coth l&-1/\sinh l\\-1/\sinh l&\coth l\end{pmatrix}
+\]
+to the two vertex rows and columns of $D$. Each ray adds $1$ to the incident
+diagonal. In a single real coordinate the quadratic form of an edge is
+\begin{equation}
+  \frac{(q_v-q_w)^2}{\sinh l}
+       +\tanh(l/2)(q_v^2+q_w^2).
+ \label{eq:scalar-edge}
+\end{equation}
+In particular $D$ is positive definite. Write $H=D^{-1}$, and from now on
+use $X_v=(Hd)_v$ for the solved vertex values. Each entry $H_{vw}$ is
+positive. Indeed, the equation with a nonnegative nonzero source cannot have a
+negative minimum, by strict diagonal dominance and nonpositive off-diagonal
+entries. A zero minimum would propagate along every edge to the source.
+Equations \eqref{eq:interpolate}--\eqref{eq:ray-form} therefore express
+every finite point as $X(x)=\sum_i K_i(x)P_i$ with $K_i(x)>0$.
+
+For vertex arrays define $\langle p,q\rangle_B=\sum_v B(p_v,q_v)$,
+where $B$ is the polarized determinant. Our functional for this component is
+\begin{equation}
+ F(l,a)=\sum_h l_h+\sum_i a_i-\frac n2+
+             \frac12\langle d,Hd\rangle_B .\label{eq:reduced-F}
+\end{equation}
+Sum it over components. The quadratic term can be computed by evaluating
+\[
+   -\tfrac12\{\langle Q,DQ\rangle_B-2\langle d,Q\rangle_B\}
+\]
+at its critical point $Q=Hd$. The constant $-n/2$ also has a cutoff
+interpretation. Choose another marked point $j\ne i$ on the prescribed
+spacelike rim. By Section~\ref{sec:matrix}, $B(P_i,P_j)>0$, so the null
+matrix $P'_i=P_j/[2B(P_i,P_j)]$ satisfies $2B(P_i,P'_i)=1$.
+Give the terminal the norm-one value $U_R=e^R P_i+e^{-R}P'_i$ at
+parameter $L=R+a_i$. At fixed initial $Q$ the edge energy is
+\[
+ \coth L\,[B(Q,Q)+1]-2B(Q,U_R)/\sinh L
+       \longrightarrow B(Q,Q)+1-4B(A_i,Q).
+\]
+Subtracting half the quadratic energy from the total parameter length
+and subtracting $nR$ gives \eqref{eq:reduced-F} after elimination. This is elimination of four scalar linear
+equations. It requires no definiteness of $B$. The edge block is also the
+value of $\int_0^l[B(X',X')+B(X,X)]\,dt$ in
+\eqref{eq:interpolate}, by integration by parts. Subdividing a finite edge
+at a bivalent vertex leaves this value unchanged after elimination because continuity
+of the derivative there recovers the original solution on the combined edge.
+On a ray a subdivision of length $l$ followed by shift $a$ induces the
+original leading coefficient $e^{-(a+l)}P$ at the upstream vertex.
+For clarity, eliminating that bivalent vertex from the quadratic gives the
+upstream ray term $B(Q,Q)-4B(e^{-(a+l)}P,Q)$. Its possible constant
+vanishes since $B(P,P)=0$. Thus it also preserves \eqref{eq:reduced-F}.
+
+A two-ended component can be represented with a single bivalent vertex.
+Here $D=2$, and with $s=a_1+a_2$ formula \eqref{eq:reduced-F} becomes
+\[
+ s-1+2B(P_1,P_2)e^{-s}.
+\]
+Since $B(P_1,P_2)>0$, its minimum is $\log(2B(P_1,P_2))$. This is exactly
+the renormalized length of the chord
+$X(t)=(e^tP_1+e^{-t}P_2)/\sqrt{2B(P_1,P_2)}$,
+$-\infty<t<\infty$. We assign that minimum to each chord component.
+This removes the freedom to move its bivalent origin.
+
+\subsection{Compactness, including collapsing edges}
+\begin{lemma}\label{lem:tree-compact}
+The functional attains its minimum over the nonempty finite family of
+admissible plane types, allowing zero-length finite edges to be contracted.
+\end{lemma}
+\begin{proof}
+We give the bounds for one component with $n\ge3$.
+For a scalar branch rooted at $v$, set its root value to $1$, impose zero
+growing term on its ideal ends and solve the scalar equation on the branch.
+Call minus its outgoing derivative the admittance. A ray has admittance $1$.
+If the total distal admittance is $Y$, solving across an edge of length $l$
+gives proximal admittance and distal value
+\[
+ \frac{Y+\tanh l}{1+Y\tanh l},
+       \qquad \frac1{\cosh l+Y\sinh l},
+\]
+respectively. Parallel admittances at a junction add, by the derivative
+condition. For $Y\ge1$ the first fraction lies between $1$ and $Y$.
+Induction bounds every admittance by the number of distal leaves. A unit
+source at $v$ hence gives $H_{vv}$ equal to the reciprocal of the total
+admittance there, at least $1/n$. Crossing an edge away from the source
+transmits at least $e^{-l}/n$ of the proximal value. Since there are
+at most $n-2$ vertices, there is a constant $c_n>0$ with
+\[
+    H_{vw}\ge c_n e^{-d_l(v,w)},
+\]
+where $d_l$ is finite-edge path distance.
+
+Suppose a sequence with $F$ bounded above has
+$N=\sum l_h+\sum |a_i|\to\infty$. After extraction write $b_h,s_i$ for
+the limits of $l_h/N,a_i/N$, respectively. The diagonal ideal pairings
+vanish. Each distinct pair in \eqref{eq:reduced-F} contributes the
+positive term $4H_{v_i v_j}e^{-a_i-a_j}B(P_i,P_j)$.
+Consequently
+\[
+ b_h\ge0,\qquad \sum_h b_h+\sum_i s_i\le0,\qquad
+ w_{ij}:=s_i+s_j+d_b(v_i,v_j)\ge0\quad(i\ne j).
+\]
+Indeed if any $w_{ij}<0$, the corresponding exponential dominates all
+linear terms. Walk around any plane drawing of the abstract tree. In the
+sum of $w_{ij}$ over consecutive leaves, each edge is traversed twice
+and each shift counted twice. Half the sum is therefore
+$\sum b_h+\sum s_i$, so each consecutive $w_{ij}$ vanishes.
+This identity can be tested with \emph{any} auxiliary cyclic order
+induced by the abstract tree, since the traversal counts do not depend on the order. The minimization still uses the prescribed boundary order. For any prescribed
+pair of leaves place all side branches to one side of their connecting
+path. That pair is then consecutive, so every $w_{ij}=0$.
+For an internal edge choose leaves $i,j$ in different off-edge branches at
+one endpoint and $k,m$ in different off-edge branches at the other.
+Then $w_{ik}+w_{jm}-w_{ij}-w_{km}=2b_h$. All $b_h$ vanish.
+The equations $s_i+s_j=0$ for all pairs now force every $s_i=0$, since
+$n\ge3$. This contradicts $\sum b_h+\sum|s_i|=1$.
+
+It remains to rule out loss of the value when some bounded $l_h$ tend to
+zero. For a real forcing vector $p$, minimize
+$q^TDq-2p^Tq$ in the scalar variables $q$. Its minimum is $-p^THp$.
+For bounded $p$ and an upper bound on all $l_h$, these minimizers are uniformly bounded because the ray terms control at least one vertex, and the
+difference terms in \eqref{eq:scalar-edge} control all other vertices
+along their paths from it. Bounded energy then forces equal limiting
+values across a shrinking edge. The lower limit of the quadratic is bounded
+below by the contracted quadratic on these equal values, with forcing
+summed in each cluster. Conversely, every test vector on the contracted
+graph lifts to a test vector constant on each cluster. Its shrinking-edge
+cost tends to zero. This proves convergence of the scalar critical values,
+also for converging $p$. Polarizing and applying this statement to the
+matrix entries proves convergence of $\langle d,Hd\rangle_B$.
+Contracting an internal edge in its small disk neighborhood preserves the
+cyclic sectors and their labels. Different ends stay distinct.
+Thus a bounded sublevel has compact closure in the union of strata. In
+particular each component is bounded below (the positive pair terms also
+give a lower bound when the parameters are bounded). A sublevel of the sum
+therefore bounds the individual components. The finitely many reduced
+types and the chord formula give attainment.
+\end{proof}
+
+\subsection{Why a minimizer lies in spacetime}
+\begin{lemma}\label{lem:tree-stationary}
+At a minimum on its contracted stratum the edge maps are unit-speed
+spacelike geodesics on the AdS quadric, their outgoing unit tangents balance,
+and $F$ is their total renormalized length.
+\end{lemma}
+\begin{proof}
+All surviving lengths are positive, and the shifts vary freely.
+At fixed endpoints on a finite edge the derivative with respect to $l$ of
+its quadratic energy equals $B(X,X)-B(X',X')$. This follows either by
+differentiating the displayed edge block or by evaluating at $t=0$, where
+$X'(0)=(Q_w-Q_v\cosh l)/\sinh l$. The difference is constant along
+the edge since $X''=X$. Changes of the solved vertex values do not contribute
+to the first variation of the critical quadratic. Differentiating
+\eqref{eq:reduced-F} gives
+\[
+  \partial_{l_h}F=1+\tfrac12\{B(X',X')-B(X,X)\},\qquad
+  \partial_{a_i}F=1-2B(A_i,X_{v_i}).
+\]
+The first derivative vanishes on each finite edge. On a ray the conserved
+difference is $-4B(A_i,X_{v_i})=-2$ by the second equation.
+Set $w=B(X,X)-1$. The first integral yields $w''=4w$. At a vertex
+$\sum_{h\ni v}\partial_{\rm out}w=2B(X_v,\sum\partial_{\rm out}X)=0$.
+On ray $i$, \eqref{eq:ray-form} and $2B(A_i,X_{v_i})=1$ give
+$w=e^{-2t}B(X_{v_i}-A_i,X_{v_i}-A_i)$. Integrating $w w''$ by parts
+on all edges cancels vertex terms and yields
+$\int[(w')^2+4w^2]=0$. Hence $B(X,X)=1$ everywhere and $B(X',X')=-1$.
+The ambient acceleration $X''=X$ is normal to the quadric. Thus each edge is
+a geodesic, with unit speed for the physical metric $-B$.
+Its vector Kirchhoff equation is precisely stationarity at a free junction.
+Finally $\langle d,X\rangle_B=\sum_i 2B(A_i,X_{v_i})=n$.
+Formula \eqref{eq:reduced-F} reduces to $\sum_h l_h+\sum_i a_i$, the
+geometric length after subtracting one logarithmic divergence per end.
+\end{proof}
+This establishes the local equations in spacetime. The spatial embedding of
+the graph with the entire moving rim and the exclusion of higher-valent
+junctions require further arguments.
+\section{Why the forest lies on one disk}\label{sec:forest-disk}
+
+The edge equations and force balance are local. Two remote legs might
+still meet, or an edge might be timelike related to an unmarked part of the
+given boundary circle. Both issues matter for the homology of a separating
+web. We prove a strict two-point inequality before imposing trivalence.
+
+\begin{lemma}[Ordering along a tree]\label{lem:ratio}
+Write the harmonic solution on a connected component as
+$X(x)=\sum_i K_i(x)P_i$, where $i$ ranges over its leaves. For any two
+distinct finite points $x,y$, let $p_i$ be the attachment of the end $i$
+to the path $[x,y]$. The positive ratios $r_i=K_i(x)/K_i(y)$ decrease
+strictly with the position of $p_i$ from $x$ to $y$, and agree when the
+positions agree. In the circular order on the leaves they are nondecreasing
+on one arc from a minimum to a maximum and nonincreasing on the return arc.
+\end{lemma}
+\begin{proof}
+Insert bivalent vertices at $x,y$ when necessary. Each $K_i$ solves the
+scalar edge equation with one positive growing coefficient at $i$ and zero
+growing coefficients elsewhere. Positivity at the vertices follows from
+the scalar maximum principle. On a finite edge it follows by positive
+hyperbolic-sine interpolation. On its own ray the source adds a positive
+multiple of $2\sinh s$ to the decaying continuation of the nodal value.
+A two-ended component can use a bivalent midpoint and the same formulas.
+
+Cut at a point $p$. On any branch without the source, the solution equals
+its value at $p$ times the solution with port value one and decaying ends.
+Denote the latter by $h(q\mid p)$ at $q$ in the branch. For $q\ne p$
+one has $0<h(q\mid p)<1$. Indeed a positive interior maximum is impossible
+for $h''=h$. At a vertex a positive maximum would force all outward derivatives
+to vanish by balance, and hence give strictly positive second derivatives.
+The corresponding minimum principle and propagation of zero give strict
+positivity. Thus
+$r_i=h(x\mid p_i)/h(y\mid p_i)$, with a coincident factor interpreted
+as one. If $p_i$ precedes $p_j$, factorizing the two source-free
+continuations across the intervening segment gives
+\[
+ \frac{r_i}{r_j}
+ =\frac{1}{h(p_i\mid p_j)h(p_j\mid p_i)}>1.
+\]
+The continuation factors here refer to the components containing the
+specified target point. Each end of the path has a continuing branch with
+an ideal leaf, so the levels are nonconstant. To see their circular order,
+walk around a thin regular neighborhood of the embedded abstract tree.
+On each side of the path the walk visits all side branches attached at one
+position before moving to the next position, and traverses the other side
+in the reverse order. Ends attached at $x$ or at $y$ extend the respective
+extreme plateaux.
+\end{proof}
+
+\begin{lemma}[Separation in the determinant model]\label{lem:strictpair}
+For distinct finite points of the stationary forest, $B(X,Y)>1$.
+For any finite point $X$ and any positive boundary representative $P$
+on the prescribed circle, $B(X,P)>0$.
+\end{lemma}
+\begin{proof}
+For the second assertion, the positive leaf expansion has at
+least two distinct sources, and $B(P_i,P)>0$ except at a coincident
+boundary point. For $X=X(x),Y=X(y)$ in the same tree consider the function
+\[
+ k(P)=\frac{B(P,X)}{B(P,Y)}
+     =\frac{\sum_i K_i(y)B(P,P_i)r_i}{\sum_i K_i(y)B(P,P_i)}.
+\]
+It is a continuous positive weighted mean of the levels of
+Lemma~\ref{lem:ratio}. Its value exceeds the minimum at a minimum leaf
+and is below the maximum at a maximum leaf. Choose the nondecreasing arc
+between such leaves, interpolate its levels continuously across each
+intervening gap, and use the intermediate value theorem to choose a pole
+$P_*$ on that arc where the interpolant equals $k=k(P_*)$. This value is strictly
+between the extreme levels. Indeed at any nonleaf all weights are positive.
+At a coincident leaf where the interpolant equals $k$, removing that leaf
+alone cannot make its own level an extreme mean. Starting at $P_*$, the
+nonzero numbers $K_i(x)-kK_i(y)$ form a positive block followed by a
+negative block, by the two monotone arcs. A leaf at $P_*$ has zero
+coefficient.
+
+Put $P_*$ at infinity in each oriented projective coordinate. All remaining
+leaves, in their common order, have representatives
+\[
+ P_i=c_i\begin{pmatrix}u_i v_i&u_i\\ v_i&1\end{pmatrix},
+ \qquad c_i>0.
+\]
+Here $2B(P_*,P_i)$ is a positive multiple of $c_i$, as $P_*$ is a positive
+multiple of $\operatorname{diag}(1,0)$. Both $u_i$ and $v_i$ increase
+strictly through the affine list. The matrix $Z=X-kY$ has $Z_{22}=0$.
+Its two off-diagonal entries are the first moments in $u$ and $v$ of the
+signed masses $c_i(K_i(x)-kK_i(y))$. Their total is zero. Both signs occur,
+and all masses of one sign precede all of the other. Thus both first moments
+are strictly of the same sign, by subtracting a coordinate between the two
+blocks from each list before taking the sum. Hence
+\[
+ 0>\det Z=1+k^2-2kB(X,Y),
+ \qquad B(X,Y)>\frac{1+k^2}{2k}\geq1 .
+\]
+
+For two different components their sets of leaves do not interlace:
+two disjoint disk paths cannot join alternately ordered endpoints on a
+circle. Reading just these two leaf sets, there can consequently be only
+two runs of respective membership. Choose points in the two gaps between
+the runs and take them to $0,\infty$ in each oriented projective line.
+In these affine coordinates the leaves of one component have $u_i,v_i>0$,
+those of the other have $u_i,v_i<0$. For each interior point set
+$\zeta=1/X_{22}$, $u=X_{12}/X_{22}$ and $v=X_{21}/X_{22}$. Positivity gives
+$\zeta>0$, and $u,v$ are the respective weighted means of terminal coordinates,
+with weights $c_i K_i$. In particular, $(u_X-u_Y)(v_X-v_Y)>0$.
+Writing $X=\zeta^{-1}\left(\begin{smallmatrix}\zeta^2+uv&u\\v&1\end{smallmatrix}\right)$
+and polarizing the determinant gives
+\[
+ 2B(X,Y)-2=\frac{(\zeta_X-\zeta_Y)^2+(u_X-u_Y)(v_X-v_Y)}{\zeta_X\zeta_Y}>0 ,
+\]
+as required.
+\end{proof}
+
+\begin{lemma}[Full rim and spatial homology]\label{lem:rim}
+The forest given by the stationary edge equations lifts to the prescribed
+time branch and projects to a properly embedded plane forest with the
+prescribed sectors. Its union with the full rim lies on an achronal disk.
+If every free vertex is trivalent the disk can be chosen uniformly
+spacelike in the compactified optical metric.
+\end{lemma}
+\begin{proof}
+Use global time $t$ on the cover, polar angle $\phi$ and
+$0\leq\rho<\pi/2$ on the spatial disk. Recall the metric \eqref{eq:opt}.
+The spatial metric in parentheses is that of the unit closed hemisphere,
+with distance $d_o$. In the quadric embedding the two time coordinates are
+$\sec\rho(\cos t,\sin t)$ and the two spatial coordinates are
+$\tan\rho(\cos\phi,\sin\phi)$. Consequently
+\[
+ B(X,Y)=
+ \frac{\cos(t_X-t_Y)-\sin\rho_X\sin\rho_Y\cos(\phi_X-\phi_Y)}
+      {\cos\rho_X\cos\rho_Y}.
+\]
+The rim is a smooth time graph $t=f(\phi)$ with $\sup|f'|<1$.
+Integrating on a shorter equatorial arc shows $\max f-\min f<\pi$.
+Let $t_0=(\max f+\min f)/2$. The center event $(t_0,\rho=0)$ has
+positive pairing with every positive ray of the rim, and hence with every
+point of the forest. The displayed formula restricts each connected
+component to a lift of $|t-t_0|<\pi/2$ modulo $2\pi$. Choose the lift
+through one of its prescribed ideal ends. All the other ends then have
+their prescribed lifts too, since every prescribed rim time lies in this
+same open interval.
+
+In that strip $|\Delta t|<\pi$. The spherical cosine formula for $d_o$
+therefore turns $B(X,Y)>1$ into $|\Delta t|<d_o$ for distinct finite
+points. Taking the positive conformal boundary representative converts
+$B(X,P)>0$ into the same strict optical inequality against a rim point.
+For two distinct rim points it follows from $\sup|f'|<1$ on the shorter
+equatorial arc. Thus the spatial projection of the compactified forest
+is injective, including at its ideal ends. Compactness makes it an embedding.
+
+For clarity on the face labels, choose a representative leaf in each branch
+incident at a vertex. The cyclic order of the incident branches is the
+cyclic order of those leaves because disjoint paths to the boundary preserve
+this order in an oriented disk. Adjoin the rim intervals as edges to the
+projected forest. Its rotation at each internal vertex is therefore exactly
+the one in the prescribed drawing. The rotation at a boundary leaf is
+fixed by the two rim intervals and its inward leg. Following successive
+half-edges around each face recovers the same face cycles as in that
+drawing. Every interior face meets a rim interval, since a finite forest
+alone encloses no face in the disk interior. Hence the projection induces
+the prescribed chamber traces, also for several components.
+
+The time graph $t=g(p)$ on the closed set $K$ of projected forest and rim
+is 1-Lipschitz in $d_o$. The explicit extension
+$\inf_{p\in K}\{g(p)+d_o(p,q)\}$ agrees with $g$ on $K$ and defines
+an achronal graph over the whole disk. For the strict version at a
+trivalent node the three unit spacelike tangents sum to zero, so every
+pair has physical scalar product $-1/2$. Two of them span a spacelike
+plane containing the third. In global optical coordinates the limiting
+secants within or between these three distinct projected directions thus
+have a common slope bound below one. More explicitly, for points on
+different incident arms at distances $s,t$ from the vertex, their
+first-order projected difference has norm at least a positive constant
+times $s+t$. Smooth edge parametrizations then preserve the margin in
+a neighborhood. A single edge has its margin by smooth spacelikeness.
+At an ideal endpoint $X(s)=e^sA+O(e^{-s})$ shows that
+$\pi/2-\rho$ is of order $e^{-s}$, while $t-t_i$ and $\phi-\phi_i$
+are $O(e^{-2s})$. The projected leg has inward radial tangent with zero
+time derivative. Together with the rim tangent it spans a spacelike plane
+since $|f'|<1$. The same secant estimate works there. Compactness of
+$K$ handles pairs away from the diagonal by the strict two-point
+inequality. There is consequently one $L<1$ with
+$|g(p)-g(q)|\leq Ld_o(p,q)$ for all $p,q\in K$. Using $Ld_o$ in
+the extension above gives a uniformly spacelike Lipschitz section with
+the full prescribed rim.
+\end{proof}
+
+\section{Excluding a junction with four or more arms}\label{sec:detach}
+
+\begin{lemma}[Detachment with the prescribed labels]\label{lem:detach}
+A global minimizer of the reduced functional over the allowed plane
+forests has only trivalent free vertices.
+\end{lemma}
+\begin{proof}
+At a vertex $Q$ of degree at least four, some two cyclic sectors have
+the same label, since there are at most three labels. Adjacent sectors
+differ across every retained wall. The two sectors therefore divide the
+arms into two consecutive groups, each with at least two arms. Separating
+the vertex into two unattached ports opens a passage of the repeated
+color. To realize this change in a small disk around the vertex,
+join the ends of each consecutive group to its own port, and give the
+strip between ports the common sector label. All branches continue to
+leaves, so both new components have at least two ends.
+
+Hold the old edge lengths and terminal shifts fixed. For group $j=1,2$
+with assigned port value $q$, the sum of its outgoing derivatives there
+is $V_j-Y_jq$. Here $Y_j>0$ is the admittance of the decaying homogeneous
+problem. Each source leaf in that group contributes a strictly positive
+multiple of $P_i$ to $V_j$. Indeed, with port value zero the single-source
+scalar solution is positive in its incident branch, and its derivative
+at the port is strictly positive by the scalar equation and uniqueness.
+The other branches contribute zero for that source. At the original
+balanced point one has $Q=(V_1+V_2)/(Y_1+Y_2)$. Put $r=V_1-Y_1Q$.
+The other outgoing sum is $-r$. Since each tangent at $Q$ is tangent
+to the quadric, $B(Q,r)=0$.
+
+Choose an affine pole in a gap separating the two groups of leaves in
+the cyclic order of this tree. Then the first group's leaf coordinates
+all precede the second group's coordinates in both $u$ and $v$. Write
+$w_j=(V_j)_{22}>0$ and $m_j=(V_j)_{12}/w_j$. Each $m_j$ is the weighted mean
+of $u$ in the corresponding group. Differentiating $u=Q_{12}/Q_{22}$
+in the tangent direction $r$ gives
+\[
+ du(r)=\frac{w_1}{Q_{22}}(m_1-u(Q))
+      =\frac{w_1w_2}{Q_{22}(w_1+w_2)}(m_1-m_2).
+\]
+The same formula for $dv(r)$ uses the corresponding means of $v$, also
+strictly ordered. Thus $du(r)dv(r)>0$. In these coordinates the induced
+physical quadratic form is $-B(r,r)=\zeta^{-2}(d\zeta(r)^2+du(r)dv(r))$,
+so the resultant $r$ is strictly spacelike.
+
+After eliminating all the group's other vertex values, its quadratic
+edge energy depends on $q$ as $Y_jB(q,q)-2B(V_j,q)$ plus a constant:
+its differential is minus twice the outgoing flux paired with $dq$,
+by integration by parts. The detached free port has harmonic value
+$q_j=V_j/Y_j$. The quadratic energy difference between detached and shared
+ports is $-\sum_jY_j B(q_j-Q,q_j-Q)$. The reduced functional contains
+minus one half of this energy, with all parameter lengths still fixed.
+As $q_1-Q=r/Y_1$ and $q_2-Q=-r/Y_2$, it follows that
+\[
+ F_{\mathrm{detached}}-F_{\mathrm{shared}}
+   =\tfrac12(Y_1^{-1}+Y_2^{-1})B(r,r)<0 .
+\]
+This compares values of the reduced functional. Detached harmonic ports
+need not already be physical stationary vertices. Bivalent subdivisions
+can be suppressed by composition of the edge equations, and a two-ended
+component can take its minimum over the total shift. Neither step raises
+the value. This contradicts global minimality. The remaining unit-tension
+trivalent junctions have the $120^\circ$ geometry and the strict carrying
+section proved in Lemma~\ref{lem:rim}.
+\end{proof}
+\section{Comparison with the selected binary cuts}\label{sec:trial}
+It remains to connect the minimum just constructed to a number fixed by the physical pair. The trial has physical geodesic edges but unbalanced vertices. Solving its linear vertex equations changes its auxiliary cost by a quantity we can sign.
+
+\begin{lemma}[A trial drawing with the right traces]\label{lem:raw}
+On the completed binary section, \(G\) and a subset of the components of \(e\) form a plane forest with one leaf at each transition. Its cost is at most \(\Lren(G)+\Lren(e)\). Each connected component that contains a foot is in the closure of a single \(AB\) cell cut out by \(G\).
+\end{lemma}
+\begin{proof}
+Each component of \(G\) is a simple proper chord. Successive disjoint chords cut the disk into cells, each of which meets a rim interval. The prescribed binary homology colors the cells by \(AB\) or \(C\). Each spine has a single adjacent \(AB\) cell along its length. The arcs of \(e\) are drawn in the \(AB\) cells and separate \(A\) from \(B\). There are no closed spacelike geodesics in the global vacuum because a unit geodesic has ambient form \(U\cosh s+V\sinh s\) with independent \(U,V\). No smooth component of the divider can pass through a spine foot, since the feet are endpoints and the divider is properly embedded.
+
+If the union contains a cycle, there is a face without a rim interval. One way to see this is to choose a bounded face inside a simple cycle, in the open disk. All ideal vertices are leaves and hence cannot belong to the cycle. A \(C\) cell cannot be such a face, since the spines alone enclose none and \(e\) is on their \(AB\) side. Thus the face is in an \(AB\) cell. Every portion of its boundary away from \(G\) is a whole component of \(e\) since there is no interior branch of \(e\), and no other end or intersection in the open arc. Each such arc separates this face from the opposite binary color. Recolor the face by that color and delete all these arcs. There is at least one, and its two ends are finite (an ideal end borders a nonempty rim interval on either side locally). The traces and the outer spines are preserved, and the removed proper length is positive. Suppress any bivalent subdivision now lying on a smooth spine. Repeating gives an acyclic trial. In particular a least divider could not have required such a deletion.
+
+Every \(C\)-transition has a spine end and every internal \(A/B\)-transition a divider end. Each surviving wall separates the two colors on its sides. At each foot one follows a divider of its \(AB\) cell or a spine bounding that same cell. Since a spine bounds only one \(AB\) cell, a connected chain through these junctions cannot reach a different \(AB\) cell. This proves the assertions, including the case of isolated chords with no junction.
+\end{proof}
+
+\begin{lemma}[Sign at the free feet]\label{lem:budget}
+At the physical lengths and shifts of the forest in Lemma~\ref{lem:raw}, the reduced functional \(F\) is at most the forest's physical renormalized length.
+\end{lemma}
+\begin{proof}
+On a component with vertices, write \(Y_v\) for the physical vertex positions. Use its measured finite lengths \(l_h\) and the offsets \(a_i\) of its physical rays. The raw length is \(L_0=\sum_h l_h+\sum_i a_i\). Reuse \(D,H,d\) of Section~\ref{sec:tree}; \(X=Hd\) solves the linear equations for the same parameters. The array \(b=d-DY\) is the sum of the physical outgoing derivatives at each vertex, by the two interpolation formulas. At a free foot the opposite spine tangents cancel. There \(b_v\) is the unit divider tangent directed into its own cell. At any auxiliary smooth subdivision \(b_v=0\). For \(n\) ends the physical-ray normalization gives \(2B(A_i,Y_{v_i})=1\), and hence \(\langle d,Y\rangle_B=n\). Since \(D\) is symmetric and \(DX=d\), \eqref{eq:reduced-F} gives the exact identity
+\begin{equation}
+ 2(F_{\rm trial}-L_0)
+ =\langle d,X-Y\rangle_B
+ =\langle d-DY,X\rangle_B
+ =\sum_v B(b_v,X_v).
+ \label{eq:raw}
+\end{equation}
+Equivalently \(X-Y=Hb\). Tangency gives \(B(b_v,Y_v)=0\), so the last expression is also \(\langle b,Hb\rangle_B\). Scalar positivity of \(H\) alone cannot sign this expression in signature \((2,2)\).
+
+Fix one foot. Send the two ends of its spine to \(0,\infty\) in both projective lines, so the spine is \(Y_s=\operatorname{diag}(e^s,e^{-s})\). We verify how the side seen on the binary section determines both off-diagonal signs. For a point \(Q\) of that section away from the spine, separation from its two ideal ends makes \(Q_{11},Q_{22}\) positive. Acausality against the whole spine gives
+\[
+  B(Q,Y_s)=\tfrac12(Q_{11}e^{-s}+Q_{22}e^s)>1\qquad(s\in\mathbb R).
+\]
+This is the strict optical inequality of \eqref{eq:opt} in the quadric, as in Lemma~\ref{lem:rim}. The minimum is attained at a finite \(s\), so \(Q_{11}Q_{22}>1\). The determinant equation gives \(Q_{12}Q_{21}>0\). The signs are thus constant on each connected side of the spine in the disk and match the corresponding boundary interval by continuity to an interior point of that interval. At the foot \(b_v\) is perpendicular to the spine and tangent to the quadric, hence off-diagonal. Unit speed gives \((b_v)_{12}(b_v)_{21}=1\). Following the opening divider into its cell fixes those signs to be its inward signs.
+
+By Lemma~\ref{lem:raw}, all leaves of this connected trial component lie on that spine or in its closed inward boundary interval. In the paired charts their coordinates have the same inward signs, with vanishing off-diagonal entries at the spine ends. Thus at every such leaf
+\[
+ B(b_v,P_i)=-\tfrac12\bigl((b_v)_{12}(P_i)_{21}+(b_v)_{21}(P_i)_{12}\bigr)\leq0.
+\]
+The solved value \(X_v\) is a positive linear combination of those same leaves, so \(B(b_v,X_v)\leq0\). Each foot can be checked in its own chart because \(B\) is invariant. Equation~\eqref{eq:raw} proves the bound. An isolated two-ended chord has its physical length as its assigned value of \(F\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Lemma~\ref{lem:raw} supplies a nonempty family of plane types. Minimize their functional over all allowed types. Lemmas~\ref{lem:tree-compact} and~\ref{lem:tree-stationary} give a minimizing forest on the quadric and identify its cost. Lemmas~\ref{lem:strictpair}--\ref{lem:detach} give trivalence, the correct lift and an acausal disk with the prescribed colored faces. With \(T\) this physical forest, the comparison is
+\[
+  W_{\rm ext,ren}\leq \Lren(T)=\min F
+       \leq F_{\rm trial}\leq L_0\leq \Lren(G)+\Lren(e).
+\]
+Here \(F_{\rm trial},L_0\) are summed over all trial components. Both sides have exactly one ideal end per marked transition. Restoring their common logarithms gives \eqref{eq:signal} for the fixed ideal curves. No interchange of an infimum with a cutoff limit enters this deduction. Relabeling proves the other two inequalities, with each divider taken in its corresponding wedge.
+\end{proof}
+\section{Two different phase ties with four moving marks}\label{sec:tests}
+Independent projective transformations can match any two cyclically ordered triples, so a test of genuinely independent chiral data at the anchors needs at least four marks. With four marks, the left and right projective cross-ratios are invariants and can disagree. The following configurations also distinguish two possible meanings of a phase tie.
+
+In both tests use the affine decorations \(P(u,v)\) of Section~\ref{sec:matrix} and \(P_\infty\). We write \(0=(0,0)\) and \(\infty=(\infty,\infty)\) for the corresponding marked points. To construct a full boundary curve, a smooth orientation-preserving circle diffeomorphism suffices to interpolate any two strictly cyclically ordered finite lists. For instance choose a positive smooth derivative in angular coordinates with the required integral between each pair of successive marks, using a small constant plus an interior bump on each interval. Its graph in the two chiral circles has strictly spacelike tangent and the degree-one lift gives a Cauchy rim. Positive rescaling of a smooth defining function can prescribe all the displayed decorations at finitely many points. In this convention
+\[
+ 2B(P_i,P_j)=(u_i-u_j)(v_i-v_j),\qquad 2B(P_i,P_\infty)=1
+\]
+for finite affine marks with \(c_i=1\). All logarithms in the tests are natural.
+
+\subsection{Two selected HRT surfaces with different wedges}
+Put \(p_1=0,\ p_2=(1,1),\ p_3=(3,3/2),\ p_4=\infty\), and label the successive open arcs \(A,C,B,C\), starting with \(p_1p_2\). The two permitted noncrossing HRT pairings and their physical costs are
+\[
+\begin{array}{cclc}
+ G & \Lren(G) & AB\text{ side} & \Lren(e)\\ \hline
+ (12)(34)&0&\text{two caps}&0\\
+ (14)(23)&0&\text{connected}&\arcosh(1+\sqrt{9/2}).
+\end{array}
+\]
+Here \((ij)\) denotes the complete geodesic between marks \(i,j\). The two exponentiated costs are respectively \(1\) and \((3-1)(3/2-1)=1\). The alternating pairing intersects on any carrying disk. A spacelike geodesic with a given ideal pair is unique on the allowed lift, and there is no closed component. Both permitted pairings are admissible by the disjoint-chord separation and disk argument of Lemmas~\ref{lem:strictpair}--\ref{lem:rim}. The left and right cross-ratios in the convention \((u_2-u_1)/(u_3-u_1)\) for \(u_4=\infty\) are \(1/3\) and \(2/3\). In either chiral factor the pairing costs before the logarithm are proportional to its successive gaps \(u_2-u_1\) and \(u_3-u_2\), or their \(v\) analogues. These are \(1,2\) on the left and \(1,1/2\) on the right. Independent chiral minimization would choose inconsistent topologies.
+
+For the connected wedge use the two spine parametrizations
+\(Y_s=\operatorname{diag}(e^s,e^{-s})\) and \(Z_t=e^tP_2+e^{-t}P_3\), where \(P_i=P(u_i,v_i)\). The latter has determinant one since \(2B(P_2,P_3)=1\). Polarization gives
+\[
+ B(Y_s,Z_t)=\cosh(s-t)+\tfrac12\bigl(e^{s+t}+\tfrac92e^{-(s+t)}\bigr).
+\]
+The independent variables \(s-t,s+t\) give minimum \(1+\sqrt{9/2}\), attained uniquely. The geodesic between the minimizing points has length \(\arcosh B\) and is perpendicular to both spines by the zero derivatives. In a connected strip between these spines a divider with no ideal transitions must join the two sides. There is no geodesic with two distinct orthogonal feet on a single spine because the unique geodesic segment between points of that spine runs along it. Thus the common perpendicular gives the selected divider.
+
+For admissibility, let \(Y_*, Z_*\) be these minimizing feet and \(d\) their separation. Along the connector the point at parameter \(r\in[0,d]\) is the hyperbolic-sine interpolation of \(Y_*,Z_*\) in \eqref{eq:interpolate}. It pairs positively with every rim ray, being a nonnegative combination of the two feet. Orthogonality gives its pairing with a point at signed spine distance \(h\) from \(Y_*\) as \(\cosh r\cosh h\), and at the other spine as \(\cosh(d-r)\cosh h\). This follows by writing the segment from a foot as its position times \(\cosh r\) plus its unit tangent times \(\sinh r\). The pairings exceed one off coincidence. The raw stars have orthogonal spacelike directions spanning a spacelike plane. The lift and strict-section extension of Lemma~\ref{lem:rim} now apply. On this disk the connecting segment is on the common side and separates the \(A,B\) traces. In the two-cap wedge they are already separated. The forest \((12)(34)\) has cost zero and separates \(A,B,C\) on the disk. It provides a stationary witness in both rows, although the wedge and its divider differ.
+
+\subsection{Two selected dividers in one wedge}
+Now put \(p_1=0,\ p_2=(1,1),\ p_3=(4,9),\ p_4=\infty\). The successive arcs are \(A,B,A,C\). There is a unique spine \(G=(14)\) with \(\Lren(G)=0\). In its inward half-disk one can use either the chord \((23)\) cutting off the \(B\) interval, or one perpendicular leg from each internal transition to \(G\). These exhaust the choices because each marked end has degree one, each component has two ends, a closed geodesic is impossible, and an additional nontrivial free-to-free orthogonal segment on this sole spine is impossible. The chord costs \(\log[(4-1)(9-1)]=\log24\).
+
+For an inward mark \((U,V)\) let \(z_*=\sqrt{UV}\), \(Y_*=\operatorname{diag}(z_*,1/z_*)\) and
+\[
+ b_*=\begin{pmatrix}0&U/z_*\\V/z_*&0\end{pmatrix},
+ \qquad X_*(s)=Y_*\cosh s+b_*\sinh s,\quad s\ge0 .
+\]
+Write \(Y_\lambda=\operatorname{diag}(\lambda,1/\lambda)\) for a spine point, \(\lambda>0\). The pairing \(B(P(U,V),Y_\lambda)=(\lambda+UV/\lambda)/2\) has its unique critical point at \(\lambda=z_*\). Its off-diagonal tangent has unit length and is orthogonal to the spine. Since \(P(U,V)=z_*(Y_*+b_*)\), the offset of its ray is \(\log(2z_*)\). For the two legs the feet occur at \(z_*=1,6\), and the sum is \(\log 2+\log 12=\log24\).
+
+Both dividers meet the spatial homology condition. For the direct chord and the spine use the noninterleaving endpoints. For the two legs, label them by their feet \(1,6\). Their mutual pairing is
+\[
+ B(X_1(s),X_6(t))
+ =\frac{37\cosh s\cosh t-13\sinh s\sinh t}{12}>1 .
+\]
+Indeed the numerator equals \(24\cosh s\cosh t+13\cosh(s-t)\). Each leg pairs with the spine point at \(\lambda>0\) by \(\cosh s\,\cosh(\log(z_*/\lambda))\), with equality to one only at its foot. The expression \(X_*(s)=e^{-s}Y_*+\sinh(s)P(U,V)/z_*\) gives positive pairing with the full rim. As above, the uniform local slope margin holds at each orthogonal foot. The full configuration therefore has a carrying disk, and the two legs bound the \(B\) trace relative to the spine segment between their feet. Both dividers are selected within this same wedge.
+
+We can test more than equality of the physical costs. For the two-foot drawing the finite edge length is \(\log6\), each node has two terminal rays, and the matrices of Section~\ref{sec:tree} are
+\[
+ D=\frac{1}{35}\begin{pmatrix}107&-12\\-12&107\end{pmatrix},
+ \qquad H=D^{-1}=\frac{1}{323}\begin{pmatrix}107&12\\12&107\end{pmatrix}.
+\]
+Here \(\coth(\log6)=37/35\) and \(\csch(\log6)=12/35\). The unit defects satisfy \(B(b_1,b_1)=B(b_6,b_6)=-1\) and \(B(b_1,b_6)=-13/12\). Thus \eqref{eq:raw} yields
+\[
+ F_{\rm trial}-(\Lren(G)+\Lren(e))
+  =\tfrac12\langle b,Hb\rangle_B
+  =\frac{-214+24(-13/12)}{2\cdot323}=-\frac{120}{323}.
+\]
+In particular a stationary witness has renormalized length at most \(\log24-120/323\). The rational correction evaluates the auxiliary functional at the supplied binary lengths and shifts. Minimization can lower it further.
+\section{Relation to previous results}\label{sec:prior}
+\paragraph{Time symmetry and the covariant prescription.}
+The closest comparison is Sec.~III, Eqs.~(7)--(14), of Balasubramanian, Kang, Cummings, Murdia and Ross \cite{signal}. In any bulk dimension on a time-reflection slice, they bound the minimum three-party separating area by the area for \(C\) plus the \(A{:}B\) wedge cross-section. Their result includes disconnected parties, relabelings and the equal-time vacuum tripod. The binary union bounds a spatial minimum there. In Theorem~\ref{th:main} the mediator between that same union and a \emph{spacetime-stationary} candidate is the signed identity \eqref{eq:raw}. Gadde, Krishna and Sharma specify the anchored homologous subwebs and propose least-extremal selection and a maximin interpretation \cite[Eq.~(30) and Sec.~IV.A]{soap}. An equivalence with maximin would itself require a proof. The argument given here uses neither that equivalence nor a simultaneous maximizing slice.
+
+\paragraph{A known unequal-time tripod and its winding classes.}
+Fujiki and Tasuki study adjacent intervals \(A=[x_1,x_2]\), \(B=[x_2,x_3]\) and their complement after a heavy local quench \cite{ft1,ft2}. A common observation time in the quench coordinates can give unequal lifted global times \(\tau_i\). Their computation explicitly extremizes the single bulk junction. In their conical-defect regime, \(\theta_i\) are endpoint angles, \(\alpha\) sets the angular identification and a winding class \(T\) assigns integers \(\ell_i\) to the three lifts modulo a common shift. Set \(m_{ij}=\ell_i-\ell_j\), and let \(\varrho_i\) be the large radial location of the \(i\)-th regulator endpoint. For cyclic pairs put
+\[
+ I_{ij}=\cos(\tau_i-\tau_j)-\cos(\theta_i-\theta_j+2\pi\alpha m_{ij}) .
+\]
+For an admissible class these spacelike pair invariants are positive. In radius-one length units the compatible pair length is
+\(L_{ij}(m_{ij})=\log I_{ij}+\varrho_i+\varrho_j-\log 2\) up to cutoff errors. Their fixed-class result is
+\[
+ L_{\rm tripod}(T)=\tfrac12\sum_{ij}\log I_{ij}
+       +\sum_i\varrho_i+\tfrac32\log(2/3).
+\]
+Consequently its excess over half the sum of the three \emph{compatible} pair lengths is \(3\log(2/\sqrt3)\). These are Eqs.~(17), (20) and Appendix~C, Eqs.~(50)--(57), of the revised paper \cite{ft2}. See also the original treatment \cite[Secs.~4.1 and 6]{ft1}. Their Eq.~(24) compares the product for a common tripod winding to the product of three independent pair minima. Every common winding is a candidate for each binary minimum. This gives a nonnegative vacuum-subtracted genuine multientropy, with equality when one allowed tripod realizes all three pair minima, including ties.
+
+Those binary operands are three \emph{boundary-to-boundary} geodesic lengths. The operand \(\Lren(e)\) in \eqref{eq:signal} is a divider relative to a particular HRT spine system, and can have two free feet or vanish. With more than three marks there can also be independent chiral cross-ratios, several vertices, or several components. In the first test in Section~\ref{sec:tests}, even fixing the value of the selected HRT length leaves two different divider costs. Hence the single-tripod identity and the minimization over compatible windings do not imply the upper bound proved here. Both versions of the quench paper identify disjoint intervals as a further problem. The revision explicitly notes their additional cross-ratios and junctions. The current theorem concerns the global vacuum cover, which has no winding sectors.
+
+\paragraph{Related geometric constructions.}
+Harper, Takayanagi and Tsuda \cite[Secs.~2.3 and 3.3]{harper} study trivalent networks on a static vacuum slice and compare low-index boundary observables. Alkalaev and Pavlov \cite{alkalaev} develop weighted Steiner trees on the hyperbolic disk in fixed conformal-block channels. Anegawa, Suzuki and Tamaoka \cite[Sec.~3]{anegawa} use embedding-space extremization and study vacuum and black-hole examples. These works establish the significance of individual networks and their junction equations. The issue here is control of an admissible separating competitor across all finite color orders against the chosen binary cost. A different possible construction is a maximal spacelike surface spanning the boundary curve \cite{bonsante}. Its vanishing mean curvature only imposes \(\operatorname{tr}\mathrm{II}=0\) on its second fundamental form. For an intrinsic unit-speed geodesic of tangent \(v\) to be an ambient geodesic one also needs \(\mathrm{II}(v,v)=0\) along it.
+
+Czech and Dong transfer contraction inequalities for ordinary binary holographic entropies to time-dependent configurations in two boundary dimensions \cite{czech}. The free vertex and relative divider introduce additional variables here. The multi-entropy cone construction of Ju and Zhao uses time-reflection symmetry in its geometric realization \cite{cone}. Balasubramanian, Jiang and Ross discuss dynamical tripartite signals and the outstanding genuine-multi-entropy comparison \cite[Secs.~2 and 8]{dynamics}. Ju et al.\ compute a dynamical genuine tripartite multi-entropy in an adjacent Vaidya configuration \cite{vaidya}. These comparisons delimit the contribution claimed here. A general priority or classification claim would require a wider search.
+
+\section{Conditional boundary consequence and open target}\label{sec:dictionary}
+For a regulated pure state on \(A,B,C\), \(S(C)\) is the von Neumann entropy of the reduced density matrix on \(C\). Given \(\rho_{AB}\), vectorize its positive square root in the doubled Hilbert space \(AB\,A^*B^*\). The entropy of \(AA^*\) in that normalized pure state is the reflected entropy \(S_R(A{:}B)\) \cite{df}. The tripartite multi-entropy \(S_3(A{:}B{:}C)\) uses the replica construction of \cite{soap}. For integer \(n\), form \(n^2\) copies of the state and its conjugate on a periodic \(n\)-by-\(n\) grid. Contract the indices of one party at the same site and those of the other two after shifts by one site in the two independent grid directions. Call the resulting scalar \(Z_n\); \(Z_1\) is the squared norm. In the continuation of this prescription,
+\[
+ S_3=-\left.\partial_n\log\!\left(Z_n/Z_1^{\,n^2}\right)\right|_{n=1}.
+\]
+The analytic continuation is part of the boundary prescription. The subscript \(3\) denotes the number of parties.
+
+Write \(S^{\rm ren},S_R^{\rm ren},S_3^{\rm ren}\) for the entropy finite parts in the common endpoint subtraction scheme of Section~\ref{sec:setup}. Suppose the leading classical holographic prescriptions identify
+\begin{equation}
+ S^{\rm ren}(C)\longleftrightarrow\frac{\Lren(G)}{4G_N},\quad
+ S_R^{\rm ren}(A{:}B)\longleftrightarrow\frac{2\Lren(e)}{4G_N},\quad
+ S_3^{\rm ren}(A{:}B{:}C)\longleftrightarrow\frac{W_{\rm ext,ren}}{4G_N},
+ \label{eq:dict}
+\end{equation}
+where \(G_N\) is the three-dimensional Newton constant, \(G\) is the physical HRT choice, \(e\) its physical wedge divider, and the last entry uses the regular least-extremal prescription with full-rim homology. Theorem~\ref{th:main} controls \(W_{\rm ext,ren}\), the infimum of the finite parts of fixed webs. Interchanging the cutoff limit with the infimum would require a separate proof. The factor of two comes from the doubled reflected surface \cite{df}. Under these identifications Theorem~\ref{th:main} implies in the vacuum at order \(1/G_N\)
+\[
+ S_3^{\rm ren}(A{:}B{:}C)\leq S^{\rm ren}(C)+\tfrac12 S_R^{\rm ren}(A{:}B)
+\]
+in the balanced common-cutoff limit, with the two other distinguished-party versions. The proof does not derive the covariant replica saddle, its selection at a tie, or its continuation to \(n=1\). Replica symmetry can break for integer replicas in related gravitational computations \cite[Sec.~5.2]{replica}. Subleading quantum terms require further input.
+
+The geometric open problem is the common-scheme comparison \(W_{\rm ext,ren}\leq\Lren(G)+\Lren(e)\) for every admissible selected pair in an ordinary, smooth time-dependent asymptotically \(\AdS_3\) Einstein spacetime with \(\mathrm{Ric}(k,k)\ge0\) for null \(k\), the appropriate causal and homology hypotheses, and all admissible topological sectors. A bound on the supremum of the minima on spanning slices alone would still need a transfer to the least-extremal web or a direct extremal comparison. The proof here uses the vacuum linear geodesic equation and the ordered ideal rays of a disk. General matter, winding in quotients, and the microscopic dictionary lie outside its conclusion.
+
+\paragraph{Use of AI.}
+The original research and manuscript were developed with ChatGPT Pro. AI assistants contributed mathematical reconstruction, phase calculations, comparisons with the literature, and internal proof review. A separate ChatGPT Pro review checked the vacuum argument and the phase examples against both versions of the heavy-quench comparison. The revisions specify the marked-ray normalization, the finite-part length of the witness, and the shared renormalization convention in the conditional boundary interpretation.
+
+\begin{thebibliography}{99}
+\bibitem{signal} V.~Balasubramanian, M.~J.~Kang, C.~Cummings, C.~Murdia and S.~F.~Ross,
+\emph{Purely GHZ-like entanglement is forbidden in holography}, Phys. Rev. Lett. \textbf{136}, 031602 (2026). \arx{2509.03621}.
+\bibitem{hrt} V.~E.~Hubeny, M.~Rangamani and T.~Takayanagi,
+\emph{A covariant holographic entanglement entropy proposal}, JHEP \textbf{07} (2007) 062. \arx{0705.0016}.
+\bibitem{soap} A.~Gadde, V.~Krishna and T.~Sharma,
+\emph{New multipartite entanglement measure and its holographic dual}, Phys. Rev. D \textbf{106}, 126001 (2022). \arx{2206.09723}.
+\bibitem{ft1} K.~Fujiki and K.~Tasuki, \emph{Multi-entropy in heavy local quenches}, original version (2026). \arx{2606.12526v1}.
+\bibitem{ft2} K.~Fujiki and K.~Tasuki, \emph{Saddle incompatibility generates genuine multientropy in heavy local quenches}, revised version (2026). \arx{2606.12526v2}.
+\bibitem{harper} J.~Harper, T.~Takayanagi and T.~Tsuda, \emph{Multi-entropy at low R\'enyi index in 2d CFTs}, SciPost Phys. \textbf{16}, 125 (2024). \arx{2401.04236}.
+\bibitem{alkalaev} K.~B.~Alkalaev and M.~Pavlov, \emph{Perturbative classical conformal blocks as Steiner trees on the hyperbolic disk}, JHEP \textbf{02} (2019) 023. \arx{1810.07741}.
+\bibitem{anegawa} T.~Anegawa, S.~Suzuki and K.~Tamaoka, \emph{Black hole as a multipartite entangler: multi-entropy in AdS$_3$/CFT$_2$}, PTEP (2026) 043B03. \arx{2512.21037}.
+\bibitem{bonsante} F.~Bonsante and J.-M.~Schlenker, \emph{Maximal surfaces and the universal Teichm\"uller space}. \arx{0911.4124}.
+\bibitem{czech} B.~Czech and X.~Dong, \emph{Holographic entropy cone with time dependence in two dimensions}, JHEP \textbf{10} (2019) 177. \arx{1905.03787}.
+\bibitem{cone} X.-X.~Ju and Y.~Zhao, \emph{The holographic multi-entropy cone}, JHEP \textbf{09} (2026) 253. \arx{2606.15173v2}.
+\bibitem{dynamics} V.~Balasubramanian, H.~Jiang and S.~F.~Ross, \emph{Time evolution of multi-party entanglement signals}, JHEP \textbf{06} (2026) 055. \arx{2511.16729v3}.
+\bibitem{vaidya} X.-X.~Ju, Y.-W.~Sun, Y.~Zhao and H.-R.~Zhou, \emph{Holographic multipartite entanglement dynamics in AdS$_3$-Vaidya}, JHEP \textbf{10} (2026) 135. \arx{2608.09304v2}.
+\bibitem{df} S.~Dutta and T.~Faulkner, \emph{A canonical purification for the entanglement wedge cross-section}, JHEP \textbf{03} (2021) 178. \arx{1905.00577}.
+\bibitem{replica} G.~Penington, M.~Walter and F.~Witteveen, \emph{Fun with replicas: tripartitions in tensor networks and gravity}, JHEP \textbf{05} (2023) 008. \arx{2211.16045}.
+\end{thebibliography}
+\end{document}
