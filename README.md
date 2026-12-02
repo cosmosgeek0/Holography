@@ -11,3 +11,21 @@ For a moving spacelike boundary circle in the global AdS₃ vacuum, the paper co
 A smooth spacetime with matter separates two proposed costs for three-way partitions with a fixed boundary circle. One cost minimizes on each spatial slice and then maximizes over slices; the other minimizes over stationary spacetime networks. The paper exhibits a strict difference and explains which binary-surface comparisons still hold.
 
 [Read the PDF](full-rim-maximin-gap.pdf) · [Editable LaTeX](full-rim-maximin-gap.tex)
+
+## Pinned geodesics and curvature-controlled tripartite comparisons
+
+A common acausal graph realizes several binary lengths for one fixed interior event. Additional curvature hypotheses give a three-arc comparison. Under strict null convergence alone the free-junction conclusion retains an alternative.
+
+[Read the PDF](pinned-geodesics-curvature.pdf) · [Editable LaTeX](pinned-geodesics-curvature.tex)
+
+## Direct tripartite signal comparisons in stationary and concave time threadings
+
+The paper treats three ideal transitions in a stationary disk and finite partitions under a time-concavity condition. It specifies the clock traces allowed at the fixed collar and the conditions for closed network components.
+
+[Read the PDF](stationary-concave-threadings.pdf) · [Editable LaTeX](stationary-concave-threadings.tex)
+
+## Stable and calibrated tripartite webs in dynamical matter disks
+
+The comparisons persist near specified static and moving-boundary configurations. Calibration gives further examples with threefold symmetry. A local construction computes how inserting a short third-color interval changes the comparison.
+
+[Read the PDF](stable-calibrated-webs.pdf) · [Editable LaTeX](stable-calibrated-webs.tex)

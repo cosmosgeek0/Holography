@@ -1,0 +1,1975 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=26mm,right=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stable and calibrated tripartite webs in dynamical matter disks},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\W}{\mathcal W}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lren}{L_{\mathrm{ren}}}
+\setlength{\emergencystretch}{1.8em}
+\setlist[enumerate]{itemsep=3pt,topsep=5pt,leftmargin=1.7em}
+\title{\bfseries Stable and calibrated tripartite webs\\in dynamical matter disks}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct stationary separating webs whose renormalized length is bounded by the selected HRT curve and relative wedge divider in several time-dependent matter sectors of asymptotically AdS$_3$ geometry. First, the comparison is open near arbitrary static disk cores, including degenerate spatial minimizing forests, and near suitable totally geodesic reference disks. A cone Dirichlet construction gives a corresponding neighborhood of every finite moving-boundary vacuum configuration. Second, a radial calibration produces a stationary tripod on circular disks under an areal growth condition, and an explicit planar contraction extends this mechanism to a class with only threefold rotational symmetry. Third, inserting a sufficiently small third-color interval at a nondegenerate ordinary ideal end produces a genuine new fork with a computable finite-part cost. Under separate compactness and relative-support assumptions it increases the pre-existing margin against each selected binary row by at least $\log(3\sqrt3/4)$ in unit AdS radius. The proofs retain the entire boundary Cauchy circle, the actual binary phase and a common ultraviolet scheme. Each result has explicit causal, end and nondegeneracy hypotheses. The boundary entropy interpretation remains conditional on the holographic dictionaries.
+\end{abstract}
+
+\section{Constructions and scope}\label{sec:overview}
+A stationary three-color web can be compared directly with a selected binary HRT surface $G$ and an extremal relative divider $e$ if one can construct an admissible web within their length budget. The methods here start from a reference stationary web, a calibrated physical carrying disk, or a regular ideal end. These inputs persist in matter sectors that need neither a global negative timelike sectional-curvature bound nor a globally concave time threading.
+
+All lengths have unit asymptotic AdS radius unless explicitly restored. A regular admissible web is a finite, proper, embedded unit-tension spacelike geodesic network with one ordinary ideal end at each prescribed transition. At each free junction the outgoing unit tangent vectors sum to zero. Its complementary chambers have the three prescribed labels on an acausal section spanning the entire boundary Cauchy circle. For one smooth defining function $z$ and $n$ ends set
+\[
+ \Lren(T)=\lim_{\eps\downarrow0}\bigl(|T|_\eps-n\log(1/\eps)\bigr),\qquad
+ W_{\mathrm{ext,ren}}=\inf_T\Lren(T).
+\]
+The theorems give actual witnesses $T$ and consequently bound this infimum of individual finite parts. All claims about a varying phase apply to its own selected wedge and homology. No interchange of the infimum with the ultraviolet limit is needed.
+
+The time-symmetric signal inequality and its binary-union construction are due to Balasubramanian et al.\ \cite[Sec.~III, Eqs.~(11)--(12)]{signal}. The covariant multi-entropy proposal \cite[Sec.~IV.A]{soap} distinguishes extremal and maximin descriptions. Wall's maximin theorem \cite{wall}, the full-boundary restriction of Marolf--Wall--Wang \cite{restricted}, and the finite-cutoff analysis \cite{screen} supply binary ingredients. The moving-vacuum theorem \cite{vacuum-project} supplies the precise compact tree functional used in Section~\ref{sec:cone-open}. Here its metric is perturbed into matter, and the proof must retain physicality, acausality and the selected binary budget through that perturbation. The strict full-rim gap \cite{gap-project} prevents a universal identification of the two selectors. We use a calibrated slice only when an actual stationary witness is proved to minimize on that slice. Paired calibration of interfaces is due to Lawlor--Morgan \cite[Sec.~1.1 and Thm.~2.1]{paired}. The new geometric input in Sections~\ref{sec:areal} and~\ref{three-arms-with-discrete-rotational-symmetry} is a physical Lorentzian geodesic graph and a contracting map on that graph. Riemannian geodesic-net nondegeneracy and Jacobi theory have their own established literature \cite{staffa}; they do not by themselves control the selected Lorentzian binary budget or the ordinary ideal ends.
+
+The source constructions are consolidated around reference continuation and ideal-end modification. The fixed-pin theorem and the all-charge threading extraction are separate proof mechanisms. The elementary vacuum fork constant, implicit-function theorem, curvature index identities and scalar Lipschitz extension are established tools. The claims here concern their assembled geometric consequences with full-rim and phase control. The targeted primary comparison does not establish exhaustive priority.
+
+The later literature also distinguishes the quantities and geometries in play. Naskar's mixed-state signal extensions change the observable through purification \cite[Sec.~III]{naskar}. Ju--Zhao's multicontraction theorem uses time-reflection-symmetric geometry \cite[Thm.~2.3, Secs.~3 and 5]{multicone}. Fujiki--Tasuki's dynamical compatible-winding tripod formulas \cite{heavyquench} are prior results. The extension claimed here is continuation and controlled ideal-end insertion in smooth matter, including the actual binary-phase budget and common rim.
+
+\begin{center}\small
+\begin{tabular}{p{.23\linewidth}p{.40\linewidth}p{.25\linewidth}}
+\toprule
+Construction & Additional input & Boundary data\\
+\midrule
+Static-core continuation & Arbitrary smooth static core, positive lapse, controlled perturbation and ordinary ends & Any fixed finite word\\
+Totally geodesic continuation & Strict NCC on the time-dependent core and static complement & Any fixed finite word\\
+Moving-vacuum continuation & Small regular metric and end perturbation of a fixed vacuum configuration & Any fixed finite moving word\\
+Areal calibration & Circular action, reversed radial compactness, integrated areal bound & Three equal sectors\\
+Threefold calibration & Angle-independent radial optical speed, explicit angular derivative and circumference bounds & Three symmetry-related marks\\
+Interval insertion & Nondegenerate input web, isolated regular macro phases and relative supporting sections & Successive sufficiently small insertions\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tableofcontents
+
+\section{Binary data and the common comparison}\label{sec:binary}
+Balasubramanian, Kang, Cummings, Murdia and Ross derived the time-symmetric signal inequality by joining an RT surface to a wedge cross-section on the spatial slice \cite{signal}. In a time-dependent bulk their union need not lie on a slice maximizing the tripartite minimum. Transporting three extremal legs independently would also lose their common junction. The comparison used below transports the boundaries of two nested homology regions. They furnish an admissible partition on \emph{every} test slice. Only ordinary, unbranched extremal curves generate the two horizon pieces that enter the estimate.
+
+Work in a time-oriented, ordinary smooth $(2+1)$-dimensional Lorentzian manifold with $\mathrm{Ric}(k,k)\geq0$ for all null $k$. Gravity is classical Einstein gravity for the entropy interpretation. Lengths below include the AdS radius. There are no end-of-the-world branes. One boundary Cauchy circle is partitioned into three labels with finitely many distinct transitions. All homology is spatial. We use the region form of homology, so disconnected regions and bulk topology are allowed.
+
+On a regulated test slice $\Sigma$ define
+\begin{equation}
+ m_3(\Sigma)=\inf_{(E_A,E_B,E_C)} J_\Sigma(E_A,E_B,E_C),\qquad M_3=\sup_\Sigma m_3(\Sigma). \label{eq:maximin}
+\end{equation}
+The chambers partition $\Sigma$ with the prescribed boundary traces. $J_\Sigma$ counts each internal interface once. More precisely we allow partitions of finite perimeter in a smooth reference metric, integrating proper length on the reduced interfaces of the partition. On a Lipschitz graph, length means the integral along the lifted rectifiable curve, which defines the tangential derivative even when an ambient spatial gradient has no trace there. On a smooth slice this is the equal-tension partition functional $\tfrac12\sum_i P_\Sigma(E_i;\Sigma^\circ)$. These are competitors for the slice minimum. The slice problem imposes stationarity and junction angle conditions only through minimization. This region formulation implements the homologous subwebs of \cite[Eq.~(30)]{soap} by using the internal boundaries of the chambers.
+
+\subsection*{Causal and existence hypotheses}
+First consider a common finite spacelike rim $n$, fixed \emph{in its entirety} on every test slice. Use the domain of dependence of a compact partial Cauchy surface spanning $n$ in a globally hyperbolic ambient region. In the asymptotic version we use the conformal completion with its usual causal boundary conditions. We assume the following.
+\begin{enumerate}
+\item The selected HRT surface $G=\Gamma_{AB}$ is a smooth, properly embedded spacelike extremal multicurve. It bounds a spatial homology region for $AB$. Its domain $W$ is the entanglement wedge and its trace on the specified boundary slice is $AB$. Purity and complementary spatial homology identify the HRT length with that for $C$.
+\item The chosen wedge cross-section $e$ is an admissible properly embedded smooth spacelike extremal multicurve in $W$ with the relative $A{:}B$ homology. Interior free endpoints lie on $G$ and obey the free-boundary condition. There is an acausal homology section $R$ of $W$, bounded by $AB$ and $G$, on which $e$ bounds a subregion $R_A$ relative to $G$ and $A$. These sections admit the usual completion to a bulk Cauchy section with the prescribed outer boundary. Smooth spacelike sections near the open divider edges suffice for the normal-generator argument. There are finitely many components, with no accumulation except at the prescribed ideal anchors. The empty divider is allowed. This is spatial homology of the \emph{binary} wedge cut. No tripartite web is required on this section. Equivalently one can use the relative horizon in $W$ of \cite[Sec.~7.1]{hh}.
+\item Domains of dependence have their standard Cauchy horizons. In the region of the proof each generator can be traced back to the edge of the initial region and followed up to its first cut or focal point. No generator enters from a naked singularity or an unmodelled timelike boundary. We use global causal closedness on the relevant compact sets (in the completion at infinity), and acausal bulk homology sections up to their prescribed boundary. These assumptions permit smooth exterior regions of black hole spacetimes when the relevant sections and domains have these properties. In this paper the relevant complete spatial section is a disk.
+\item To include rough or null test slices, assume the usual spacelike temporal splitting near each compact regulated graph and a reference spacelike section through $n$. In splitting coordinates the admissible full sections are achronal graphs with fixed boundary value zero. A sufficiently small uniform opening into a locally spacelike full graph stays in the Cauchy class. For example this holds in a smooth globally hyperbolic orthogonal product neighborhood with the graphs extended outside the rim by the reference section. Constants for this operation may depend on the section and regulator. The argument for smooth acausal slices does not use an outer maximum or this opening operation.
+\end{enumerate}
+For ideal boundaries, Sec.~\ref{sec:uv} gives a matched cutoff prescription without requiring finite-wall HRT to agree with asymptotic HRT. All geometric statements concern regular admissible branches as specified above.
+
+\begin{theorem}[Nested representative comparison]\label{thm:main}
+In the common finite-rim problem, for every choice of $G,e$ satisfying these hypotheses,
+\begin{equation}
+                     M_3(A{:}B{:}C)\ \leq\ \len G +\len e .\label{eq:main}
+\end{equation}
+It suffices to take the least admissible extremal cross-section in the selected wedge. The same comparison holds on relabelling $A,B,C$. At a phase tie it holds separately for each admissible choice with its own wedge. For physical surfaces ending at conformal infinity, the corresponding statement is the balanced common-cutoff inequality \eqref{eq:uv} below.
+\end{theorem}
+
+\section{Representatives and the three chambers}
+\begin{lemma}[Length available from one side of an extremal edge]\label{lem:budget}
+Let $K$ be a smooth spacelike extremal curve in the edge of a spatial region $U$. On one specified spatial side of $K$ take the two orthogonal null sheets, future and past, stopped when they leave the Cauchy horizon. On a uniformly spacelike acausal test graph, any measurable part of the cut supplied by these generators has length at most the length of the subset of $K$ that supplies it.
+\end{lemma}
+\begin{proof}
+Parametrize $K$ by proper arclength $a$. Let $X(a,\lambda)$ be the null exponential map, affinely parametrized outward from $\lambda=0$ on either sheet. Before the cut point its transverse length density $j$ has $j(a,0)=1$. Extremality gives initial expansion zero. In three dimensions the twist-free Raychaudhuri equation is $\dot\theta=-\theta^2-\mathrm{Ric}(k,k)$, with $\dot j=\theta j$. Thus $0\leq j\leq1$ on the generating part, by a limit at its endpoint. This is the representative estimate of Wall \cite[Thm.~3]{wall}.
+
+For completeness the estimate also bounds a partial cut. Locally the meeting parameter $h(a)$ with a uniformly spacelike graph is Lipschitz. In coordinates it is a zero of $t(X)-f(x(X))$. Along a future null generator this quantity increases at a rate bounded below in a small compact chart by the strict cone margin, with the reverse sign for a past generator. One can smoothly prolong the geodesics when constructing the local hitting map and then retain only the parameters still on the horizon. The cone estimate for a Lipschitz graph follows from the local Lipschitz bound in an optical norm at a fixed chart centre, shrinking the chart by its spacelike margin. The tangent of the hit map is $X_a+h'X_\lambda$ almost everywhere. Its norm is $j$ because $X_\lambda$ is null and orthogonal to $X_a$. This argument covers focal endpoints by applying the Lipschitz map and area formula there also.
+
+A generator meets the slice at most once. For a fixed $a$, the past and future inward branches cannot both contribute at positive affine distance. From a past hit through the base to a future hit one obtains a causal curve with a corner between distinct null directions, hence a timelike relation. Include a hit at $\lambda=0$ once. Use an auxiliary positive metric for the one-dimensional area formula, weighted by the proper norm of the auxiliary unit tangent. Apply it on a countable family of hit charts, partitioning the source parameter sets to avoid repetitions. Multiple generators arriving at a crossover can only overcount the image. Integration of $j\leq1$ on the disjoint source sets proves the lemma.
+\end{proof}
+
+Set $V=D(R_A)$ and $W=D(R)$ on the completed homology section, using a common ambient development. Monotonicity gives $V\subset W$. The interior of $W$ is causally disjoint from the internal edge $G$. Indeed a point chronologically reachable from that edge is also chronologically reachable from nearby initial points outside $R$. A causal curve through such a point can miss $R$. A point null-related to the edge cannot be in the interior of $D(R)$ either, since every neighborhood then contains chronologically related points. The time-reversed argument handles the past. The same argument applies to other internal edges of developments. In the presence of the physical conformal boundary use the standard causal development with boundary \cite{causality,hh}.
+
+For a uniformly spacelike acausal $\Sigma$, set, up to measure-zero boundaries,
+\begin{equation}
+ E_C=\Sigma\setminus W,\qquad E_A=\Sigma\cap V,\qquad
+ E_B=(\Sigma\cap W)\setminus V . \label{eq:chambers}
+\end{equation}
+The outer interface is on the bulk horizon of $W$. It is supplied by the two inward sheets of $G$. Generators starting at the regulator rim cannot meet the interior of an acausal slice through that rim. The internal $A$--$B$ interface lies in $\Sigma\cap\partial V\cap\Int W$. The edge of $R_A$ consists of $e$, its share of $G$, and its boundary trace. Any generators from the share of $G$, \emph{including rays from corners where $e$ ends}, are excluded by causal disjointness from $\Int W$. Generators from the rim are again excluded. Every remaining generator starts normally on an open smooth part of $e$ and is directed to the $R_A$ side. This follows from the null generator theorem for a Cauchy horizon and orthogonality at a differentiable edge. Equivalently, a nonorthogonal ray can be made timelike from a nearby edge point by varying that endpoint, which excludes it from the horizon. Consequently Lemma~\ref{lem:budget} bounds the two interface lengths by $\len G$ and $\len e$, respectively. No completeness of the induced cut of the inner horizon on $\Sigma$ is needed.
+
+The labels in \eqref{eq:chambers} have the prescribed traces. On the finite rim, take a compact subarc strictly inside one labelled arc and the initial spatial region carrying that label. On the compact spanning section $S$ of the total development, use $R_A$, the closure of $R\setminus R_A$, or the closure of $S\setminus R$ for the three initial labels. The closed complement in $S$ of the relative interior of the chosen region is causally disjoint from the subarc. Compactness and causal closedness exclude it from causal contact with a neighborhood of the subarc. Inside the total development, points in that neighborhood therefore lie in the development of the spatial region carrying the label. The disjoint interiors of the complementary developments give exactly the assigned trace. This also covers an entire boundary component with a single label. At infinity the analogous boundary traces hold for the homology developments; Sec.~\ref{sec:uv} treats their cutoff endpoints.
+
+The two cuts are countably rectifiable with finite length at a finite regulator. On a uniformly spacelike graph the reference and induced lengths are equivalent, so the chamber sets have finite reference perimeter (their interior topological boundaries have finite one-dimensional measure). At almost every reduced interface point precisely two traces occur. Where the two horizons agree, count their shared piece only as part of the outer cut. This proves
+\begin{equation}
+ m_3(\Sigma)\leq J_\Sigma(E_A,E_B,E_C)
+ \leq\len(\Sigma\cap\partial W)_{\rm bulk}
+       +\len(\Sigma\cap\partial V\cap\Int W)_{\rm bulk}
+ \leq \len G+\len e . \label{eq:slice}
+\end{equation}
+Topology enters through the chosen regions themselves. Each chamber's internal boundary is homologous to its prescribed trace, even if disconnected. An interior chamber component can be absorbed into a neighboring label without increasing the partition cost if such components are to be removed. Other windings or cheaper slice partitions may reduce the infimum. Since the argument applies to each actual admissible relative extremal curve, one can take their infimum over all admissible winding sectors.
+
+In the finite EWCS setting there is an independent way to see the inner estimate. Headrick and Hubeny give the EWCS as a minimax over separating time-sheets with the achronal area measured inside $W$ \cite[Eq.~(8.2) in the journal version]{hh}. Intersect the two sides of a trial sheet with $\Sigma\cap W$, and colour the rest $C$. The partial achronal cut costs at most that sheet's supremum. Taking the infimum gives the same bound. The direct horizon proof above also treats adjacent parties using a common anchor regulator.
+
+\section{Passing to all achronal test slices}\label{sec:rough}
+Fix the regulator throughout this step. In a temporal splitting write $g=-N(t,x)^2\dd t^2+h_t$, and put $A_t=N^{-2}h_t$. A graph $t=f(x)$ spans the fixed rim at $f=0$. On a compact neighborhood of its range choose $L$ such that $-L A_t\leq\partial_t A_t\leq L A_t$. Allow $f$ to be only Lipschitz with null portions. For $\lambda>L/2$ put $\chi(t)=\sinh(\lambda t)$ and $f_s=f-s\chi(f)$. For small $s>0$ the scalar map is increasing and fixes zero. For any tangent $v$ to a reference rectifiable curve put $p=(f\circ\gamma)'$ at its differentiability points. Achronality gives $p^2\leq A_f(v,v)$. The induced squared length on the new graph divided by $N_{f_s}^2$ is bounded below by
+\begin{align}
+ A_{f_s}(v,v)-(1-s\chi')^2p^2
+ &\geq(1-s\chi')^2\big[A_f(v,v)-p^2\big]\notag\\
+ &\quad+\big[e^{-Ls|\chi|}-(1-s\chi')^2\big]A_f(v,v).\label{eq:opening}
+\end{align}
+Here $\chi,\chi'$ are evaluated at $f$. The second coefficient is at least $c s$ on the compact range because $2\chi'-L|\chi|>0$. Reinstating the smooth positive lapse gives $q_{f_s}\geq(1-Cs)q_f+c' s\,h_{\rm ref}$ as a curvewise estimate. The opened graph is uniformly spacelike. A graph with a strict cone margin, completed across its fixed rim to a full graph in the specified temporal product, separates its past from its future locally. A future causal curve cannot cross it back. This gives the allowed acausal graphs in the example of hypothesis 4.
+
+Use the same reference partition on both graphs. Integrating along each rectifiable interface, then taking the infimum over the common trace class, yields
+\begin{equation}
+             m_3(f_s)\geq \sqrt{1-Cs}\,m_3(f).\label{eq:density}
+\end{equation}
+The right side of \eqref{eq:slice} is independent of $s$. Apply \eqref{eq:slice} to $f_s$ and send $s$ to zero \emph{for this graph}, before taking the supremum. This completes Theorem~\ref{thm:main} at the finite rim. The value estimate remains valid even when minimizing cuts on different graphs fail to converge. It bypasses the regularity and inner-attainment questions at a maximizing slice.
+
+\paragraph{Smooth-network convention.} The same upper bound holds if the inner infimum uses finite piecewise smooth separating graphs in the reference surface and their lifts. We give the two recovery steps, since lower semicontinuity of direct length on an arbitrary Lipschitz graph would not justify this assertion. On a smooth spacelike test slice a finite-perimeter partition admits partitions with piecewise smooth interfaces converging in energy. Locally this is the polyhedral partition density theorem \cite{density} with the smooth metric length density. To localize, approximate on overlapping coordinate neighborhoods slightly larger than the cells of a finite subdivision. Choose their intervening seams by a small generic displacement. By coarea and $L^1$ convergence, on almost every displaced seam a subsequence has vanishing trace mismatch, and the limiting interface measure gives the seam zero mass. Gluing the restrictions adds at most the mismatch length. This works also with bounded metric up to the rim and interior smoothness. First prescribe a thin collar by extending the exact boundary labels radially. On a sequence of its inner parallel curves the mismatch tends to zero by the BV trace property, and the added radial dividers have vanishing length. The interior approximation can then be glued to this fixed collar on a generic seam. At fixed cutoff all lengths are bounded by a constant times reference length. The finitely many smooth pieces and seams can be made transverse, giving finite networks. This gives recovery on the smooth slice with the original boundary labels.
+
+For the outer supremum start with $u=f_s$ from \eqref{eq:opening} with fixed margin $q_u\geq\mu h_{\rm ref}$. Compose $u$ with small smooth boundary-fixing spatial diffeomorphisms $\phi$ and average $w=\mathbb E(u\circ\phi)$. They can be generated by composing small flows of finitely many smooth vector fields spanning the interior and vanishing on the boundary, with a smooth compactly supported parameter density. For example, start with fields spanning the compact doubled reference surface and multiply in charts by a common smooth boundary defining function on the original surface. For interior points the small flow endpoint map in parameters is a submersion locally at zero. To ensure the property on the whole parameter ball, use a smooth local addition $\phi_a(x)=\exp_x(\rho(x)\sum_j a_j V_j(x))$ on the double. Here $\rho>0$ in the interior, $\rho=0$ on the rim, and the smooth $V_j$ span the tangent bundle of the double. This latter endpoint map is a submersion throughout a small parameter ball at each interior point. For small $|a|\leq r$ the maps are boundary-fixing diffeomorphisms and integration against the pushed-forward smooth density makes $w$ interior-smooth. Its trace stays fixed.
+
+All coefficient comparisons are on the compact regulated slab. Each composition changes the induced form relative to $\phi^*q_u$ by at most $Cr h_{\rm ref}$. Freezing $h,N$ for its length integrand at time $w(x)$ changes its squared norm by at most another $Cr h_{\rm ref}$ because $|w-u\circ\phi|\leq Cr$ and the graph slopes are bounded. Thus each frozen integrand dominates the pulled-back length by a factor $1-O(r/\mu)$. At these fixed coefficients the square root is concave in the tangential time derivative, in the interval where its radicand is nonnegative. Jensen's inequality along each rectifiable curve, with Fubini for its one-dimensional derivatives, gives $L_w(E)\geq(1-O(r/\mu))\mathbb E L_u(\phi E)$. The same comparison gives the averaged graph a strict spacelike margin for $r\ll\mu$. Each $\phi$ bijects the piecewise smooth reference competitor class. Its infimum on $w$ thus bounds that on $u$ from below up to this factor. Apply the smooth-network recovery and \eqref{eq:slice} on $w$, then let $r\to0$ followed by $s\to0$ with the regulator fixed. This proves the same comparison under the stated smooth-network convention. No minimizer is passed to a limit.
+
+\section{A common asymptotic regulator in AdS$_3$}\label{sec:uv}
+A finite radial wall can change the HRT homology problem \cite{screen}. We now keep the physical curves $G,e$ of the asymptotic spacetime and compare their truncated lengths to a web with fixed cutoff anchors. Write $|K|_\eps=\len(K\cap\{z\geq\eps\})$ for one smooth geodesic defining function $z$. Fix a smooth strictly spacelike conformal boundary Cauchy curve $n_0$ with the given labels. Its radial copy is $n_\eps$. Define $M_{3,\eps}$ using partitions ending \emph{at the prescribed label transitions on $n_\eps$}, over the interior of that rim. This prevents trial partitions from hiding their interfaces in a discarded collar. A smooth complete section extending $n_0$ radially in this collar can serve as the reference section. Require the admissible regulated graphs to complete acausally in the ambient spacetime by the radial graph outside the rim after opening. This is automatic for graphs in an adapted global temporal splitting with the reference graph continued there, as in Sec.~\ref{sec:rough}.
+
+Assume the regular Fefferman--Graham collar of a smooth asymptotically locally AdS$_3$ solution. In local conformal boundary coordinates $(t,x)$ take
+\[
+ g=\ell^2 z^{-2}(\dd z^2+g_{ab}(z,y)\dd y^a\dd y^b),\qquad
+ g_{ab}=g^{(0)}_{ab}+O(z^2),\quad \partial_z g_{ab}=O(z),
+\]
+with controlled first two conformal metric derivatives, $g^{(0)}$ conformal to $-\dd t^2+\dd x^2$, and $n_0$ given by $t=b(x)$ with $|b'|\leq1-\delta$. For the ordinary regular ends of spacelike geodesics we use $y(z_0)=y_i+O(z_0^2)$, $\partial_{z_0}y=O(z_0)$ and $\dd a=\ell(1+O(z_0^2))\dd z_0/z_0$. The geodesic equation gives these falloffs for a regular transverse end. For a $C^1$ transverse end with spacelike conformal tangent, $\dot z=\Theta(z)$ in magnitude and $\dot y=O(z)$ in physical arclength. The geodesic equation gives $\dot P_a=(\ell^2/2z^2)\partial_a g_{bc}\dot y^b\dot y^c=O(1)$ for $P_a=g^{\rm phys}_{ab}\dot y^b$. Thus $P_a=O(1+|\log z|)$ and $\dot y=O(z^2(1+|\log z|))$. Substitution makes $\dot P_a$ integrable in arclength, so $P_a$ is bounded. Then $\dot y=O(z^2)$ and $|\dot z|=z/\ell+O(z^3)$. Equivalently the stated end falloffs may be used as the explicit asymptotic regularity condition. Compact interior pieces of the homology section are acausal to $n_0$ in the completion.
+
+\begin{corollary}[Common cutoff]\label{cor:uv}
+For a fixed physical phase with these assumptions and finitely many anchored ends,
+\begin{equation}
+ M_{3,\eps}\leq |G|_\eps+|e|_\eps+O(\eps),\qquad
+ \limsup_{\eps\downarrow0}\big(M_{3,\eps}-|G|_\eps-|e|_\eps\big)\leq0 .\label{eq:uv}
+\end{equation}
+Here the ordinary ideal ends occur once per label transition on the right, on $G$ at a $C$ transition and on $e$ at an $A$--$B$ transition. The same $\ell\log(1/\eps)$ per end is used in every phase. The error is uniform in the test slice. It may depend on the physical configuration. Each regular tied phase obeys the bound on its own. Subtracting the common endpoint divergence first also permits the infimum over the resulting fixed-phase finite constants after taking the limit superior on the left.
+\end{corollary}
+\begin{proof}
+Extend an opened test slice to $n_0$ as above. In the conformal collar every point of this extended graph satisfies $|t-b(x)|\leq C z$. Indeed for fixed $x$ a radial curve reaching the boundary at a time difference $Cz$ can be made timelike for $C$ large, uniformly on the compact collar. A point above or below those bounds would be timelike to $n_0$.
+
+Consider a null generator from $G$ or $e$ at radial depth $z_0$ near an ideal endpoint. Use the smooth conformal metric, which preserves unparametrized null geodesics and orthogonality. With coordinate time lapse $u$ along the ray, the initial velocity has $|\dd z/\dd t|=O(z_0)$ by orthogonality to the radial geodesic end, and $\dd x/\dd t=\pm1+O(z_0)$ by nullness. The conformal geodesic equation with time as parameter has bounded coefficients in this chart. For $|u|\leq K z_0$ with fixed $K$ this gives $z=z_0+O_K(z_0^2)$, and the spatial boundary velocity stays close to $\pm1$. Hence $\dd(t-b(x))/\dd t\geq\delta/2$, starting from $t-b(x)=O(z_0^2)$. At $|u|=Kz_0$ for sufficiently large fixed $K$, the generator is chronologically to the future or past of $n_0$. Subsequent points in the outgoing direction remain so. Every generator from a sufficiently small $z_0$ that hits the test slice therefore hits with
+\begin{equation}
+             |u|\leq K z_0,\qquad z_{\rm hit}=z_0+O(z_0^2).\label{eq:hit}
+\end{equation}
+The constants are independent of the test slice. A point at $z_{\rm hit}\geq\eps$ is thus charged only to a source at $z_0\geq\eps-C\eps^2$. The extra source length per anchored end is at most $O(\ell)\int_{\eps-C\eps^2}^{\eps}\dd z/z=O(\eps)$. Sources bounded away from the boundary are already fully counted. This proves the required length budget for the two horizon intersections inside the rim.
+
+It remains to enforce the exact cutoff trace. A hit on $n_\eps$ itself has $t=b(x)$. The preceding monotonicity sharpens the hit time there to $|u|=O(z_0^2)$, hence $x=x_i+O(\eps^2)$. Compact source subarcs away from the ideal endpoints cannot generate other rim hits for small $\eps$. A convergent sequence would give a causal relation between the compact homology section in the bulk and $n_0$. The same estimate holds on every outward radial copy $n_{z'}$, $z'\leq\eps$. Following the constant-label part of each boundary arc inward therefore preserves its trace outside coordinate intervals of width $O(\eps^2)$ at its ends.
+
+In a small rectangle at each transition, overwrite the chamber labels with their radial extension from the prescribed cutoff arc. Use a rectangle of tangential width $K'\eps^2$ and radial depth at most $\eps^2$. Its perimeter inside the graph costs $O(\eps)$ because in the compactified temporal coordinates the induced length is bounded above by a constant times reference coordinate length, and $z^{-1}\leq\eps^{-1}$ inside the rim. The one new radial divider has the same bound. This estimate pays even for the entire rectangle boundary, irrespective of how many labels met it before. Use disjoint rectangles and a width exceeding the uniform mismatch bound. The new partition has the exact traces and costs at most the two trimmed source lengths plus $O(\eps)$. Apply \eqref{eq:density} at each fixed cutoff and then take the supremum. The comparison is between the full regulated lengths. No vacuum subtraction or interchange of an infimum and a UV limit enters.
+\end{proof}
+
+\section{An open comparison near static matter disks}\label{sec:openmatter}
+There is also a direct least-extremal comparison in a neighborhood of
+certain static reference disks with matter. This argument uses a strict
+spatial shortening where a divider ends freely, and treats phases without
+such ends directly. The neighborhood depends on the metric and the fixed
+marked angular transitions.
+
+\begin{theorem}\label{thm:openmatter}
+Let $g_0=-N^2\dd t^2+h$ on the time product with a smooth complete disk,
+$N>0$, with $-K^2\leq K_h\leq-k^2<0$. Outside a compact set assume a
+static, nonrotating, locally AdS annular end with smooth compactified
+optical metric $N^{-2}h$ and timelike boundary. For instance an end can
+be written, setting the AdS radius to one,
+\[
+ -(r^2+\kappa)\dd t^2+\frac{\dd r^2}{r^2+\kappa}+r^2\dd\theta^2,
+ \qquad r>r_0,\quad r_0^2+\kappa>0 .
+\]
+Fix distinct transitions and their three labels on the boundary circle.
+Consider smooth metrics $g$ agreeing with $g_0$ outside a fixed spatial
+compact set, $C^2$-close to $g_0$ there, and boundary Cauchy graphs
+$t=b(\theta)$ close to zero in $C^1$. It suffices to control the metrics
+on a fixed time slab containing the relevant sections with a margin; one
+may instead impose global closeness. Retain the causal, NCC and binary
+existence and spatial homology hypotheses of Section~\ref{sec:binary}. For all sufficiently
+small such perturbations the least-extremal comparison holds, for all
+three distinguished labels, in the common defining-function scheme of
+Sec.~\ref{sec:uv}. No nondegeneracy or gap between binary phases is
+assumed.
+\end{theorem}
+
+\paragraph{Static competitors.}
+Here is a spatial construction allowing arbitrary finite boundary words.
+Give the three labels three distinct values in $(\mathbb Z/2)^2$ and
+give each terminal its nonzero label jump. For the moment consider forests
+in the abstract. Partition the terminals into sets whose total jump is
+zero, with a tree connecting each set. A tree with at least three leaves
+can be taken trivalent, allowing contracted edges. A two-leaf tree uses
+the complete geodesic. Realize each vertex at an arbitrary interior
+point of $h$, each finite edge by the unique minimizing segment, and each
+ray by the geodesic to its marked ideal point. These geodesics are unique
+by the Hadamard and pinching assumptions. The decorated ray cost
+$b_i(x)$ is its length from $x$ after removing the common logarithm.
+It is the Busemann function based at $i$ plus an anchor-dependent constant:
+this follows either by taking the distance to points on the ray, or from
+the exact end and the radial $O(z^2)$ falloff. In particular a broken path
+through $x$ going out to $i$ costs at least $b_i(x)$.
+
+Each finite-type objective attains its infimum. On a tree launch one
+unit at each leaf and distribute the incoming amount uniformly between
+the nonbacktracking exits at each internal vertex. An oriented edge
+receives total mass one, by induction from the leaves on its incoming
+side. Its two orientations therefore count each edge twice. Every pair
+of distinct leaves has positive connecting weight. It follows that twice
+the cost is a positive weighted sum of broken leaf-to-leaf path costs.
+Each is bounded below by the finite part of the corresponding complete
+geodesic, by the triangle inequality at a common cutoff (terminal
+coordinate differences $O(z^2)$ cost $O(z)$). If an internal vertex $x$
+escapes toward the visual boundary $P$, select leaves $i,j\ne P$ in two
+of its different branches. Their path costs at least $b_i(x)+b_j(x)$,
+which tends to infinity. Indeed for each of these endpoints the angle
+at a fixed basepoint between its ray and the escaping sequence stays
+positive; hyperbolic hinge comparison for $K_h\leq-k^2$ gives
+$b_i(x)\geq d(o,x)-C$. Thus all vertex sublevels are compact. There
+are finitely many groupings and reduced tree types. Write $L_0$ for the
+least resulting finite part.
+
+This relaxation gives an admissible minimizing web. In fact any finite
+connected drawing joining the leaves of one group can be split at
+intersections, overlapping pieces counted once, and reduced to a spanning
+tree and then to its terminal subtree. It has cost no larger than the
+drawing, with the same end subtractions. The same operation on intersecting
+components joins their zero-sum terminal groups. For geodesics of the
+Hadamard disk distinct lines meet at most once; a common segment lies on
+a single line. The argument thus applies to the minimizing drawings.
+An unresolved star with at least four distinct positive arms has two
+making an angle less than $120^\circ$. Move their common attachment a
+small distance along their bisector and reconnect it to the old one.
+The first variation is $1-|u_1+u_2|<0$ for the unit outgoing tangents.
+This is also a shortening at a nonbalanced three-star, choosing its
+least angle, or at an intersection. A nonstraight bivalent point
+shortens by the ordinary triangle inequality. Merged collinear portions
+of positive length have already decreased total cost if counted twice.
+After suppressing zero and redundant pieces we therefore have a disjoint
+embedded forest of geodesics and balanced $120^\circ$ stars. Every edge
+has one of the conserved group coefficients given by summing the terminal
+jumps on its side. If it is zero, its removal yields two admissible
+groups with strictly lower cost (a terminal edge has nonzero coefficient).
+Integrate these coefficients across the forest starting at an ordinary
+boundary arc with its prescribed value. This gives a single-valued
+chamber constant, since a contractible closed crossing walk has total
+jump zero by vertex conservation. The jumps at the terminals give exactly
+the prescribed boundary labels. Every chamber of a finite properly
+embedded forest in a disk touches a boundary arc: a chamber missing
+the boundary would require a cycle; near each ideal terminal there is
+one smooth ray splitting the collar into two boundary sectors. Hence
+only the three assigned values occur, and the forest gives a spatial
+homology partition. Conversely the components of any actual finite
+spatially homologous drawing carry zero total terminal jump by
+conservation, so the relaxation supplies a lower bound on its cost.
+
+\paragraph{Continuation of the upper competitor.}
+For the finite vertices of this forest use both spatial positions and
+times as variables; for a two-ended component take just the geodesic.
+Locally each edge joining the moved ends, and its decorated length,
+depend smoothly on these variables and on the perturbed metric (with
+continuous first two position derivatives under $C^2$ convergence).
+For finite segments this is the nonconjugate endpoint shooting map.
+For ideal ends cut each leg at a fixed transverse cylinder in the exact
+end and use the explicit AdS ideal chord from the crossing point. The
+cylinder crossing position and time can be included as additional
+variables in the total length. Each intervening finite geodesic segment
+at the reference metric has no fixed-end Jacobi field: the spatial
+index form is positive on nonzero normal variations with fixed ends,
+and the temporal equation is $(N^2\dot\tau)'=0$, with zero end times.
+A two-ideal geodesic can likewise be split at its two transverse ends.
+
+At $t=0$ the mixed Hessian block vanishes by time reflection. The
+spatial quadratic form is a sum of the edge index forms on normal
+Jacobi variations,
+\[
+ \int\bigl(|D_s J^\perp|^2-K_h|J^\perp|^2\bigr)\dd s .
+\]
+Boundary acceleration terms cancel by balance at a star and by smooth
+joining at a subdivision. A variation with fixed ideal end has decaying
+normal Jacobi field in the exact constant-curvature tail, so the far
+endpoint terms vanish; equivalently use the Busemann Hessian of that
+end. A zero vector of the spatial sum is tangent to every incident ray
+at each star and tangent to the geodesic at each cylinder crossing.
+Three distinct directions and transversality to the cylinder force all
+these allowed boundary displacements to vanish. The temporal form on
+vertex and crossing time displacements is
+\[
+ -\sum_{vw}\frac{(\tau_v-\tau_w)^2}{\int_{vw}N^{-2}\dd s},
+\]
+with zero at fixed ideal terminals. The denominator is positive and
+finite, also on each tail. Every component reaches a terminal. Thus
+both diagonal blocks are nonsingular. The implicit function theorem
+gives a nearby critical web $T_g$ of finite part $L_0+o(1)$. At a
+cylinder, stationarity in its two tangent directions and unit norm
+imply full tangent matching, using the same transverse radial sign
+as at the reference. Interior vertices have the full spacetime balance.
+
+The projected compactified graph stays embedded with its old faces.
+Its time function and the boundary time function together are Lipschitz
+with constant $o(1)$ for the fixed compactified optical distance.
+Indeed on the edges and the boundary their first derivatives tend to
+zero. Locally, incident compactified arcs meet at uniformly positive
+angles, including the transverse ideal legs at the rim, and path length
+via their meeting point is at most a fixed multiple of chord length.
+Other compact pieces remain uniformly separated. Extend the time
+function from this closed set by the scalar Lipschitz extension formula.
+Its graph is uniformly spacelike for all small perturbations and is a
+Cauchy section through the entire prescribed boundary. The projected
+face labels provide the spatial homology on that section.
+
+\paragraph{Compactness of the physical legs.}
+Suppose a sequence $g_j\to g_0$, $b_j\to0$ violates the comparison.
+Take a subsequence with one distinguished label. All $G_j,e_j$ lie on
+sections acausal to the complete boundary graph, by the binary hypotheses.
+Their times stay in $|t|\le T$ uniformly: the compactified optical disk
+has bounded diameter and the cones there, up to a common conformal
+factor in the end, allow travel in either time direction to the boundary
+in uniformly bounded coordinate time. In the exact collar the radial
+path gives the sharper $|t-b_j(\theta)|\le C z$.
+
+The HRT components are disjoint arcs joining marked binary terminals.
+A closed curve bounds a disk missing the ideal boundary in its interior
+and all binary interfaces inside can be erased, reducing length among
+admissible extremal cuts. Each wedge cell between noncrossing HRT arcs
+is a disk. The least divider has neither a closed component nor a chord
+joining a single HRT boundary interval to itself: the corresponding
+subdisk with that interval contains no prescribed trace, and recoloring
+erases that chord and any components inside. Two chords between the same
+two HRT boundary intervals bound a strip with no ordinary boundary.
+For two consecutive such chords its interior has no other divider
+(the only available ends would be on the same two intervals); the
+labels outside its two sides agree. Both can be erased. All these
+deletions preserve extremality of the retained components. Thus the
+number and incidence types of physical arcs are bounded in terms of the
+fixed marks. Pass to a subsequence with fixed type and order of feet.
+
+Consider first any $G_j$ leg from an ideal terminal $P_j\to P$.
+It attains a fixed positive defining depth within a small convex
+projective chart of the exact end at $P$. Indeed choose a compactified
+box about $P$ missing the other marked ends. If the maximal depth before
+first exit tended to zero, the exit would limit to a distinct boundary
+point $P'$ at $t=0$ by the radial causal estimate. In the local Klein
+chart the leg is straight. The projective midpoint between the two
+spacelike separated ideal points $P,P'$ lies strictly inside AdS,
+contradicting the vanishing depth. Use disjoint boxes and a fixed
+shallower depth for the resulting terminal subarcs. The same reasoning
+applies to any marked divider terminal once its other end is known to
+be outside the box.
+
+For a unit spacelike geodesic put $E=-g_j(\partial_t,U)$. Along it
+$E'=-\tfrac12(\mathcal L_{\partial_t}g_j)(U,U)$. In the fixed
+spatial support $|E'|\le C\eta_j(1+E^2)$ for $\eta_j\to0$; in the
+exterior $E'=0$. This uses the bounded orthogonal rest-frame relation
+between a unit spacelike vector and its temporal component. For any
+fixed $c>0$, where $|E|\ge c/2$, $t'$ has sign $E$, and in the support
+$|t'|\ge c_1|E|$ for small enough $\eta_j$. Hence
+$|\dd(\arctan E)/\dd t|\le C_c\eta_j$ there and zero outside. If
+$|E|\ge c$ anywhere it must stay at least $c/2$ along the whole leg,
+by monotonicity of $t$ on this sign interval and $|t|\le T$. A leg
+reaching the fixed depth from its marked end crosses a fixed outer
+annulus on which $|z'|\le C\sqrt{1+E^2}$ and $|t'|=|E|/N^2\ge c_2|E|$.
+It then spends a coordinate time bounded below by a positive constant
+depending on $c$. Both end times of $G_j$ tend to zero. Consequently
+$\sup_{G_j}|E|\to0$.
+
+For completeness, near-zero energy prevents arbitrarily long compact
+excursions. Set $D(x)=d_h(o,x)^2$. On the support the projected unit
+geodesic obeys $|\nabla^h_{x'}x'|\le C(\eta_j+E^2)$ with
+$|x'|_h=1+o(1)$. Outside it,
+$\nabla^h_{x'}x'=-(E^2/N^2)\nabla^h\log N$ and $|x'|_h\ge1$.
+In the stated end $d_h(o,x)|\nabla\log N|/N^2$ is bounded.
+Hessian comparison gives $\nabla^2 D\ge2h$, hence $(D\circ x)''\ge1$
+for all sufficiently large $j$. The geodesic between any two fixed
+compact sets has uniformly bounded proper duration and stays in a
+compact set, by this scalar convexity. Starting the two ideal tails
+at their fixed positive depths therefore yields $C^1$ subconvergence,
+on the intervening segment, to the static $h$-geodesic between the
+specified ideal terminals. Time tends to zero: on the compact part
+$t'=o(1)$, and on an end tail the exact spatial-to-boundary shooting
+data converge, with $E\to0$. More explicitly, in the local quadric
+an outgoing end from a fixed-depth point $Q$ with unit tangent $U$
+is $(e^s(Q+U)+e^{-s}(Q-U))/2$. The data $Q,U$ range over a compact
+set. With the prescribed normalizations $Q+U=\lambda P_j$, the identity
+$B(Q+U,Q-U)=2$ bounds $\lambda$ above and away from zero. Thus the
+end data and the endpoint finite parts converge on extraction in the
+same boundary defining function. Distinct limiting HRT components are
+disjoint: endpoint pairings are noncrossing, no terminals coincide,
+and geodesics of $h$ between ordered ideal pairs cannot cross twice.
+
+No relative free foot can escape down an HRT tail toward $P$. In a local
+paired Poincar\'e chart make that tail the vertical axis $u=v=0$, with
+its actual ideal end at zero and its other, formally developed, end at
+infinity. These charts can be chosen in a bounded smooth family near
+$P$ by the just-proved convergence of the underlying complete local
+AdS lines. An inward spacelike normal at $(0,0,z_j)$, with arbitrary
+boost $\chi$, gives the exact geodesic, up to simultaneous reversal of
+$u,v$,
+\[
+ z(s)=z_j\operatorname{sech}s,\qquad
+ u(s)=z_j e^\chi\tanh s,\qquad v(s)=z_j e^{-\chi}\tanh s .
+\]
+In particular $z\le z_j$ and $\min(|u|,|v|)\le z_j$. If $z_j\to0$,
+a first exit from any small fixed box about the anchor would limit to a
+point on a boundary null line through $P$, distinct from $P$. This
+contradicts the collar time estimate and the strict spacelikeness of
+$t=0$. Apply the formula only up to first exit, so no pole or global
+development choice enters. The other end cannot lie in every such box:
+a marked divider terminal differs from HRT terminals; a different HRT
+component has different converged ideal and compact parts; returns to
+the same HRT component were excluded. Thus all free feet stay compact.
+Their times tend to zero by HRT convergence.
+
+Now repeat the energy proof for $e_j$. Marked terminal boxes can be
+made disjoint from all compact feet. If both ends are free they lie on
+different limiting HRT arcs at compact points, hence are separated by
+a positive spatial distance on extraction. A leg with $|E|\ge c/2$
+everywhere then spends a uniformly positive time before exiting a
+small fixed compact spatial ball about its first foot: there
+$|x'|\le C\sqrt{1+E^2}$ and $|t'|\ge c_3|E|$. In the perturbed
+compact region this ratio bound also holds for varying $E$. This
+contradicts the limiting end times. Hence $E\to0$ on all legs. The
+convexity estimate and exact tails give the same compactness and
+convergence of finite parts as for HRT. Each limiting divider leg
+incident on a free foot has positive length locally, and its $h$-tangent
+is perpendicular to the spine by convergence of the extremal free-end
+condition. Two feet on a spine are allowed to coalesce in this limit.
+
+\paragraph{Strict comparison.}
+If a phase has no free feet, $G_j\cup e_j$ itself is the desired
+stationary web on the binary homology section, with the three regions
+given by the two binary cuts. Otherwise fix on extraction a type with a
+free foot. The limiting raw drawing has cost equal to the limit of the
+right sides, including all terminal finite parts. Its abstract connected
+components carry zero total terminal jump: this is the chamber-jump
+conservation on the original binary section and is independent of the
+limit. At a limiting free foot, the spine has positive pieces in both
+opposite directions, and an incident divider has a positive perpendicular
+piece. Contract any zero-length subdivisions between coincident feet.
+Move the attachment of one of the spine germs and the perpendicular
+one a short distance along their bisector, and connect their new
+attachment to the original point. Replacing the short portions by
+segments gives first variation $1-\sqrt2<0$. Other coincident germs can
+be retained with their old attachment. This is a strict improvement
+even if distinct pieces of the abstract limiting drawing overlap.
+The shorter drawing connects the same terminal groups. On each
+component erase cycles, prune nonterminal leaves and straighten
+segments, resolving arbitrary valences by zero-length edges in the
+abstract comparison. This yields
+\[
+ L_0<\lim_j\bigl(\len^{\rm ren}G_j+\len^{\rm ren}e_j\bigr).
+\]
+The continued admissible web has finite part $L_0+o(1)$, contradicting
+violation. There is exactly one ideal ray at each marked transition in
+both the raw and the continued comparison. The subtractions thus cancel
+in the full common-cutoff difference. The contradiction works on any
+putative sequence of failing binary phases, including ties. There are
+only three choices of the distinguished label, which completes the proof.
+
+The neighborhood includes time-dependent metrics with matter. For example,
+take $h=\dd a^2+f(a)^2\dd\theta^2$, $f(0)=0$, $f'(0)=1$,
+$f''=u(a)f$, with smooth $0<u_0\le u\le1$ constant near zero,
+increasing through an annulus and equal to one outside. Put
+$N=e^\beta f'$ with $\beta'$ a small nonnegative smooth bump compactly
+supported inside $\{u'>0\}$. The radial and angular null curvatures in
+an orthonormal frame are, respectively,
+\[
+ \beta' f'/f,\qquad u'f/f'+\beta''+2\beta'f''/f'+(\beta')^2 .
+\]
+They are nonnegative for sufficiently small bump amplitude and strictly
+positive together on a smaller annulus. The metric is smooth at the
+center. Outside, $f'^2=f^2+\kappa$, giving the displayed exact end after
+a constant time rescaling. Small smooth time-dependent metric changes
+supported on a compact subset of the strict annulus retain NCC.
+
+\subsection{An arbitrary static disk core}
+\label{sec:nonmorse-open}
+The spatial curvature sign in Theorem~\ref{thm:openmatter} can be removed.
+Retain its smooth complete static disk, positive lapse, exact static
+nonrotating locally AdS annular end, distinct angular marks, compact
+perturbation region, and stated causal and binary hypotheses. Allow
+arbitrary smooth $h$ on the compact core. For sufficiently small $C^2$
+perturbations on the swept slab and $C^1$ perturbations of the zero
+boundary clock the comparison holds for all three distinguished labels
+in the same defining function. Spatial cut points and a continuum of
+minimizing Steiner forests are permitted. All components in the upper
+construction reach marked terminals. A closed unanchored component would
+have a constant clock zero mode.
+
+\paragraph{Static compactness at the fixed marking.}
+Use the zero-sum grouping of terminal jumps and the finite family of
+abstract tree types in the preceding construction. Suppress unmarked
+bivalent vertices and allow contractions when taking the infimum. Let
+$L_0$ be the infimum of the total decorated spatial lengths, allowing
+arbitrary paths and placements. First truncate at radial distance
+$U=\log(1/\epsilon)+O(1)$, at the exact marked angles. For mobile
+vertices one can minimize among all placements and types on the
+complete spatial disk: a connected tree cost sublevel is bounded in
+distance from a fixed terminal and $h$ is proper. Take minimizing
+geodesic segments for all edges. A fixed trial gives total length
+$nU+C$. In each of $n$ disjoint fixed collar sectors about the marks,
+distance from its terminal to the sector complement is at least $U-C$:
+the inner cap has this radial distance, and a path leaving laterally
+either reaches a compact depth or obeys the hyperbolic collar
+comparison with $dr^2+c^2e^{2r}d\theta^2$ to a separated angular
+sector. Select on each tree a terminal path up to its first exit from
+its own sector. Their excess and all uncounted lengths are bounded.
+A genuine internal vertex escaping toward a mark has at least two
+branches to other marks and hence two exits from a smaller sector;
+choose the selected path to leave one such exit uncounted. Its length
+would diverge. At an unmarked ideal direction use one exit from a
+sector disjoint from the marked ones. Thus all genuine vertices stay
+compact. Edges joining bounded vertices have bounded length.
+Two-ended components must reach a fixed positive defining depth from
+either terminal: a local chart portion with distinct limiting ideal
+ends at time zero has projective midpoint in the interior. Apply this
+up to first exit from a fixed chart box missing the other terminal.
+
+In the static hyperbolic end $r''>0$ for a geodesic tangent to a
+sufficiently deep radial level, so there is no high outward excursion
+followed by a return. The resulting genuine terminal tails pass
+transversely through a fixed deeper gate. Their angular momentum
+$f(r)^2\theta'$ is uniformly bounded at the shallower depth, and
+the exact hyperbolic tails and finite parts converge on extraction.
+The ordinary angular deviation at depth $z$ is $O(z^2)$ for the
+limiting true ray. For the reverse comparison, truncate a candidate
+with true minimizing tails and join to the exact radial marks at
+cost $O(\epsilon)$. One may use such tails in the infimum by replacing
+each terminal exterior piece by a minimizing one. This proves
+attainment of $L_0$. The identical compactness argument for its ideal
+minimizers uses their radial truncations and the spatial distance
+lower bound $d_h(x,q_{i,U})-U$ to a fixed marked end. Equivalently
+the normalized Busemann limit exists by the triangle inequality
+along the fixed outward radial ray; near any bounded set its realizing
+rays come from compactness of minimizing segments to $q_{i,U}$.
+These observations give compactness up to contractions of the
+entire minimizing family at the fixed marking.
+
+The pruning and local splitting proof above is spatial and still
+applies. Two distinct geodesics can only have finitely many
+intersections on compact parameter intervals unless they share a
+germ (an accumulation is a tangency); alternatively extract a simple
+terminal subtree directly from their rectifiable union. Every actual
+static minimum is embedded with distinct components, positive edges,
+nonzero jumps and trivalent $120^\circ$ stars. A positive shared
+segment costs strictly less when counted once. A transverse
+intersection allows joining the components and strictly shortening
+its four-star. A contraction cluster of $k\ge2$ nominal three-stars
+has $k+2\ge4$ exterior germs and contradicts the same strict
+shortening. Thus any fixed reduced minimizing forest type has an
+entire compact family of minimizing realizations with incident tips
+separated, finite edges bounded away from zero and nonincident compact
+pieces separated away from shared-star neighborhoods.
+
+\paragraph{Eliminate the clocks, then minimize the spatial energy.}
+Fix one such minimizing combinatorial type. Place a gate on a
+sufficiently deep static end circle for each terminal, in a small
+closed angular patch about its mark. Every member of the compact
+family crosses once in the patch interior with a uniform transverse
+angle. On every resulting finite abstract edge use parameter
+$\sigma\in[0,1]$, a spatial $H^1$ path $y_e$, a clock $f_e$ in $H^1$
+continuous at all common vertices, and a variable $l_e>0$.
+At each gate $z_i$ put the smooth exterior decorated action
+$B_i(z_i,f_i;b_i)$ of its true ray to the marked boundary event of
+time $b_i$. This is the local ideal shooting branch in the unchanged
+collar for the gates in these patches and clocks small. At zero times
+its second clock derivative is uniformly negative,
+$-1/\int_{z_i}^{q_i}N^{-2}ds$, by differentiating the static
+Killing travel time with the spatial endpoint fixed. Consider
+\[
+ {\cal A}_g(y,l,f)=\sum_e \int_0^1
+     \left({g_{(y_e,f_e)}((y'_e,f'_e),(y'_e,f'_e))\over 2l_e}
+                   +{l_e\over2}\right)d\sigma
+                    +\sum_i B_i(z_i,f_i;b_i).
+\]
+At the static metric with zero clocks write $A_0(y,l)$. Its minimum
+is $L_0$ by the energy versus length inequality, attained exactly
+when the compact paths have constant speed $|y'_e|=l_e$ along a
+static minimizing forest. Confine these paths to a fixed compact
+spatial ball containing the entire finite-part family in its interior,
+and $l_e$ to a compact positive interval containing all its values in
+its interior. The gate and these auxiliary constraints are inactive
+throughout a sufficiently small static near-sublevel
+$A_0\le L_0+\nu$: any sequence approaching $L_0$ has bounded $H^1$
+energies and subsequential uniform and weak $H^1$ limits. Positive
+kinetic lower semicontinuity and the gate costs identify a static
+minimizer. Equality in the limit implies strong $H^1$ convergence
+by convergence of the smooth positive kinetic coefficients and
+of their total quadratic energies. The compactness of the entire
+static minimizing family then excludes approach to the auxiliary
+boundaries.
+
+The common graph-Hilbert clock norm
+$\|f\|^2=\sum_e\|f'_e\|_2^2+\sum_i|f_i|^2$ controls the full
+$H^1$ and supremum norms by integrating from a gate on each anchored
+component. Uniformly on the preceding static near-sublevel,
+\[
+ D_f^2{\cal A}_{g_0}(y,l,0)[v,v]
+ =-\sum_e l_e^{-1}\int N(y_e)^2(v'_e)^2
+       -\sum_i\frac{v_i^2}{\int_{z_i}^{q_i}N^{-2}ds}
+ \le -c\|v\|^2 .
+\]
+For a sufficiently small fixed $H^1$ clock ball and all sufficiently
+small $C^2$ perturbations of size $\eta$ this Hessian is at most
+$-c\|v\|^2/2$. The compact finite-edge error is at most
+$C\eta(1+\sum\|y'_e\|_2^2+\sum\|f'_e\|_2^2)\|v\|^2$ by the
+one-dimensional supremum bound. The tail Hessian is continuous
+in gate data and times. Also $\|D_f{\cal A}_g(y,l,0)\|\le C\eta$,
+including the size of the boundary clock perturbation. The maximum
+over this ball exists by weak clock compactness, uniform convergence
+of clock values and the negative $f'^2$ coefficient. It is unique,
+interior and has norm $O(\eta)$. Its clock equation gives a
+differentiable local elimination in the strong spatial $H^1$ topology
+by the uniformly invertible clock Hessian. This uses no pointwise
+concavity of a metric or Hamiltonian in time.
+
+The reduced action $A_g(y,l)=\max_f{\cal A}_g(y,l,f)$ is weakly
+lower semicontinuous on the static sublevel: for each fixed clock the
+spatial kinetic block is uniformly positive, its coefficients
+converge uniformly under weakly converging bounded $H^1$ paths,
+and the cross term is linear in the weak spatial derivative against
+a strongly convergent $L^2$ test. Take the supremum over the same
+fixed ball. Uniformly $|A_g-A_0|\le C\eta$. Its minimum on the
+closed near-sublevel satisfies $A_0\le L_0+2C\eta<L_0+\nu$ and
+avoids every auxiliary boundary. Independent variation of the
+spatial paths, $l_e$, gates and vertices is legitimate.
+
+The resulting spatial equations and clock equations are the full
+affine geodesic equations. The velocity is absolutely continuous
+by the weak energy equation and then smooth by its ODE. Independent
+$l_e$ variation gives constant squared speed precisely $l_e^2>0$.
+There is ordinary unit-tangent balance at each free star. Stationarity
+in time and in the spatial gate direction matches the true ideal ends,
+since the radial signs agree by transversality. For the latter and
+global admissibility, take a sequence $\eta\downarrow0$. The finite
+paths converge strongly in $H^1$ to a static minimizing forest and
+the clocks converge to zero there. The smooth equations upgrade this
+to $C^1$: $\|v\|_2$ is uniformly bounded and $|v'|\le C|v|^2$ in
+compact charts gives a uniform bound on velocity by total variation
+(or use the same covariant estimate for the speed in an auxiliary
+Riemannian metric). The ODE then gives equicontinuity. The gate data
+give compactified $C^1$ convergence including the exact end. The
+projected forest is therefore embedded with its original chamber
+labels. Its clock and the complete rim clock together have $o(1)$
+Lipschitz norm in the compactified optical metric, by the positive
+star and rim angles and nonincident compact separations. A scalar
+Lipschitz extension gives a strictly spacelike Cauchy section through
+the entire rim. We have an actual admissible stationary web of
+decorated cost $L_0+o(1)$ despite possible degenerate spatial Hessians.
+
+\paragraph{Lower limit for the physical binary phases.}
+We replace the squared-distance exhaustion argument in the preceding
+binary compactness proof. In any potentially violating sequence the
+total physical raw decorated length is at most $L_0+o(1)$ by the
+constructed competitor. Independently the HRT decorated length alone
+is bounded above: lift a fixed static binary cut by the timelike
+threading to each actual test section. The end length on any lift is
+at most the static spatial length. Completing the square in the
+threading slope gives at most $(1+C\eta)$ times static spatial length
+on the perturbed compact part. This gives the right trace and homology
+and an upper bound by ordinary binary maximin. An $O(z^2)$ angular
+exit adjustment costs $O(z)$ uniformly on the section.
+
+The source-side slab, marked-box, and time-energy estimates preceding
+this subsection apply verbatim to $G$: each component reaches a
+fixed positive defining depth from every marked end, and its endpoint
+times tend to zero. Hence $\sup|E_G|=o(1)$ independently of interior
+spatial curvature. The marked portions now have uniform lower
+bounds $U-C$. Indeed the static angular momentum and Killing energy
+are bounded at a fixed-depth cylinder. Outer radial quadrature gives
+the bound and the usual convergent finite parts. A large radial
+level cannot be an interior maximum on such a geodesic: at $r'=0$
+the angular spatial speed is at least one, and the lapse correction
+to $r''$ is $O(E_G^2/N^2)$. The HRT upper bound and tail lower
+bounds give bounded intervening proper arclengths and, by the small
+energy, bounded spatial speeds. Smooth compact extraction gives
+genuine static limiting legs and convergence of finite parts, with
+the original chosen phases. A transverse intersection of limiting
+spines would persist for their disjoint projections. A tangency
+identifies the whole geodesic, impossible with distinct ideal endpoint
+pairs. A tangent self-incidence forces periodicity or retracing,
+incompatible with anchored ideal ends.
+
+The preceding explicit local AdS normal-geodesic argument excludes
+relative feet escaping along these spines. Thus all feet stay compact
+with times tending to zero. Distinct limiting spines are separated
+there, so a free--free divider between different spines spans positive
+spatial distance. Each fixed marked divider end likewise reaches a
+fixed depth. The same time-energy estimate gives $\sup|E_e|=o(1)$.
+The marked lower bounds and now the assumed upper bound on the
+whole raw cost give compact lengths and convergence of the remaining
+divider parts. The topological deletions in the binary cuts use
+only disk topology and binary leastness, yielding a uniform bound on
+their component types. If there are no free feet the physical raw
+union is itself stationary. Otherwise the limit includes a genuine
+perpendicular divider germ and opposite spine germs. Contract a
+possible zero subdivision between coalescing feet. Reattach one
+spine germ with the perpendicular germ, preserving all other
+attachments in the abstract drawing: the strict first-order saving
+is $\sqrt2-1$ per unit displacement. Pruning and taking the static
+minimum gives $L_0<\lim (|G|_{\rm ren}+|e|_{\rm ren})$, contradicting
+the candidate violating upper bound. This subsequence argument
+preserves the actual phases, permits ties and uses one common terminal
+subtraction per original transition on each side.
+
+\paragraph{Ordinary time-dependent FG ends.}\label{sec:ordinary-fg}
+The arbitrary-core open theorem also holds under the following
+replacement of its exact exterior. Use radius-one FG coordinates
+\[
+ g=z^{-2}(dz^2+H_{ab}(z,\theta,t)dy^a dy^b),\quad
+       (y^1,y^2)=(\theta,t),\qquad
+ H^{\rm st}=a(z,\theta)^2d\theta^2-n(z,\theta)^2dt^2 ,
+\]
+where $a,n$ extend smoothly and positively to zero. On the fixed
+swept slab require $H-H^{\rm st}=z^2 B$ with $\|B\|_{C^2}\le\eta$,
+and the previous $C^2$-smallness on the compact remainder. The metrics
+are smooth with uniformly controlled ordinary collars, with the
+original chosen boundary representative and global causal hypotheses.
+One can set $a(0,\theta)$ constant by reparametrizing the boundary
+angle. The boundary clocks converge to zero in $C^1$. Normalizable
+time-dependent perturbations of the end are now allowed.
+
+Here is a local collar lemma using only the uniformly smooth conformal
+metrics, with no sign condition on their time derivatives. In the
+collar parametrize any spacelike geodesic by arclength $s$ of its
+spatial projection in $\gamma=dz^2+a(0,\theta)^2d\theta^2$. Put
+$X=(z,\theta,t)$, $v=(z',\theta')$ with $|v|_\gamma=1$ and
+$A=\bar g(X',X')\ge0$, $\bar g=z^2g$. The physical spacelike cone
+bounds $|t'|$ and $A$ uniformly; primes here refer to $s$. The
+unparametrized conformal geodesic equation is
+\[
+ \bar\nabla_{X'}X'=B_1 X'-(A/z)\partial_z .
+\]
+Its spatial projection paired with $v$ in $\gamma$ yields
+$B_1=z'A/z+O(1)$, since the two smooth compactified connections
+have bounded coefficients and $|X'|$ is bounded. Consequently
+\[
+ z''=O(1)-(A/z)(1-z'^2)\le C,\qquad
+ |t''|\le C+C|z'|A/z .                                      \tag{*}
+\]
+All constants are independent of the boost. On a full-rim admissible
+section the radial causal test gives $|t-b(\theta)|\le Cz$.
+
+A geodesic cannot traverse a fixed optical duration in a chart with
+$0\le z\le\delta\to0$. Restrict to a fixed short interior interval
+of length $L$. The upper bound on $z''$ and the oscillation bound
+give $|z'|\le C\sqrt\delta$ there, using the one-sided Taylor upper
+estimate at forward or backward distance $\sqrt\delta$. Integrating
+(*) gives $\int A/z\le CL+O(\sqrt\delta)$, whence $\int A=o(1)$
+and $\int |t''|\le CL+o(1)$. At a point with small $A$ the unit
+projected speed and uniform compactified cone give $|t'|\ge c>0$.
+Choose $L$ small. The clock then changes by at least $cL/2$,
+contrary to $|t-b|\le C\delta$ and $\|b'\|_\infty=o(1)$. A marked
+geodesic ending outside a fixed chart box about its mark therefore
+reaches a fixed positive defining depth.
+
+The same lemma excludes an orthogonal divider foot escaping on a
+regular HRT tail with uniform radial-asymptotic data. At its foot
+$z=z_0\to0$ the HRT direction is radial up to $O(z_0)$ in the physical
+orthonormal frame, as proved below before using any relative-foot
+estimate. Orthogonality gives $|z'(0)|\le C z_0$ for the divider
+in its unit projected parameter, independently of its boost, since
+$|t'|$ is bounded. Its distinct other end must be outside a fixed
+box about the HRT terminal. It therefore continues at least some
+small fixed projected length $s_0$. Up to this time (*) gives
+$z(s)\le z_0+C z_0s+Cs^2$. For $0\le s\le s_0/2$ this
+bound, forward Taylor comparison at $s+s_0/2$ and nonnegativity
+give $|z'(s)|\le Cs_0+O(z_0/s_0)$; the upper bound also follows
+by integrating $z''\le C$ from the foot. Integrate (*) on this
+half interval, obtaining $\int A/z\le Cs_0+o(1)$ and
+$\int A\le Cs_0^3+o(1)$. Moreover $\int|t''|\le Cs_0+o(1)$.
+With $s_0$ sufficiently small, a point with $A=O(s_0^2)+o(1)$ has
+$|t'|\ge c$ and this sign and half this magnitude persist throughout.
+The change in clock is at least $c s_0/4$, whereas the rim bound gives
+at most $C(z_0+s_0^2)+o(1)s_0$. This is impossible. Both uses of
+(*) are local up to first exit and use neither vacuum projective
+geometry nor a conserved collar momentum.
+
+For the other ingredients, lift a fixed static binary trial onto any
+actual graph as before. Completing the square bounds its length by
+$(1+C\eta z^2)$ times its original spatial length on the collar;
+the weighted radial excess is integrable. Thus the HRT upper bound
+still holds. Write $l$ for physical arclength, dots for $d/dl$ and
+$E=-g(\partial_t,\dot X)$. The physical unit-speed equation and
+timelike threading give
+$|\dot y|\le Cz(1+|E|z)$ and $|\dot r|\le C(1+|E|z)$ in
+$r=-\log z$. By the assumed time derivative bound on $H$,
+\[
+ |\dot E|\le C\eta z^2(1+E^2z^2),\qquad
+ \dot t={z^2 E\over n^2+O(\eta z^2)}
+                       +O(\eta z^2|\dot\theta|).
+\]
+In particular for $|E|\ge c>0$, $\dot t$ has the sign of $E$ with
+magnitude at least $c_1 z^2|E|$ and
+$|d(\arctan E)/dt|\le C_c\eta$. The same estimate on the compact
+part was proved above. The sign-interval proof (bounded clock slab
+and a crossing of a fixed-depth annulus) therefore still gives
+$\sup|E_G|=o(1)$ without the foot lemma. Once feet are compact it
+also gives $\sup|E_e|=o(1)$, using separated compact spines for
+free--free legs.
+
+With bounded $E$, the radial equation is
+$\ddot r=1-\dot r^2+O(z)$, directly from
+$\ddot r=\tfrac12\partial_r(e^{2r}H_{ab})\dot y^a\dot y^b$.
+Hence no sufficiently large radial level is an interior maximum, and
+$\dot r\ge1/2$ on sufficiently deep outward tails uniformly after
+their fixed-depth entry. At the entry cylinder the angular momentum
+$p_\theta=z^{-2}H_{\theta a}\dot y^a$ is bounded.
+Its derivative obeys
+$\dot p_\theta=\tfrac12 z^{-2}\partial_\theta H_{ab}\dot y^a\dot y^b
+=O(z)$: $\partial_\theta H_{\theta\theta}=O(z)$ in the boundary
+arclength angle, the mixed block is $O(\eta z^2)$ and
+$\dot t=O(z^2)$ for bounded $E$. Thus $p_\theta$ remains bounded
+on the deep tail. The angular and time normal components of the
+physical tangent are $O(z)$, $\dot r=1+O(z^2)$, and the angular and
+time exit deviations from the true marked data are $O(z^2)$.
+These give the uniform tail lower bounds, common decorations and
+convergence used on the source side and for the static minimizing
+family.
+
+Finally the true exterior actions at the gates continue smoothly
+without an interior Jacobi inverse. With terminal tangential momenta
+$p_a$, the FG Hamilton equations in $z$ for bounded $p$ have smooth
+right sides at zero: in the outward-velocity convention
+$dy^a/dz=-zH^{ab}p_b/(1-z^2H^{ab}p_ap_b)^{1/2}$
+and $dp_a/dz=O(z|p|^2)$. The endpoint-to-gate map is
+$y^a(z)=y_\infty^a-z^2 H_0^{ab}p_b^\infty/2+O(z^3)$ with
+the corresponding first-derivative error on bounded momentum
+patches, uniformly for the smooth perturbations in question. The
+finite-part tail length is the smooth integral of the radial
+arclength remainder. At a sufficiently deep fixed gate the scaled
+endpoint map is a small $C^1$ perturbation of its displayed
+invertible linear part, injective on any given convex bounded
+momentum ball by the derivative bound. Choose a ball containing
+the compact minimizing family's momenta with margin; gate patches
+about its marked radial point lie in this image. The first and
+second gate derivatives of the action converge by first variation
+and differentiated shooting. Its negative static clock Hessian and
+all the compact path-energy arguments persist. This proves the open
+theorem in the stated class.
+
+\subsection{A neighborhood of a totally geodesic matter disk}
+\label{sec:totally-geodesic-open}
+A dynamic reference need only have a totally geodesic section for
+the same reduction, with an additional focusing condition. Let the
+regular bounded time slab in the preceding open theorem have a smooth
+timelike threading and temporal function $t$ with spacelike level sets; take the clock
+normal to its $t=0$ section there. The full boundary of that section
+is the prescribed reference rim. Suppose the complete spatial disk
+$S=\{t=0\}$ is totally geodesic in the reference metric $g_*$.
+Outside an open spatial core with compact closure let $g_*$ be static
+in this threading, with zero shift, including the smooth ordinary
+FG collar above. In the swept slab over the open core require
+$\mathrm{Ric}_{g_*}(k,k)>0$ for all nonzero null $k$. The metric
+can be arbitrarily time dependent there, and uniform strictness is
+needed only on compact subsets of this open set. As before impose the
+ordinary causal regularity, source/homology assumptions including
+binary HRT and its maximin identity, smooth NCC-preserving $C^2$-small
+perturbations on the compact slab, and the preceding
+$H-H^{\rm st}=z^2B$ small perturbations on the end. For sufficiently
+small such changes, including small $C^1$ changes of the full rim
+clock, the direct comparison still holds for any fixed finite disk
+marking and all three distinguished labels. The exactly totally
+geodesic reference itself has the simple proof
+$W_{\rm ext}\le m_3(S)\le M_3\le R$, since its spatial minimizing
+forest is spacetime stationary. The argument below addresses the
+neighborhood where that section usually ceases to be totally geodesic.
+
+\paragraph{Temporal index on the entire minimizing family.}
+Use the preceding static spatial construction on $h=g_*|_S$.
+Let $T$ be any forest of one globally minimizing reduced type,
+and write $n$ for the future normal of $S$. Since $S$ is totally
+geodesic, $n$ is parallel along each of its spatial geodesics and
+$T$ is stationary in spacetime. For a temporal normal variation
+$\phi n$ with common scalar at nodes and zero marked boundary
+data, two compatible spatial tests give
+\[
+ \begin{aligned} I(\phi n,\phi n)+\sum_{\alpha=1}^2 I(X_\alpha,X_\alpha)
+ &=-\sum_e\int_e \rho_e\phi^2\,dl,\\
+ \rho_e&=\tfrac12\{\mathrm{Ric}(n+m_e,n+m_e)+
+                         \mathrm{Ric}(n-m_e,n-m_e)\}\ge0 .\end{aligned}
+\]
+Here $m_e$ is the spatial sheet normal directed across its two
+colors. To construct $X_\alpha$, give the three colors the vertices
+of a fixed Euclidean equilateral triangle of side one and put
+$d_e$ equal to the oriented unit color difference. Prescribe normal
+components $\phi(d_e)_\alpha m_e$ on each sheet. At a balanced
+star the $m_e$ and $d_e$ differ by a single orthogonal map, so
+longitudinal components can be interpolated to give each spatial
+test one common vertex vector. The arclength index discards those
+longitudinal components, and the endpoint acceleration terms cancel
+by balance. The derivative terms on the three tests cancel with their
+signs, and the curvature contraction is the displayed null-Ricci
+average. For a two-terminal binary component use its single parallel
+spatial normal test $X=\phi m$ instead. Spatial minimality makes
+each spatial index nonnegative.
+
+For the clock variation in the compact path-energy problem, take
+$\phi=Nv$, where $\partial_t=Nn$ on $S$, and extend on each fixed
+outer ray by its unique decaying Dirichlet temporal Jacobi variation
+with the prescribed gate time. This extension follows from the static
+tail energy and has the gate time admittance already calculated.
+After summing through gates and real vertices, static endpoint
+accelerations cancel. For a temporal variation the compact affine
+energy Hessian is the arclength index since the longitudinal
+first-order speed change vanishes ($n$ is parallel on every edge).
+The reduced clock quadratic on finite intervals plus true tails is
+therefore nonpositive. On a component crossing the strictly NCC core
+its kernel is zero. Indeed if there were a null vector of this
+negative-semidefinite scalar form, replace it by its absolute value
+in the variable $\phi$. The scalar normal index has derivative term
+$-\int(\phi')^2$, a bounded potential on compact portions, and
+separate static Robin gate terms; its gate continuation scales with
+its sign. Consequently the nonnegative absolute value is again in
+the kernel. It solves the scalar Jacobi ODE with the Kirchhoff
+conditions at shared vertices. It cannot vanish in an open subarc
+unless zero throughout the connected tree, since at a zero vertex
+all nonnegative outward derivatives must sum to zero. The strict
+Ricci integral above forces it to vanish on any open subarc in
+the strict core. A component entirely in the static part instead
+has strictly negative clock energy
+$-\sum\int N^2(v')^2$ including its grounded ideal tails; the same
+calculation applies when it touches the boundary of that part, by
+smoothness. The kernel is zero there as well.
+
+On the finite graph this negative clock form is coercive in the
+clock norm of the preceding proof. Its principal term is uniformly
+negative in the derivatives, with only compact zeroth-order,
+endpoint and equivalent-norm terms (use $N>0$). Compact $H^1$
+embedding or the Rayleigh quotient excludes a sequence of unit norm
+with vanishing cost when its kernel is zero. Strong spatial $H^1$
+compactness at the static minimum, already proved, and continuity
+of the clock Hessian in these paths and lengths give a uniform gap
+on the compact family and on a sufficiently small static near-sublevel.
+The clock equation at zero on this whole near-sublevel has zero first
+derivative in $g_*$: in the normal threading $g_{ti}=0$ and
+$\partial_t g_{ij}=0$ on $S$, and the collar is static. No spatial
+stationarity is required for this particular first derivative.
+Continuity and the same bounded-energy, one-dimensional $H^1$
+estimates preserve negative coercivity on a small clock ball for all
+nearby metrics. Thus the unique elimination, weak spatial minimum,
+geodesic equations and embedded full-rim completion in the preceding
+proof apply. They give an actual competitor of cost $L_0+o(1)$,
+where $L_0$ is the static spatial minimum on $S$. Applying the very
+same argument to the two-label static minimum for the chosen binary
+marking gives an actual homologous extremal binary competitor of
+cost $L_{\rm bin}+o(1)$. This remains true at spatial and binary
+phase degeneracies.
+
+\paragraph{Locking the selected physical HRT phase to the reference.}
+Take a potentially violating sequence $g_j\to g_*$.
+The chosen true HRT length is at most $L_{\rm bin}+o(1)$ by
+least extremality and the preceding binary construction; the
+entire physical raw cost is at most $L_0+o(1)$ in this sequence.
+First the Killing-energy bound on current geodesics in the compact
+part must be weakened from smallness to boundedness. Set
+$E=-g_j(\partial_t,U)$ for a unit spacelike tangent. For large
+$|E|$ on the compact part, $\dot t$ has its sign and magnitude at
+least $c|E|$, by uniform timelikeness of both $\partial_t$ and
+$dt$ on this compact set. Since $|\dot E|\le C(1+E^2)$, one has
+$|d\log|E|/dt|\le C$ there. The small-FG estimates give the same
+bound on the whole end at large energy. On a bounded clock slab,
+unbounded $|E|$ anywhere along a sequence of legs would therefore
+force it to diverge uniformly on the entire leg, with $\dot t$
+of one sign. Every marked HRT end crosses a fixed-depth annulus by
+the FG no-gliding lemma. On such an annulus a uniformly high energy
+leg incurs a uniformly positive clock displacement for a fixed
+spatial displacement. Its two fixed marked endpoint times tend to
+zero, a contradiction. Thus $E$ is bounded on all HRT legs.
+Their uniform ordinary tail lower bounds and compact lengths,
+smooth extraction and convergent decorations follow as above.
+Denote their limiting regular geodesic arcs by $G_*$. No equality
+of a preselected static and dynamic HRT phase has been used.
+
+We give some detail about testing lengths on near-$S$ graphs through
+a slightly perturbed rim. On compact sets use a smooth small-clock
+extension with $C^1$ norm $\delta_j\to0$. In the collar one may
+first use $f_j=b_j(\theta)$; when the graph is also required to
+contain already convergent spine tails with clock derivatives tending
+to zero in the radial expansion, use
+\[
+ f_j=b_j(\theta)+\sum_i\chi_i(\theta)
+       [\,t_i(z)-b_j(\theta_i(z))\,]
+\]
+with disjoint marked patches, equal to one along the relevant rays.
+Then $|\partial_z f_j|\le C\delta_j z$, $|\partial_\theta f_j|\le
+C\delta_j$. The ambient bounds imply for the induced metric
+\[
+ q_j\ \ge\ (1-C\delta_j z^2)dr^2+
+                 (1-C\delta_j)e^{2r}a(z,\theta)^2d\theta^2
+\]
+after controlling the mixed term by the same two losses.
+Avoid a relative error times divergent terminal length: deep in
+the collar pull back $h$ by the radial, angle-preserving map
+$\rho_j(r)=r-A\delta_j+B\delta_j e^{-2r}$. Choose $B$ large for
+the radial bound, then $A$ large for the angular bound, using
+$\partial_r\log(e^r a)>1/2$. This pullback lies below $q_j$ there.
+Extend the radial change smoothly to the identity on the compact
+core. On the remaining compact part allow an additional uniform
+$O(\delta_j)$ multiplicative reduction of $h$, tapering to zero
+in the region where the collar inequality holds. The spatial
+binary and three-color minima for this compactly reduced metric
+converge to those for $h$, by the marked spatial compactness argument:
+the competitive compact arclength is bounded after subtracting the
+ordinary terminal sectors. The radial subtractions change by
+$O(n\delta_j)$. Hence the true spatial minima on every graph just
+constructed have lower limits at least $L_{\rm bin}$ and $L_0$,
+respectively.
+
+If a positive compact segment of $G_*$ lies off $S$ in the strictly
+NCC core, its ordinary one-side null representative on the first
+near-$S$ test graphs loses a fixed positive length. More explicitly
+shorten that segment so the clock gap to the test sections is bounded
+below and all its normalized null normals lie in a compact strictly
+NCC neighborhood. In affine normalization $|dt(k)|=1$ at the
+source, an intersecting generator must travel at least a fixed positive
+affine length before reaching the test section. Its transverse
+Jacobian satisfies $j(0)=1$, $j'(0)=0$,
+$j''=-\mathrm{Ric}(k,k)j$. It has a uniform drop on a small fixed
+initial interval, and remains no larger prior to its cut. A source
+point with no such intersection supplies no length. For the whole
+source subsegment the localized representative estimate therefore
+saves a fixed amount, uniformly for $G_j$. This applies either on
+the future or past sheet on the specified bank, counted only once.
+The binary representative then contradicts the preceding binary
+spatial lower bound and $|G_j|\le L_{\rm bin}+o(1)$; ideal collar
+patches use the original common regulator. An arc visiting the
+strict region but lying on $S$ throughout that open portion lies
+entirely in $S$ by geodesic uniqueness and total geodesicity. An
+arc never visiting the open core is in the static region, where
+conserved $E$ and equal zero times at its two ideal ends likewise
+put it in $S$. Thus $G_*\subset S$ for every extracted phase.
+
+The limiting projections are disjoint and embedded: transverse
+intersections would persist on the original binary section; tangency
+of static limiting geodesics identifies their complete trajectory,
+inconsistent with distinct proper ideal ends or a self-incidence.
+Their incoming true-end data converge, hence their temporal momenta
+in the ordinary FG expansions tend to zero. Construct the second
+near-$S$ section through the entire $G_j$ and full rim as just
+described. On compact parts the time traces on its disjoint smooth
+spines converge in $C^1$ to zero; their bounded-curvature tubular
+charts and a partition of unity give the small-clock extension there.
+In the collar the explicit formula matches the traces exactly.
+It is uniformly spacelike through all prescribed data.
+
+\paragraph{The actual relative legs.}
+The FG orthogonal-foot lemma now excludes escaping ends of $e_j$.
+All feet are compact and their clocks tend to zero. Legs between
+different limiting spines must span a positive compact spatial
+distance. A marked relative end must cross a fixed-depth annulus.
+The same large-$|E|$ argument therefore bounds their energies,
+since both actual end times tend to zero. The radial bounds and
+the candidate violating raw upper bound then give compact arclength
+bounds and smooth extraction of all legs $e_*$, including their
+decorations and free-end orthogonality. Component types are bounded
+by the disk pruning proof above.
+
+If a positive compact subsegment of $e_*$ is displaced from $S$
+in the strict core, apply the same uniform focusing saving to the
+nested representative of the actual $G_j,e_j$ on the second test
+sections. These contain all of $G_j$, so the divider representative
+and spine cost give an actual three-color drawing of length at most
+$|G_j|+|e_j|-\delta$ for some fixed $\delta>0$. Cuts and omitted
+generators only strengthen this estimate. The lower spatial bound
+$L_0$ then contradicts the candidate violating limit. Otherwise
+each leg visiting the strict core lies in $S$ by uniqueness; all
+others have conserved energy in the static region and zero time at
+their limiting spine feet or marked ideal ends. Hence $e_*\subset S$.
+For an actual selected phase with free feet the true perpendicular
+germ and opposite spine germs now give the strict spatial shortening
+on $S$ proved above, again contradicting the raw upper bound.
+A ports-free actual phase already gives the admissible stationary
+union. This establishes the asserted neighborhood comparison without
+a spatial Morse condition or a time-reversal symmetry of $g_*$.
+
+
+\section{The vacuum functional used for continuation}\label{sec:vac-input}
+We state the input from the preserved moving-vacuum result \cite[Secs.~3--6]{vacuum-project}. This section fixes its normalization and the properties used by the new continuation proof. Let $B$ be the polarization of the determinant on real $2\times2$ matrices. The quadric $B(X,X)=1$ has tangent metric $-B$. Ordinary ideal marks on a coherent lift of a strictly spacelike boundary circle have representatives $P_i=\lim zX$ and $B(P_i,P_j)>0$ for distinct marks. On a colorable plane tree give finite edges lengths $l_e>0$ and terminal legs shifts $a_i$. Add
+\[
+ \begin{pmatrix}\coth l_e&-\operatorname{csch}l_e\\-\operatorname{csch}l_e&\coth l_e\end{pmatrix}
+\]
+to the endpoint block of $D$ for each finite edge and one to its incident diagonal for each terminal. Write $d_v=2\sum_{i\sim v}e^{-a_i}P_i$. The scalar matrix $D$ is positive definite. Solving $X''=X$ with growing terminal data and Kirchhoff derivatives gives $X=D^{-1}d$. Its reduced action is
+\begin{equation}
+ F=\sum_e l_e+\sum_i a_i-\frac n2+
+ \frac12\sum_{v,w}(D^{-1})_{vw}B(d_v,d_w).\label{eq:treeF}
+\end{equation}
+The vacuum theorem proves compactness of its minimizing set on the finite stratification by colorable types, physical-sheet recovery at a minimum, and strict global acausality with the entire given circle. A contracted higher-valence minimum admits a color-preserving strict split, so a minimizing type has positive finite edges and trivalent junctions. A two-ended component uses the direct geodesic and a single independent terminal shift. Thus a fixed reduced minimizing type has a compact minimizing set in its open stratum, with a strict boundary value gap on a small compact neighborhood. These are the base-vacuum inputs used below.
+
+The binary trial identity in that theorem is also needed. If $Y$ denotes a physical raw forest drawn from a selected vacuum pair $G,e$, and $b_v$ is its outgoing derivative defect, then $b_v=0$ except at divider feet, where it is the inward unit divider tangent. Completing the quadratic in the nodal data gives
+\[
+ F_{\rm trial}-\Lren(G\cup e)=\frac12\sum_v B(b_v,X_v).
+\]
+The kernels expressing $X_v$ in the ideal rays are strictly positive. At a true foot $B(b_v,P_i)\le0$ for the component's marks, and the inequality is strict for a mark strictly inward from its spine. This exact sign, applied to the limiting physical binary phases, supplies the strict margin in the perturbation proof.
+
+\section{Perturbing a moving-boundary vacuum forest}
+\label{sec:cone-open}
+
+The vacuum disk construction has a nondegeneracy before its lengths are
+optimized. This gives an open result for any number of transitions on a
+strictly spacelike, generally nonconstant-time boundary circle. We give
+the regular FG version. It requires no
+nondegeneracy of the length minimum or of the physical web.
+
+\begin{theorem}\label{thm:cone-open}
+Fix an ordinary global AdS$_3$ disk, with a smooth compact strictly
+spacelike prescribed boundary circle and a finite marked partition.
+Take sufficiently small smooth perturbations of this disk, its marked
+data and its metric on a regular compactified causally convex graph
+slab containing the relevant shadows. Impose NCC, the usual absolute
+and relative binary existence and joint-homology hypotheses, and
+uniformly regular FG ends with a common defining function and
+$C^2$-controlled expansion $H=H_0+O(z^2)$ there. The compact perturbations are taken in at least $C^2$; for the marked
+tail shooting assume uniform $C^3$ convergence of the regular FG
+coefficients, including their indicated weighted bounds.
+Then, for
+each distinguished party, the actual raw regulated finite part bounds
+from above the renormalized length of an admissible stationary forest.
+\end{theorem}
+The smallness neighborhood may depend on the prescribed disk and
+marking. The boundary clock need not be close to that of any totally
+geodesic disk containing all the marks. This differs from opening a
+neighborhood of a time-reflection matter geometry with its marks on
+its reflection section.
+
+\paragraph{A cone Dirichlet problem.}
+On $(0,\infty)\times M$ write
+\[
+ {\cal B}_g=d\rho^2-\rho^2g,\qquad
+ {\cal E}_g[Z]=\int\bigl[{\cal B}_g(Z',Z')+\rho^2\bigr]\,ds .
+\]
+For vacuum $Z=\rho X$, with $B(X,X)=1$ and $B|_{T{\rm AdS}}=-g$,
+identifies this metric locally with the flat ambient form $B$ used
+in Section~\ref{sec:vac-input}. The Dirichlet equation is then $Z''=Z$.
+For perturbed $g$ the radial equation and conserved first integral
+on each edge are
+\[
+ \rho''=\rho[1-g(x',x')],\qquad
+ J=\rho'^2-\rho^2g(x',x')-\rho^2 .
+\]
+The tangential equation is $\nabla_s(\rho^2 x')=0$.
+
+Choose one abstract topology realizing the global vacuum minimum $F_*$
+of \eqref{eq:treeF}. Its minimizing length and shift set on that
+topology is compact and has no contracted internal edge: the splitting
+argument of Section~\ref{sec:vac-input} rules out a global high-valence
+minimum. In a two-terminal component suppress the redundant bivalent
+shift by fixing the first terminal shift and varying the second. One
+may retain a bivalent node with this convention. The sublevel
+compactness on the finite stratification then gives a bounded open
+neighborhood of this minimizing set, with compact closure in the
+positive-length stratum and with $F>F_*$ on its boundary. It may be
+shrunk so the vacuum harmonic solutions on all its finite pieces have
+$\rho$ bounded above and bounded away from zero; on the minimizing set
+$\rho=1$. No change of combinatorial type is necessary for the
+perturbation.
+
+Cut each infinite edge at a common large fixed parameter $S$ measured
+from its node. The remaining part of the vacuum branch is in a marked
+FG collar and remains there after a small variation. In fact the cone
+over \emph{any} proper-unit spacelike $g$ geodesic is a totally
+geodesic flat wedge with metric $d\rho^2-\rho^2du^2$ in its physical
+arclength $u$. Thus the fixed-length Dirichlet energy on a chosen
+regular segment of endpoint proper separation $d$ is exactly
+\[
+ \coth(l)(\rho_1^2+\rho_2^2)
+    -2\operatorname{csch}(l)\rho_1\rho_2\cosh d.
+\]
+Only the selected local shooting branch is used here. Let
+$\beta_{i,g}(p)$ be the renormalized proper length of the chosen
+outward geodesic from gate $p$ to the actual $i$th marked ideal event.
+The exact tail contribution to the total parameter length minus half the
+on-shell energy becomes
+\[
+ (a_i-S)-\tfrac12(\rho_i^2+1)
+    +\rho_i\exp(S-a_i+\beta_{i,g}(p_i)).
+\]
+Indeed set the terminal parameter to $R+a_i-S$ and take its fixed-$R$
+subtraction using $d=R+\beta_{i,g}+o(1)$. In the two-dimensional
+wedge the growing datum is
+$A=\frac12e^{S-a_i+\beta_{i,g}}(1,1)$, the gate is
+$Z_i=(\rho_i,0)$, and the profile is
+$e^{s-S}A+e^{-(s-S)}(Z_i-A)$. Equivalently one can cut the branch
+at its own radial crossing; its fixed boundary coordinate discrepancy
+is $O(z^2)$ and the smooth gate shooting gives the same finite part.
+At vacuum this gives exactly $2B(e^{S-a_i}P_i,Z_i)$ as the last
+term in the tail action.
+
+Here is the uniform gate shooting for a general FG end. Prescribe a
+bounded limiting tangential covector $P_\infty$ and the fixed ideal
+coordinate $y_\infty$. With $u_0=(1-z^2H^{-1}(P,P))^{1/2}$ solve
+\[
+ {dy^a\over dr}=z^2H^{ab}P_b/u_0,\qquad
+ {dP_a\over dr}=-{z^2\over2u_0}\partial_aH^{bc}P_bP_c
+\]
+backwards from infinity. The right hand sides and their first two
+data derivatives are integrably $O(e^{-2r})$ in a bounded data
+patch. Volterra iteration on a sufficiently deep collar gives the
+solution and its differentiated solutions uniformly. At gate depth
+$r_g$ its endpoint derivative in $P_\infty$ is
+$-e^{-2r_g}H_0^{-1}(y_\infty)/2+O(e^{-4r_g})$, hence invertible.
+As the old minimizing set is compact its vacuum tail momenta are
+bounded. Fix $S$ large, then restrict gate and metric variations to
+these shooting neighborhoods. The finite part is
+$\beta_{i,g}(p)=-r_g+\int_{r_g}^{\infty}(u_0^{-1}-1)dr$ and
+converges with two derivatives there. This construction does not
+require a vacuum end or a stationary end.
+
+For each compact edge and fixed nearby parameter length the Dirichlet
+shooting map in the cone is locally invertible about its vacuum
+solution: at vacuum the fixed-initial-point endpoint derivative is
+$\sinh(l)$ times the identity in flat ambient coordinates. For
+perturbed metrics solve those Dirichlet problems with given nearby
+nodal data, using their smooth endpoint action. Vary the data at all
+interior nodes and inserted gates. The vacuum Hessian of their total
+energy, including the tail terms, is $2D_S\otimes B$ where $D_S$ is the
+strictly positive Dirichlet matrix on the subdivided tree with unit
+terminal admittances. It is uniformly invertible on the compact length
+neighborhood. Smooth charts, the implicit function theorem and
+uniqueness near the old solution therefore supply the stationary nodal
+data throughout a slightly smaller compact closure for every sufficiently
+small perturbation. Local solutions agree on overlaps by this same
+local uniqueness and compactness. They satisfy true cone Kirchhoff at
+all genuine and inserted nodes. Substituting them yields a reduced
+function converging in $C^1$ to the vacuum $F$, including its derivative
+in the free internal lengths and terminal shifts. Its minimum over the
+closure is interior, tends to $F_*$, and approaches the vacuum
+minimizing set, even when that set is degenerate.
+
+At this minimum the variable-length Dirichlet first variation gives
+$1+J/2=0$ on every internal edge. Differentiation of the tail expression
+gives $1-\rho_i e^{S-a_i+\beta_{i,g}}=0$, hence $J=-2$ in its flat cone wedge there also.
+Kirchhoff at each inserted bivalent gate propagates the first integral
+to its finite proximal piece. For a redundant bivalent binary node the
+two outward velocities are opposite, so varying just the second shift
+suffices on both sides. With $w=\rho^2-1$ the radial equation is now
+$w''=4w$; $w$ is continuous with Kirchhoff derivative and decays on
+each end by the explicit tail. Integration against $w$ gives $w=0$
+on the entire forest. Thus every edge lies back on the physical
+sheet, has unit spacelike speed and is a true $g$ geodesic. Cone
+Kirchhoff gives the ordinary three-vector balance. Its reduced value
+is its true renormalized length: the physical bulk energy integrand
+vanishes and the normalized $i$th cutoff is at $s=R+a_i+o(1)$.
+The direct two-terminal vacuum limit has the same convention.
+
+The compactified forests converge after subselection to the compact
+vacuum minimizing set in $C^1$ on edge charts, including the clipped
+FG tails in their radial coordinates. In global optical
+hemisphere coordinates each such vacuum forest together with the full
+rim has a strict Lipschitz time margin. This follows from the strict
+pair inequalities of Section~\ref{sec:vac-input}, the spacelike tangent
+plane of a proper balanced vertex, radial transverse ideal tails,
+the strict rim, and compactness away from these local charts.
+Small perturbations preserve the margin including all incident
+secants and all disjoint components. The nearby spacetime cones are
+uniform perturbations of the vacuum optical cones on the relevant
+compactified causal slab. A Lipschitz extension of the assigned
+times with the strict margin is consequently a containing spacelike
+graph in the perturbed metric. The embedding, cyclic faces and
+complete prescribed boundary traces persist. This gives a genuine
+stationary competitor, independently of the selection of physical
+binary phases.
+
+\paragraph{The actual binary phases.}
+Here are the compactness and strict-margin checks for a possibly varying
+sequence of raw cuts. A ports-free actual $G\cup e$ is already a
+stationary separating competitor on the joined homology section. In a
+disk least binary cuts have finitely many spine chords and the divider
+has no redundant boundary-free chamber. In particular there is no
+returning arc to one spine, and two arcs cannot join the same pair of
+spines in the same cell: the enclosed chamber has no physical rim
+and can be recolored, deleting complete divider components. More
+generally $G\cup e$ is a forest by Section~\ref{sec:vac-input}. All leaves
+are the distinct prescribed marks, so the component incidence types
+are finite. Pass to a fixed one. Exclude a failing sequence with
+at least one free port. The preceding stationary competitor has
+length approaching $F_*$, hence the allegedly too-small raw total has
+bounded finite part from above.
+
+For completeness one can bound the spines separately without using
+a lower bound on the unknown dividers. A fixed drawn collection of
+spatial separating arcs over the global optical disk can be lifted
+to each actual full test graph. On compact pieces its length is bounded
+by the uniform unboosted threading cost. At each marked end use the
+radial line to the actual reference-rim mark; there the metric has
+$g_{rr}=1$, $g_{ra}=0$ and $g_{tt}<0$ in FG cylinder time, so the
+cost on any test is at most the radial parameter plus an endpoint
+adjustment of $O(z)$. Thus true binary maximin has a uniform upper
+finite part. The genuine joint raw embedding also gives the common
+clock bound $|t-b_j(\theta)|\le Cz$ for all arcs, by radial causal
+comparison with the full rim. Boundary metrics varying in smooth
+two-dimensional charts may first be null-uniformized so the marked
+separated endpoint Rolle estimate uses a flat-cylinder representative;
+a bounded smooth change of defining function changes lengths only
+by their common endpoint decoration.
+
+Each two-ended spine meets a fixed compact gate. Were it to stay
+entirely in a collar $z\le z_{\max}\to0$, the Rolle and angular
+excursion estimate of Section~\ref{sec:general-fg-gates} applies
+to its two distinct strictly spacelike limiting rim events. On
+compact regions divergent boost would give a null limit, extending
+past and future to the prescribed rim by the clock bound, causal
+slab compactness, and the absence of any finite terminal or other
+causal exit. Boundary causality forbids that line, including the
+case of coincident exit events by strong causality. The outward
+FG turning and momentum estimates of Section~\ref{sec:general-fg-gates}
+therefore give bounded momenta and proper lengths
+$R-r_1+O(e^{-2r_1})$ at fixed deep gate $r_1$ on each ideal leg.
+Subtract these tails from the binary upper to bound all compact
+pieces in proper arclength. ODE compactness and uniqueness of the
+vacuum geodesic for each distinct ideal pair identify the limits
+of the actual spines and their finite parts. Their pairing is
+noninterleaving; distinct vacuum limiting spines are jointly
+strictly acausal with each other and with all distinct points on
+the prescribed rim by the two-component argument of
+Section~\ref{sec:vac-input}.
+
+The same estimates apply to each relative component with these
+actual moving spines as terminal sets. First, if its two endpoints
+recede to the physical rim, they approach different marks: marked
+leaves are used once, returns to one spine have been excluded, and
+different spines have disjoint ideal pairs. The same Rolle estimate
+then forces a compact gate. A component with one compact foot
+already reaches a compact gate. A divergent compact boost would
+give a null chord whose ends lie on the limiting spines or on the
+prescribed rim. When a compact endpoint is reached before going to
+one of the ends it is the limit of the actual foot. Otherwise the
+same causal compactness and clock estimate apply. These alternatives
+cannot yield a chord: the limiting spines and rim are strictly
+acausal except for their own identical incident events, which do
+not support a nontrivial returning causal curve. If both endpoints
+are compact, they are on different spines so even a vanishing
+two-ended null segment is impossible. If a foot receded to an
+ideal end of its spine, apply the one-sided escaping-foot version
+of the fixed-gate FG estimates towards it. Its divider tangent
+would be radial up to $O(z)$ in the physical orthonormal frame.
+The spine tangent is also radial up to $O(z)$, contradicting
+perpendicularity. Thus every foot stays compact. The upper bound
+on the entire raw finite part and the individual terminal radial
+lower bounds now give bounded compact arclength on all remaining
+pieces. We obtain proper vacuum limiting geodesics with the correct
+distinct ideal ends or perpendicular feet and convergence of all
+finite parts. This argument used the common raw acausal section and
+the ordinary regularity of its causal slab, not a choice of phases
+kept fixed by decree.
+
+At two limiting feet on a single spine, if the feet coincide the
+outward divider tangents lie in the same inward spacelike component of
+the Lorentzian normal two-plane. If different their mutual product is
+strictly greater than one, giving timelike-separated nearby points of
+the two limiting arcs, contrary to achronality. Identical tangents
+give the identical continued vacuum geodesic. Distinct ideal leaves
+cannot then be reached by two copies. For compact other feet,
+two different target spines cannot both be first hits along that
+identical geodesic in the same cell: the earlier perpendicular
+is transverse to the earlier spine on the joint achronal projection,
+hence would cross it on continuing in the cell. Two copies to the
+same target spine already contradict the disk forest. Equivalently
+one can contract coalesced zero subdivisions in the parameter graph.
+Distinct intersecting open components cannot have a transverse
+projected crossing in an achronal limit of noncrossing arcs, and a
+tangent coincidence of spacelike vacuum geodesics identifies their
+full trajectories. The limiting attaching data have the same planar
+cell order and inward orientation as the actual cuts. Only that
+combinatorial fact and the genuine perpendicular initial tangents,
+not a new vacuum global minimality assertion, are needed for the
+following evaluation.
+
+Run the vacuum trial computation with the actual limiting edge
+lengths and shifts on this forest. At a port $v$ the residual
+$b_v$ is its inward unit divider tangent and in the spine's paired
+$0,\infty$ frame $B(b_v,P_i)<0$ for every strictly inward mark;
+there is equality only at the spine's own two ends. The connected
+component with this attached divider contains such a strictly
+inward mark. In fact either the divider reaches an inward ideal
+mark itself, or it joins another spine with distinct ideal ends.
+The positive scalar harmonic weights at $v$ therefore give
+$B(b_v,X_v)<0$. All other port contributions are nonpositive.
+Section~\ref{sec:vac-input} now yields
+\[
+  F_*\ \le F_{\rm trial}
+  = \lim_j (|G_j|_{\rm ren}+|e_j|_{\rm ren})
+         +\tfrac12\sum_{v\ {\rm port}}B(b_v,X_v)
+  <\lim_j (|G_j|_{\rm ren}+|e_j|_{\rm ren}).
+\]
+This contradicts the failing sequence. The finite set of three
+distinguished choices can be handled in one neighborhood. All
+finite parts use the original common regulator; all lower bounds
+on escaping ends were on individual proper curves.
+
+\paragraph{A frozen-length caustic in a regular static disk.}
+The invertibility above is genuinely perturbative. For an explicit test
+put $h=dr^2+f(r)^2d\theta^2$ with $f=\sin(\kappa r)/\kappa$ on a
+polar core, $\kappa>1$, and $f''/f=u(r)$ rising smoothly from
+$-\kappa^2$ to $1$ across a thin shell about $R_0<\pi/(2\kappa)$.
+Continue with $u=1$ permanently and choose the shell thin enough that
+$f'>0$. The smooth positive static lapse $N=f'$ yields null convergence:
+the eigenvalues of $N^{-1}\operatorname{Hess}N+K_h h$ in an
+orthonormal frame are $u'f/f'$ and zero. The conformal end is locally
+AdS and the central axis is an ordinary point. At the center the three
+equally spaced ideal marks have actual unique radial minimizing spokes
+on $t=0$, since $|dr|$ bounds spatial length; conservation of time momentum forces every proper stationary ray
+with these two fixed zero-time ends to stay at that time. Near
+the center each ideal distance $\beta_i$ is smooth on its radial
+shooting branch. In the sharp-shell limit its transverse Hessian at
+the center is
+\[
+ k=\kappa\cot\!\left(\kappa R_0+\arctan\kappa\right).
+\]
+Indeed the outgoing radial fixed-ideal Jacobi system has Busemann
+Hessian $1$ in the hyperbolic exterior. Following its spatial
+gradient inward across the spherical core gives $k'=-(k^2+\kappa^2)$.
+Taking $\kappa R_0=\pi-2\arctan\kappa$ gives $k=-1$ before
+conjugacy. Varying $R_0$ slightly after the thin smooth transition
+attains this value exactly, with a nonzero derivative in $R_0$ by
+smooth dependence of the translated ordinary transfer. Uniqueness
+near the center at these lengths follows either by the fixed-ideal
+shooting and compactness, or just the local smooth radial branch
+suffices for testing the Dirichlet Hessian.
+
+Set $a_i=\beta_i(0)$ in the one-node star. Eliminating its radial
+variable at fixed shifts makes the remaining equations the stationary
+equations of $\sum_i e^{\beta_i-a_i}$. The center solves them, but
+its spatial Hessian is $3(1+k)I/2$, vanishing at the stated parameter.
+The time cross terms vanish by reflection. The singularity also
+produces multiple nearby spatial branches. For a spatial unit $v$ put
+$d_i=\langle v,\nabla\beta_i\rangle$ at the center. Rotational
+reflection gives zero transverse derivative of each beam's curvature
+there. Differentiating the eikonal Hessian along the geodesic of
+initial velocity $v$ gives the third derivative of each exponential as
+\[
+ (1-3k+3k^2+\kappa^2)d_i^3
+       +(3k-3k^2-\kappa^2)d_i .
+\]
+The linear terms sum to zero and $\sum d_i^3$ is a nonzero
+third angular harmonic. On each of the three symmetry axes the
+transverse gradient vanishes identically. Dividing the axial
+derivative by signed axial distance and using this nonzero cubic
+coefficient gives a second axial critical point near the center as
+$k$ passes through $-1$. Therefore the frozen-length cone solution
+cannot in general be chosen by vacuum-style global uniqueness.
+The corresponding static spatial signal remains valid.
+
+\section{Three sectors of a circular matter disk}\label{sec:areal}
+Let an ordinary disk have a regular timelike axis and an effective spacelike circular action. In its interior off the axis write
+\[
+ g=\gamma+r^2(\dd\theta+A)^2,\qquad B(u)=\sup_{r=u}|\nabla r|_\gamma^{-1}.
+\]
+Here $2\pi r$ is orbit circumference. Take three equal angular arcs of an invariant spacelike boundary circle. Assume $\nabla r$ is spacelike up to the regular asymptotic end. In the two-dimensional quotient, assume the axis-to-rim causal diamonds for $-\gamma$ are regular and compact at finite regulator, with no additional exit, and their center events and physical compact gates remain in a compact regular slab as the regulator is removed. A smooth radial spacelike section of the original metric reaches the specified boundary clock, and the invariant spacelike graphs separate the physical temporal slab. Impose NCC and all binary representative, absolute and relative support, causal, regular FG and full-rim hypotheses of Sections~\ref{sec:binary}--\ref{sec:uv}. We take unit asymptotic radius in the proof.
+
+\begin{theorem}\label{thm:areal}
+If $\int_0^r B(u)\dd u\le r$ for every $r$ on this slab, there is a proper admissible stationary tripod of length at most each of the three HRT plus relative cross-section costs in the common scheme. This includes $|\nabla r|_\gamma\ge1$ everywhere.
+\end{theorem}
+\begin{proof}
+A longest causal curve for $-\gamma$ from the free initial axis to the fixed regulated rim exists by causal compactness and upper semicontinuity. A strictly spacelike physical competitor makes its reversed proper time positive. It is a smooth reversed timelike geodesic normal to the axis by the free endpoint condition. A horizontal lift is a physical geodesic: the conserved momentum of the cyclic coordinate is zero and its remaining equations are the quotient geodesic equations. Rotation sweeps out a disk $S$ of induced metric $\dd s^2+r(s)^2\dd\phi^2$, gauging away $A$ on the quotient curve. Here $s$ is physical arclength from the axis. The three chosen radial geodesics are compatible with the entire rim: a causal curve projects to a causal curve of $\gamma$, and the spacelike radial graph is a section. At the axis the three outward tangents have the same spacelike normal two-plane to the axis and are spaced by $2\pi/3$. The imposed boundary colors extend to the complementary sectors. For the outward unit tangent $T$ the two-dimensional reverse spacelike Cauchy inequality gives $\dd r(T)\ge |\nabla r|_\gamma$. Integration gives $s\le r(s)$ on all of $S$.
+
+Write the three transition angles in cyclic order as $\phi_i$. The three functions $f_i=s\cos(\phi-\phi_i)$ sum to zero and satisfy
+\[
+ |\dd f_i|^2=\cos^2(\phi-\phi_i)+(s/r)^2\sin^2(\phi-\phi_i)\le1.
+\]
+Choose chamber potentials whose successive differences are the $f_i$, with cyclic orientation fixed at the boundary. Apply Stokes to their differentials on the three chambers. Each internal arc is charged with the appropriate difference and bounded by its length. The boundary trace contributes $\sum_i f_i(s_c,\phi_i)=3s_c$ up to an overall orientation. The same formula holds for a finite-perimeter partition by the BV trace formula, or approximation as in Section~\ref{sec:rough}. Removing a small circle about the coordinate origin and sending its radius to zero has vanishing cost. Thus the actual radial tripod realizes the global slice minimum even among partitions without rotational symmetry. In particular $3s_c\le M_{3,c}$.
+
+At ideal infinity one may equivalently first extract the radial geodesic, then apply the test to its truncations. Choose the axis launch by compactness. Its initial normal is bounded uniformly. On compact radial segments $\dd r(T)\ge |\nabla r|_\gamma>0$ bounds proper arclength away from the regular axis. A putative arbitrarily large boost there has monotone temporal coordinate while large, and $|\dd\log|T^t|/\dd t|\le C$ by the geodesic equation in a regular temporal chart, contrary to bounded elapsed coordinate time from the last bounded velocity in the compact slab. The invariant FG end gives the transverse radial tail: in a fixed small collar reached with bounded data the radial first integral and momentum equations yield $y=y_\infty+O(z^2)$, $\dd s=(1+O(z^2))|\dd z|/z$ on the last outward tail. Equivalently one can bound the data throughout that tail using the dominant boundary momentum on a shrinking FG chart as below. In the invariant two-dimensional quotient the boundary component of a large tangential momentum is temporal, so its coordinate derivative has a definite sign while that component is large. Compact temporal range and the geodesic equation for this momentum give a uniform bound from a fixed gate. The limiting mark is the prescribed one. Physical angular drift of a zero-charge lift in regular FG coordinates is $O(z^2)$. Align the invariant radial graph at $z=\eps$ to the prescribed rim by an $O(\eps^2)$ temporal correction in the collar, for example by a common plateau near the cutoff tapering on a fixed inner annulus. Equivalently use invariant cutoff rims that follow the graph and the limiting rim, differing from the radial copy by $O(\eps^2)$; the proof of Corollary~\ref{cor:uv} applies to these with the same error. The finite-regulator construction with the exact radial-copy rim gives the same comparison by taking the subsequence directly. Removing the three common divergences proves the claim.
+\end{proof}
+
+The areal hypothesis allows positive timelike sectional curvature. In
+$\gamma=-N^2\dd t^2+\dd r^2/F^2$ take $N=\sqrt{1+r^2}$ and $F=wN$, where $w$ decreases smoothly across a large annulus from one to a positive constant $\lambda<1$. Place the annulus so that $F>1$ throughout it, and arrange $rw'<-w$ on a smaller subannulus. In the orthonormal temporal, radial and angular frame the spatial, temporal-angular and temporal-radial sectional curvatures are respectively
+\[
+ -w^2-ww'(r+1/r),\qquad -w^2,\qquad -w^2-rww'.
+\]
+The differences of the spatial curvature from the two temporal ones are nonnegative; where $w'<0$ both are strictly positive. The last displayed sectional curvature is positive on the smaller shell. The exterior has ordinary constant curvature $-\lambda^2$. Rescale the entire metric by $\lambda^2$ to restore unit AdS radius when using the unit-radius statements. Both physical arclength and areal radius rescale by $\lambda$, so the areal inequality is preserved. A sufficiently small smooth circular time-dependent conformal change supported where the two null Ricci inequalities and the gradient bound are strict preserves the assumptions, using the new orbit radius. The areal hypothesis itself places no small-amplitude condition on temporal variation.
+
+\subsection*{Stability under an asymmetric perturbation}
+Assume the limiting circular witness in Theorem~\ref{thm:areal} is smooth with regular differentiated FG tails, $r''(s)/r(s)\to1$ in ordinary AdS units. Use small perturbations of the metric, the full rim and its three marks in those FG norms and on the regular compact slab. Require the ordinary binary existence, supporting-section and causal regularity hypotheses of the nested comparison throughout. One obtains an open least-extremal comparison in this physical class. The argument uses neither uniqueness nor nondegeneracy of the varying HRT or cross-section phases.
+
+Along a radial arm let $m=r^{-1}\partial_\phi$, and let $n$ be the future timelike normal of the disk. The spatial normal Jacobi solution with value one at the center and zero at infinity is
+\[
+ J=r(s)\int_s^\infty\frac{\dd v}{r(v)^2},\qquad
+ -J'(0)=k=\int_0^\infty\left(\frac1{v^2}-\frac1{r(v)^2}\right)\dd v>0 .
+\]
+Indeed $r=s+O(s^3)$ at the axis, $r\ge s$, and growth is exponential in the end. Integration by parts gives the spatial index $I(fm)=k f(0)^2+\int J^2((f/J)')^2$ for decaying ideal data. For a moving spatial hub the tangential endpoint accelerations of the three arms cancel by balance. The expression is the intrinsic radial index because the geodesic lies in $S$ and its second fundamental form has zero $TT$ component. In the spacetime normal frame the connection interchanges $m,n$ with one coefficient. Thus the derivative terms cancel in $I(fm)+I(fn)$, while its curvature term is $-\tfrac12\int f^2[\mathrm{Ric}(n+m,n+m)+\mathrm{Ric}(n-m,n-m)]$. The time block has the opposite strict inequality to the spatial block. Positivity is coercive on $H^1$ fields with zero ideal data: the tail potential tends to one, and a normalized null sequence tending weakly to zero would lose neither derivative norm nor tail mass, by the index formula and compact convergence on a core. The three hub projections together control its entire spatial displacement. Testing the bilinear form against the same variations with all time components reversed cancels its mixed block and kills its kernel. Finite-dimensional broken shooting, with a fixed gauge on longitudinal artificial nodes and the decaying regular FG tail conditions, now gives a genuine nearby stationary tripod. Its embedding, full-rim acausality and chamber traces persist by strictness on the compact core and transverse, separated ideal ends.
+
+Here is a reason why changing binary phases cannot close the gap. Suppose there is a sequence with its perturbed radial-branch length at least the selected raw cost up to $o(1)$ (this includes an approaching zero positive gap). Transport the reference $S$ onto small full-rim graph perturbations, aligning its boundary coordinates to the moved marks, with the angular reparametrization constant in $s$ far out and smoothly cut off at the center. In the coframe $\dd s,r\dd\phi$ the $ss$ inverse coefficient and the mixed coefficient differ from their old values by $O(\eta e^{-cs})$ in the end, and the angular coefficient by $O(\eta)$, for perturbation size $\eta$. This follows in the common FG gauge from the unit radial leading metric and the $O(z)$ radial time slope. On a compact core all errors are $O(\eta)$. Replace $s$ in the potentials by $F(s)=\int_0^s(1-C\eta w)\dd v$, with $w=1$ on a core and a slower exponential tail. Then $F-s=O(\eta)$ and all three comasses are at most one. In the core this follows by uniform rescaling; the transition can start where $s/r$ is already strictly smaller than one. Far out the spare angular coefficient absorbs the angular error while the integrable radial correction absorbs the other two. On each of these sections take the actual nested three-colour partition. Choose its cutoff below all phase-dependent scales so its endpoint errors tend to zero along the sequence. Corollary~\ref{cor:uv}, the assumed costs and Stokes imply that its total nonnegative calibration defect tends to zero.
+
+Local perimeter bounds follow by integrating the flux on a fixed enclosing compact circle and using that defect. BV compactness and the signed flux formula yield a calibrated limit on each compact disk. Away from the six radial directions given by the maxima of the absolute comasses, all three norms are uniformly below one on the tail of any closed angular subinterval. The perimeter there tends to zero. Slicing radially bounds the integral over angle of the number of label changes by a constant times that perimeter divided by the initial orbit radius. The limiting labels on these sectors thus agree with the prescribed rim labels. At the three antipodal unmarked directions these labels agree on both sides.
+
+In the Euclidean coordinates $s(\cos\phi,\sin\phi)$ equality forces the correctly oriented unit tangents of the walls to be the constant directions of the corresponding difference potentials. Rotate the three constant chamber gradients through a common quarter-turn, choosing orientation so their jump points into the new chamber. The derivative of the resulting piecewise constant vector field is a sum of positive multiples of $\nu\otimes\nu$ times the wall measures. It is the gradient of a convex Lipschitz function on the plane. Each of its at most three gradients determines just one supporting affine plane, since the two supporting inequalities at points with equal derivative force equal intercepts. The function is their maximum, by differentiation almost everywhere and continuity. Its known radial tails force equal intercepts. Hence the union of the limiting $A,B$ regions fills a sector of angle $4\pi/3$ at the axis.
+
+The outer domain $W_j=D(R_j)$ cannot yield this limit. Outer-boundary points on the test graphs approach the axis since both limiting phases have positive measure in every central ball. If a source generator travels a macroscopic time to such a point, take a limit of a short segment just before arrival. Chronological relatedness to its interior point on the excluded side forbids an open tangent halfplane of the smooth central disk, by transitivity and openness. This contradicts the reflex sector. Otherwise there are points of the actual selected outer chord $G_j$ tending to the axis. Parameterize short two-sided segments there by auxiliary spatial arclength; the bounded unparametrized geodesic equation applies even if their boosts grow. A limiting null tangent again gives a short nonzero null segment with an excluded chronological halfplane from one of its points. For a spacelike limiting tangent, the proper velocities are bounded. Every other point of the same chord projecting within distance $d$ of the chosen one belongs to a subarc of length at most $C d$: join their projections on the chord's ordinary minimizing graph, whose metric has a uniform upper bound there. The entire chord minimizes intrinsically in this disk. For small $d$ the geodesic initial-value equation thus gives only a single local branch. Projection along a fixed timelike threading sends any point of $D(R_j)$ into the original homology region on its graph. The projected chord is its boundary and agrees on both choices of support, so the outer phase lies locally on one side of a single converging smooth curve. This again contradicts an angle of $4\pi/3$. Thus the continued stationary tripod has a strictly positive margin to every row uniformly for sufficiently small perturbations of the chosen data.
+
+\section{Inserting a boundary interval in a matter disk}\label{sec:uv-fusion}
+Use unit asymptotic radius and fully decorated lengths, subtracting $\log(1/\epsilon)$ per physical ideal end in the same smooth defining function. Fix an $A|B$ transition and replace it with $A|C|B$ at boundary arclength positions $-a,+a$ in its rest conformal frame. The metric and the full spacelike boundary curve are fixed. Limits take $\epsilon\downarrow0$ at each $a>0$ before $a\downarrow0$. A phase with several disconnected arcs of any one color is permitted.
+
+\begin{theorem}\label{thm:fusion}
+Let $\mathcal U$ be a regular proper, jointly acausal stationary separating web with fixed distinct ideal ends and invertible fixed-ideal normal shooting, in a smooth asymptotically AdS spacetime. Then the indicated substitution produces an admissible, nondegenerate stationary web $\mathcal U_a$ with
+\[
+ L(\mathcal U_a)=L(\mathcal U)+\log a+\log\frac{16}{3\sqrt3}+o(1).
+\]
+For the binary comparisons assume an ordinary disk, regular compactified causal slabs with no additional exits, the ordinary and relative binary representative/maximin hypotheses of the preceding sections, and smooth strict through-spine sections with relative minima arbitrarily close to the old decorated widths in the regular FG class. Suppose the old minimizing macroscopic binary phases are isolated, finite in number, with nonsingular fixed-ideal geodesic shooting. For each of the three distinguished rows $i$, let $R_{a,i}$ denote the sum of the renormalized lengths of the selected new physical HRT multicurve and its selected relative divider at interval size $a$. The assertion applies to every tied actual row, and therefore also to their infimum. Let $R_{0,i}$ be the infimum of the corresponding old sums over the compatible macroscopic HRT choices and their selected relative widths. All these lengths use the stated common endpoint scheme. Then
+\[
+ \liminf_{a\downarrow0}\left[R_{a,i}-L(\mathcal U_a)\right]
+ \ \ge\ R_{0,i}-L(\mathcal U)+\log\frac{3\sqrt3}{4}.
+\]
+In particular a regular two-ended HRT chord satisfying the stated binary hypotheses gives a three-arc result in a general time-dependent matter disk for every sufficiently small third arc at either old transition. For an old binary word use the regular HRT multicurve as the old stationary separating web. The comparison concerns the physical HRT and relative phases at the new size, even if several are tied.
+\end{theorem}
+
+\paragraph{A resolved junction at the scale of the new ends.}
+In a flat local conformal frame with rim $t=b(x)$, $b'(0)=0$, let $y=(t,x)$. Regular fixed-ideal geodesics have finite covector $p=\lim z^{-2}H\dot y$ oriented outward and $y(z)=y_\infty-z^2H_0^{-1}p/2+O(z^3)$. Differentiated terminal estimates follow from the FG equations below. Subdivide the old web at compact nonfocal gates and remove longitudinal parameters. Its matching equations and its decaying ideal charts are a square system with the fixed-ideal Jacobi kernel; thus the old end can be moved to any small virtual $y_\infty$ by the implicit function theorem. At a small depth $z_h$ the position map from $y_\infty$ has derivative $I+O(z_h^2)$. Solving for its truncation at a point $h$ gives the true core action $L(\mathcal U(y_\infty(h)))-\log z_h+O(z_h^2)$. Its derivative at $h$ is the actual terminal conormal.
+
+Use $z_h=aZ$, $(x_h,t_h)=a(X,T)$. The two short arms are small smooth perturbations of the two Poincar\'e ideal branches with costs $\log a+\log[(Z^2+(X\mp1)^2-T^2)/Z]$. For example their ideal-to-finite momentum map in the scaled flat chart is $p=-2\eta(\Delta y,\cdot)/(Z^2+\eta(\Delta y,\Delta y))$; its endpoint differential is nonsingular near $X=T=0,Z=\sqrt3$. They are monotone in height there. Integration from their scaled regular FG data gives the length expansion with two derivatives in the finite hub variables. Hence the total action, less $L(\mathcal U)+\log a$, is
+\[
+ \log\!\frac{(Z^2+(X-1)^2-T^2)(Z^2+(X+1)^2-T^2)}{Z^3}+O_{C^2}(a).
+\]
+At $(0,0,\sqrt3)$ this function has Hessian $\operatorname{diag}(1/2,-1,3/2)$ in $(X,T,\log Z)$. The physical critical therefore has $z_h=\sqrt3a+O(a^2)$, $(x_h,t_h)=O(a^2)$ and the cost in the theorem. Its force condition is the unweighted spacetime junction equation. Invertibility of this Hessian and of the eliminated core/short-arm problems gives full fixed-ideal nondegeneracy.
+
+On the compact core the curved arms remain strictly jointly acausal with distinct nonincident pieces and the rim. Near any hub their common balanced plane is spacelike; on each edge choose a compatible timelike normal, interpolating in the convex cones of admissible normals. This gives strict local graph extensions. The scaled short arms are $C^1$-close to their embedded, uniformly separated static drawing away from their common hub, and the distinct outward angles control pairs at that hub. On the old parent in a fixed small FG window the time slope is $O(z)$; the new pieces and full boundary trace have time slope $O(a)$ in the scaled fork. For points on the parent at depth much greater than $a$, their separation in depth from the new short pieces bounds the height error by $O(d)$ times their spatial separation in a window of radius $d$. On comparable scales the drawn graph and the rim have uniform intrinsic-to-projected distance bounds near each end and hub, with $O(d)$ clock slopes. Thus all specified times in this window extend by a scalar Lipschitz extension of slope $O(d)$. Sew to the perturbed outer graph in an annulus of width comparable to $d$, where the height correction is $O(d^2)$; at fixed $d$ the outer core perturbation tends to zero. This yields a single spacelike containing graph with the complete prescribed rim. The new Y replaces the old end in its own disk neighborhood and gives the required new color between the adjacent traces. The same construction preserves global homology if the old core has handles or other connected components. Only the binary comparisons below use the disk topology.
+
+\paragraph{Shallow geodesics and a fixed gate.}\label{sec:general-fg-gates}
+Use radius one and a flat boundary cylinder chart
+$g=z^{-2}(dz^2+H_{ab}(z,y)dy^ady^b)$ with
+$y=(t,x)$, $H=\eta+O(z^2)$, smoothly with tangential derivatives.
+The compact prescribed rim $t=b(x)$ has $|b'|\le1-\kappa$ in cylinder
+units. A physical graph acausal to that rim lies in
+$|t-b(x)|\le C z$ in the collar: the fixed-$x$ radial timelike
+test curves with $|dt/dz|>1+O(z^2)$ lead to the corresponding
+boundary observer line in either direction. The estimates apply in
+local rest frames with a possibly smaller strict margin.
+For a unit spacelike shot put $r=\log z$ and
+$P_a=z^{-2}H_{ab}\dot y^b$. The equations include
+\[
+ \begin{aligned}
+ \dot y&=z^2H^{-1}P,& |\dot P|&\le C z^4|P|^2,\\
+ \dot r^2&=1-z^2H^{-1}(P,P),& \ddot r&=-z^2H^{-1}(P,P)+O(z^4|P|^2).\end{aligned}
+\]
+The Ricci of the physical matter is not used in this calculation.
+
+Any connected subarc of such a shot lying in $z\le d$, with arbitrary
+two endpoints there, has angular range at most $C_*d$ for small $d$.
+Here angular range is on a lift, so this excludes winding as well.
+To prove the estimate, if that range exceeds $Ld$ select an arc between
+two angles $Ld$ apart staying between them (last first-angle passage
+before a first second-angle passage); take $L$ a sufficiently large
+constant. The enclosing $t,x$ box has diameter $O(Ld)$ by the rim
+bound. Starting at any point of this subarc choose the larger of the
+two components of $P$; unless $P=0$ (a radial line), its corresponding
+coordinate derivative has magnitude $\ge c z^2|P|$. Divide the
+momentum ODE by that derivative and bootstrap: while the coordinate
+remains in this box its sign does not change and the covector is
+$P=P_0+O(d^2 Ld)|P_0|$. Indeed the chosen coordinate stays strongly
+dominant as a component up to a fixed comparison constant, irrespective
+of which component becomes the larger one later. The mean ratio of
+coordinate displacements is $|\Delta t/\Delta x|\le1-\kappa+2C/L$.
+This implies $|P_t/P_x|\le1-\kappa/2$ on the subarc for large $L$
+and sufficiently small $d$: if the initially dominant coordinate is
+$t$, integrate $dx/dt$ first (of nearly constant value); the mean
+bound requires $|\Delta x/\Delta t|>1+c_\kappa$, incompatible
+with initial $|P_x/P_t|\le1$. In the remaining case integrate
+$dt/dx$ directly. It follows that $x$ is monotone,
+$\dot x\asymp z^2 Q$ in its positive orientation, and
+$\ddot r\le-cz^2Q^2$ where $Q=|P_0|$. If $Qd\ge c_0$ use
+$|\dot r|\le1$ and $d\dot r/dx\le-cQ$ to give
+$|\Delta x|\le C/Q\le(C/c_0)d$. If $Qd<c_0$ for a sufficiently
+small fixed $c_0$, $|\dot r|\ge1/2$ everywhere and integration of
+$|dx/dz|\le C z Q$ gives $|\Delta x|\le C d^2 Q$. Choosing $L$
+larger than these universal constants is a contradiction. The ODE
+bootstrap is on a box of size $O(Ld)$, with this final fixed $L$.
+
+For a complete true shot with both ends approaching the same ideal
+point $q$, reaching a fixed positive depth gives a bounded-below
+decorated cost. The regular compactified causal envelope is assumed,
+as in the ordinary binary compactness in the main argument. In
+particular the regular compact gates at fixed $z=d_0$ have uniform
+bounds for the unit tangent of the entire family whose two ends run
+to the conformal rim. If these tangents diverged, normalize them in
+the compactified auxiliary norm; the spacetime geodesic flow in
+projectivized directions (use compactified arclength) limits to the
+null geodesic passing through the gate in both directions. It extends
+in the closed compact causal envelope until it encounters the
+conformal rim in each direction: an inside end at infinite parameter
+would imprison a causal curve and a finite interior limit is
+extendible. At each first boundary encounter the null curve is
+transverse, since the FG timelike conformal boundary is totally
+geodesic. Its two events are therefore on the prescribed full rim,
+by the limits of the containing closed graphs and the graph collar
+bound. Distinct rim events do not communicate causally; the same
+event would give a closed causal curve. This rules out the divergent
+boost. The same argument applies when an end lies on $G_s$ collapsing
+onto $q$. For fixed genuine compact free ends in a many-spine problem
+it requires that there be no limiting causal gate-to-terminal line
+in the indicated end directions; the two-ideal argument alone is
+not a proof of that extra fact.
+
+Choose $d_0$ fixed and sufficiently small. On the terminal subarc
+after the \emph{last} $z=d_0$ crossing before the ideal mark or
+shallow free foot, the angular range is $O(d_0)$ by the preceding
+lemma; its entire temporal range is also $O(d_0)$. The same
+dominant-coordinate estimate on this whole arc gives
+$\sup|P|\le 2|P(d_0)|$, independent of the terminal depth and of
+any preceding deep excursion. No new arbitrarily shallow gate with
+unbounded momentum can occur there. At $z$ sufficiently small
+depending on this fixed bound, the regular FG equations give
+outward $|\dot r|=1+O(z^2)$, $y(z)=y_\infty+O(z^2)$ and
+$d\ell/dz=z^{-1}(1+O(z^2))$ uniformly. One can continue outward
+to $z=0$ if the shot stops at a shallow foot. Each true ideal tail thus
+contributes its entire $\log(1/\epsilon)$ divergence, up to uniformly
+bounded terms. All surplus interior excursions have nonnegative cost.
+
+\paragraph{Isolation of the short genuine binary.}
+The local geodesic near the equal-time model semicircle from $-a$ to
+$a$ is an admissible competitor: rescaled smooth proper shooting
+in FG and full-rim extension of its $O(a)$ time slope give cost
+$2\log(2a)+o(1)$ after both subtractions. For example nondegeneracy
+of this model two-ended shot follows from the negative-curvature
+Dirichlet index on the time-zero plane and its negative on the time
+normal. An alternative HRT reaching fixed depth has a uniformly
+bounded-below decorated cost by the gate argument, hence cannot
+minimize. Let its depth maximum be $d\to0$. Its angular range is
+$O(d)$, with no winding, by the shallow lemma. At the maximum
+$P_x\ne0$, $|P_t/P_x|\le1+O(d^2)$ by unit normalization. Use $x$
+there as a strongly dominant coordinate. The ODE estimate makes it
+monotone, with this ratio varying $O(d^2)$ across the arc. Its mean
+time slope is the slope between the two true marks, $o(1)$ in their
+rest chart. Thus $P_t/P_x=o(1)$ throughout and $|P_x|\asymp1/d$.
+Going from $d/2$ to $d$ takes at least a constant proper time by
+$|\dot r|\le1$, during which $|\dot x|\ge c d$. Conversely that
+range takes at most constant proper time by $\ddot r\le-c$ there;
+for the rest of each tail use $|\dot r|\ge c$ or the two cases
+of the range lemma to bound angular travel by $O(d)$. Equivalently,
+use that the total angular range already is $O(d)$. Therefore
+$d\asymp a$. In scale-$a$ coordinates this gives bounded end momenta,
+a true depth gate bounded above and below, and $P_t/P_x\to0$.
+The limiting unique geodesic is the unit semicircle. Smooth proper
+shooting about it is nonsingular, hence every competitive genuine
+binary is exactly the local branch, including at a tie. This removes
+the possible intermediate scale without selecting an auxiliary
+negative-curvature extension of a test graph.
+
+
+\subsection{A lower bound from one relative supporting section}
+\label{sec:fusion-relative-test}
+We use radius one and the same geodesic defining function in every
+decorated length. Replace an $A|B$ change at $\xi=0$ by
+$A|C|B$ at $\xi=-a,+a$, in boundary arclength on the fixed
+smooth spacelike rim. All other changes are fixed and separated.
+Write $R=|G|_{\rm ren}+|e|_{\rm ren}$ for one distinguished row.
+
+\begin{lemma}
+Work on an ordinary regular disk. On a subsequence of actual new
+binary phases assume their macroscopic spines converge on compacts
+and in the regular differentiated fixed-ideal FG end charts to a
+minimizing old binary phase, preserving the limiting noncrossing
+pairing. Their decorated costs converge. For the inserted $C$ row
+there is in addition the actual small spine $G_s$ through the two
+new ends: after dilation by $a$ it converges on compact proper
+parts to the unit time-zero semicircle, with regular end charts
+uniform up to its two fixed scaled tips, and costs
+$2\log(2a)+o(1)$ after its two subtractions. For the $A,B$ rows
+there is just a shifted macroscopic spine end.
+These ordinary shooting and phase hypotheses are separate from the
+relative-cut argument. On each resulting old parent use a smooth
+strict full-rim section through its old spines, regular in FG
+coordinates, on which the relative minimum has decorated cost
+at least $|e_{\rm old}|_{\rm ren}-\eta$, for arbitrary $\eta>0$.
+Then, for every such row and old finite word,
+\[
+ \liminf_{a\downarrow0}\,[R_{\rm new}-\log(4a)]\ge R_{\rm old}
+\]
+along the matched subsequence. If old phases are tied one may then
+take the infimum of these lower bounds over the compatible old
+choices. An empty old spine or empty old divider is allowed.
+\end{lemma}
+
+\begin{proof}
+Adapt the local FG boundary coordinates to the original rim by
+Gaussian boundary time, with the spatial coordinate $\xi$ its
+arclength there. Match the chosen old section to the actual nearby
+macroscopic spines by small smooth changes on compact sets. Near a
+separated ideal end use its genuine FG graph: after matching its
+boundary position, the spine displacement relative to its limit is
+$o(1)z^2$ and its radial derivative $o(1)z$. Extend these
+corrections in separate fixed angular tubes. A moving macro endpoint
+can first be carried by a small angular diffeomorphism supported
+away from all unchanged *relative* terminal marks. On fixed tubes of
+these latter marks the sections may be left identical. More generally
+an $o(1)z^\alpha$ relative norm error there, $\alpha>0$, suffices.
+The common strict margin permits the compact graph adjustments, and
+the unaltered boundary times of the full physical rim are retained.
+The matched region is the prescribed side of the new spines.
+
+For the inserted row the test must also contain $G_s$. In scaled
+coordinates $(Z,X,T)=(z,\xi,t)/a$ the tip angles are precisely
+$\pm1$. Uniform smooth ideal-shooting data for the perturbation of
+the regular half-circle give $T=O(a)$ and $\partial_Z T=O(aZ)$
+on its endpoint patches in the boundary Gaussian chart, with both
+endpoint times zero in this chart. There $X=\pm1+O(Z^2)$ and
+$\partial_Z X=O(Z)$. These estimates follow also by the scaled FG
+momentum expansion and the smooth nonfocal dependence of the small
+shot (scaled metric coefficients differ from the limiting ones by
+$O(a)$). Modify the reference graph by a smooth height correction of
+size $O(a^2)$ with first derivatives $O(a)$ away from the tips in
+this scaled tube. At a tip its required correction is $O(z^2)$,
+its radial derivative $O(z)$. Multiply that radial correction by a
+smooth scaled-width angular bump centered at the corresponding true
+$X(Z)$ and equal to one there: its angular derivative is
+$O(z^2/a)=O(z)$ in this patch, and the center-motion term is
+$O(z^2/a)|\partial_Z X|=O(z)$ too. It therefore fixes the full
+ideal trace including both tips. The changed test remains strict.
+In one fixed small window at the splitting site its physical
+induced metric has the uniformly controlled zeroth-order form
+\[
+ h_a=z^{-2}(dz^2+d\xi^2+O(z^2)).
+\]
+Indeed the time height is $O(z^2)$ and both spatial first
+derivatives are $O(z)$; boundary Gaussian time removes any
+zeroth-order mixed temporal coefficient. Uniform higher derivatives
+in the shrinking tube are not used. With
+$\rho^2=\xi^2+z^2$ let
+\[
+ B=\log(\rho^2/z),\qquad
+ D=\operatorname{arsinh}\frac{\rho^2-a^2}{2az}.
+\]
+In particular $\sup_{G_s}|D|=o(1)$, including its entire ideal
+tails. On $Z\le Z_0$ at an end the argument is $O(Z)$ by the
+*equal tip positions* and $X=\pm1+O(Z^2)$; for $Z\ge Z_0$ use
+compact scaled convergence and then send $Z_0$ to zero. An
+uncontrolled additive shift of a scaled ideal endpoint would not
+suffice for this assertion.
+
+The elementary hyperbolic eikonal calculation gives comass at most
+one for $B-C\rho^2$ and $D-C\rho^2$ on this window with one
+constant $C$. Both uncorrected functions have hyperbolic comass
+one, and pairing either covector with $d\rho^2$ in the hyperbolic
+inverse form gives at least $2z^2$; the positive quadratic error
+of the correction is $O(C^2\rho^2z^2)$. Shrink the window and
+absorb the metric error. The same formula applies with the pole
+translated to the terminal actually being tested. An old ideal
+terminal at zero can be connected on its original smooth section
+to $y$ of $\rho(y)=d$ with decorated length at most
+$B(y)+O(d^2)$: take the true hyperbolic trial and use
+$\int z^2\,ds_{\mathbb H}\le C d^2$ along its segment, also
+when the exit is close to the conformal rim. For example the
+semicircle radius can be large when the exit is nearly vertical,
+but then the integrated portion has $z$ increasing and turning
+angle small, yielding the same bound directly.
+
+Only Riemannian relative cuts on the new test are used below.
+Their infimum is a lower bound for the physical new relative width.
+Use reduced mod-two cuts. In each parent disk a free arc returning
+to the same spine is removable, by closure along that spine; two
+parallel bridges between the same pair of spines are removable
+together. Closed redundant loops may also be dropped. Thus only a
+bounded number of components need be considered. Equivalently
+first cut at a common finite regulator, take the usual ordinary
+shortest relative multicurves and then restore the ideal ends.
+Fix disjoint half-disks of radius $d$ at the unchanged relative
+terminal marks, avoiding all spines. Every such end pays at least
+$\log(d^2/z_y)-O(d^2)$ to its first exit $y$, by the translated
+$B$ bound. This is at least $\log d-O(d^2)$ independently of
+the cut. If the restored total stays bounded, all these exits have
+$z_y\ge c_d>0$. The lengths of the remaining ordinary positive
+pieces are bounded once all mandatory end pieces are paid.
+Comparison with the old matched graph does not multiply an
+infinite logarithm by a small constant: write
+$\tilde r=-\log z+O(z^2)$ with $|d\tilde r|\le1$ on a strict
+FG section, orient each terminal piece inwards, and use its bounded
+$\int(1+d\tilde r/ds)ds$. This bound follows from its bounded
+decorated length and the exit height bound. Consequently
+$\int z^\alpha ds\le C_d$ on it, by subtracting the integrable
+radial primitive $\int z^\alpha d\tilde r$. The $o(1)z^\alpha$
+matching errors at unchanged relative marks thus cost $o(1)$.
+
+For the $C$ row the number of feet on $G_s$ is odd since its
+neighboring physical arcs have opposite $A,B$ labels. Each
+incident component exits $\rho=d$ before meeting any possible
+other endpoint. Up to its first exit $y$ it pays at least
+\[
+ B(y)-\log a-O(d^2+a^2/d^2)-o(1),
+\]
+by $D-C\rho^2$, its uniform value at $G_s$, and the expansion of
+$D$ on the crosscut, uniform even for $z_y\ll d$. Three or more
+feet diverge above the claimed adjusted budget, using the separate
+old terminal lower bounds. In any remaining competitive sequence
+there is one. Replace just this first piece by the old ideal
+$0$-to-$y$ segment. Every other part belongs to the restored
+parent (use the macroscopic matching); the reduced relative chain
+has exactly the old rim changes. Indeed the odd foot is replaced
+with the one old boundary change and all other boundary/free
+traces agree. Surviving pieces cannot enter $\rho\to0$ after
+the mandatory first pieces were charged: reaching such depth
+and again a fixed-radius exit requires unbounded positive length
+by $ds\ge c|d\log\rho|$. No other relative endpoint lies
+there. Hence matching these pieces costs $o(1)$ at fixed $d$,
+by compact convergence and the unchanged end estimate above.
+The new relative cost is at least the old tested minimum minus
+$\log a+O(d^2)+o_d(1)$ (that is, it gains $-\log a$).
+Adding $2\log(2a)+o(1)$ from $G_s$ gives the claimed shift.
+
+For the $A$ row the macro spine end is now $\xi=-a+O(z^2)$,
+and the one extra relative terminal is at $+a$. If its relative
+leg first leaves the radius-$d$ window of $+a$, its decorated
+initial cost is bounded below at fixed $d$. No other end can then
+provide the required negative $\log a$ in a competitive sequence.
+Otherwise it meets that very nearby spine; at ANY such foot,
+\[
+ B_+(G(z))\ge \log[(4a^2+z^2)/z]-O(a)
+              \ge \log(4a)-O(a).
+\]
+The first error uses $a z^2/(4a^2+z^2)\le a$.
+The corrected pole bound gives this estimate to $O(d^2)$ on the
+actual test. Delete that entire edge: its closing bank runs along
+the microscopic physical arc from $+a$ to $-a$ and then the free
+part of the very same spine, so no other prescribed trace changes.
+Remaining competitive pieces cannot visit a shrinking neighborhood
+of $0$ by the ordinary radial cost just proved. They restore an
+old relative cut for the matched macro phase, at $o(1)$ cost.
+The $B$ row interchanges the two tips. Take $a\to0$ at fixed
+$d$ and old test, then $d\to0$ and $\eta\to0$. All ideal
+lengths here use one defining function and one subtraction per
+actual marked end.
+\end{proof}
+
+
+\paragraph{Selection of ordinary macroscopic phases.}
+Each ordinary spine is a proper geodesic and has strictly separated old ends unless it joins the two collapsing marks. At a compact gate a sequence of unbounded boosts would give the two-ended null contradiction above. Intrinsic minimization on the spine's full ordinary graph bounds its compact arclength between fixed gates by the length of the lift of a fixed short projected joining path. This bound is uniform for separated gates on compact sets. The tail bounds above then yield proper subsequential limits with convergence of decorated lengths. No spurious extra compact loop arises on a single limiting chord: two points projecting within distance $d$ are joined on its support by a path of length at most $C d$, so bounded geodesic velocity forces a single local embedded sheet. For mutually different spines, a transverse projected crossing contradicts the disjoint planar drawings; equal projected tangents at a touching point must have the same actual tangent by achronality and then determine the same geodesic. The ends of two different limiting macro components are distinct. Strict acausality of this limit collection follows from the ordinary strict-focusing contact exclusion, or, at weak convergence, the normal-null sheet contact continuation of Section~\ref{sec:cone-open}: equality propagates on the two unit geodesics until reaching a different ideal end, contrary to full-rim causality. At an unmarked ideal event the ordinary transverse end and the full-rim barrier apply. Here the assumptions include the regular full-rim completion and the corresponding causal protection on the compactified graphs.
+
+For the $C$ row the admissible test consisting of an old minimizing spine set and the newly shot little semicircle has a common spacelike support, by the disjoint shrinking collar construction. Any alternative ordinary pairing without that little pair has only separated limit ends; every such chord costs a bounded amount below after subtraction. A pair going into a fixed core also costs a bounded amount below. Thus every minimizing choice has the actual small chord just isolated, and deleting it produces an old admissible binary set of cost at least the old minimum. The preceding trial gives the converse upper bound. For $A$ and $B$ a single endpoint moves; all ends stay separated. Any old minimizing macro phase persists as a proper admissible competitor by nondegeneracy and smooth shooting, so the costs of the new minimizers have limsup at most the old value. The compactness and ordinary homology just proved give the reverse inequality and an actual old macro phase on every subsequential limit. For finite isolated nondegenerate old phases all nearby true new spines therefore belong to their smooth continuations, with the one additional small chord in the inserted row. Their regular FG charts converge through two derivatives by the same shooting equations. Applying Section~\ref{sec:fusion-relative-test} to each such limit and subtracting the computed physical web cost proves Theorem~\ref{thm:fusion}.
+
+At each fixed resulting stage the ordinary HRT branches are again isolated and nondegenerate, so successive interval substitutions may be made, choosing each size sufficiently small for its preceding fixed configuration. The stipulated relative supporting-section approximation is needed at each stage. Combinatorially every cyclically reduced three-colour word is obtainable this way from a two-colour word: if the two neighbours agree at every position, the word has period two; otherwise delete a letter whose neighbours differ and continue. This yields hierarchical regions of physical configurations, with arbitrary finite combinatorics wherever the stated binary regularity holds. It places no upper bound on a macroscopic interval insertion and supplies no unrestricted transfer between web prescriptions.
+
+\section{Three arms with discrete rotational symmetry}\label{three-arms-with-discrete-rotational-symmetry}
+
+Use signature \((-,+,+)\) and asymptotic AdS radius one. Work on an ordinary smooth disk development with no interior boundary, regular full boundary Cauchy circle \(t=0\), and three transitions at angular coordinates \(0,2\pi/3,4\pi/3\). Assign the three different labels to the three open arcs. Impose the causal, horizon-generator and regular HRT/relative-cross-section hypotheses of the nested representative comparison in Sections~\ref{sec:binary}--\ref{sec:uv}. In particular the null convergence condition (NCC) is a condition on the actual physical metric. Use the same physical defining function for all curves. 
+
+Consider the following subclass, with metric
+\[ g=-N^2dt^2+H^2dr^2+A^2d\theta^2,\qquad  r\ge0,\quad\theta\in\mathbb R/2\pi\mathbb Z. \]
+The positive coefficients are periodic in angle with period \(2\pi/3\). Only the stated discrete rotation is used outside a central disk. Here \(t\) is a temporal product coordinate. The regular centre is a timelike line. Assume a smooth metric through the centre, \(A(t,0)=0\), \(A_r(t,0)=H(t,0)\), and angular independence for \(r\le r_0\) with \(r_0>0\). Impose the following coefficient restrictions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+
+\item
+  \(H/N\) is independent of \(\theta\). There is a constant \(h^*>0\) with \(H\le h^*\). The radial optical diameter \(D_o=\int_0^\infty\sup_t(H/N)(t,r)\,dr\) is finite. The product and flow are available on all times needed in the shooting below, e.g.~all \(t\) with coefficients/time extension satisfying these bounds. It suffices to use \(|t|\le 3D_o+1\) if \(D_o\) is a bound on this slab, with a correspondingly bounded launch interval containing \([-2D_o-1,2D_o+1]\) and the two boundary launch circles used in degree. There is no high-curvature singularity in this swept region. Whole-rim causal completion agrees with the temporal product construction, as in the graph hypotheses.
+\item
+  On the central disk, for each \(r\) let \(\inf_t A(t,r)\ge\int_0^r\sup_t H(t,y)\,dy\). In particular this holds for the hyperbolic spatial core with \(H=1, A=\sinh r\). Outside some radius \(R_e\) the metric is stationary and angular-independent, \(H=1\), and \(N,A\) have positive leading \(e^r\) asymptotics with the usual smooth stationary Fefferman--Graham (FG) remainder. Thus \(z=e^{-r}\) up to common constant factor is a defining function.
+\item
+  Let \(\epsilon\le10^{-3}\) and \(\mu=\epsilon/4\). On \(r\ge r_0\), for \(L=\log H\) and \(L=\log A\) require \(|L_\theta|,|L_{\theta\theta}|\le\mu\). Require \(\inf_{t,\theta} A(t,r,\theta)\ge16 h^*r\) on \(r\ge r_0\). The latter is a convenient sufficient separation of the angular circumference scale from the distance to the centre. The proof below gives weaker trajectory-specific versions. These restrictions place no smallness condition on temporal derivatives, subject to actual NCC and the stated smoothness and slab conditions.
+\end{enumerate}
+
+\begin{theorem} Under the preceding hypotheses there is a genuine, jointly acausal, spatially separating spacetime-stationary unit-tension tripod \(Y\) on these marks. For each of the three choices of distinguished party its regulated cost is bounded above by the selected binary HRT and divider sum up to a vanishing error. The statement holds at every admissible binary phase choice in the nested theorem. In fact
+\[\limsup_{\varepsilon\downarrow0}\bigl(|Y|_\varepsilon-M_{3,\varepsilon}\bigr)\le0.\]
+Here \(M_{3,\varepsilon}\) is the full-rim maximin defined in Section~\ref{sec:binary}, and \(Y\) is stationary and admissible independently of that definition. \end{theorem}
+
+\subsection{A unit geodesic by degree}\label{a-unit-geodesic-by-degree}
+
+Shoot a spacelike unit-speed geodesic from a centre time \(t_c\) with horizontal initial direction \(\theta_0\), so \(\dot t(0)=0\). Dots in this proof mean derivatives with respect to proper arclength \(s\). The angular momentum is \(p=A^2\dot\theta\) and the covariant time momentum is \(p_t=-N^2\dot t\). Write \(u=p_t/N\) and \(v=p/A\). While motion is outward,
+\[ H\dot r=\sqrt{1+u^2-v^2},\qquad \dot p=\partial_\theta L_g=(1-v^2)\partial_\theta\log H+v^2\partial_\theta\log A . \]
+Here \(L_g=g(\dot\gamma,\dot\gamma)/2\) denotes the quadratic geodesic Lagrangian before differentiation. The potentially unbounded \(u^2\) contribution cancels by \(\partial_\theta\log N=\partial_\theta\log H\). On the core \(p=0\) and the ray has constant polar angle. If \(|v|\le 1/2\) then \(ds/dr\le2h^*/\sqrt3\), \(|\dot p|\le\mu\), and hence \(|p|\le2\mu h^*(r-r_0)/\sqrt3\). The assumed lower bound on \(A\) makes this strictly smaller than \(A/2\). This is a bootstrap from \(r_0\). Positivity of the square root precludes a zero of \(\dot r\) on this interval. Moreover
+\[ |dt/dr|=(H/N)|u|/\sqrt{1+u^2-v^2}<H/N. \]
+The same bound at every angle is crucial because the eventual graph will set \(t=t(r)\) on the entire disk. The proper launch and smooth polar-centre geodesic ODE give continuity through the core. On each compact radial interval there is no hidden boost escape: on that compact slab, the time momentum equation is bounded by \(C(1+u^2)\) per unit \(s\), whereas \(ds/dr\le C/(1+|u|)\) from \(|v|<1/2\). Thus \(|d p_t/dr|\le C(1+|p_t|)\). This also gives bounds uniform on compact launch families. In the exterior \(p,p_t\) are constant and \(\theta_\infty-\theta(r),t_\infty-t(r)=O(e^{-2r})\) uniformly on those compact families. The end is a genuine regular ideal end with \(ds/dr=1+O(e^{-2r})\).
+
+The resulting continuous map \((t_c,\theta_0)\mapsto(t_\infty,\theta_\infty)\) has a continuous lift of angular phase relative to \(\theta_0\), by integrating the actual angular ODE on increasing \(r\). It commutes with the \(2\pi\) lift. The endpoint time differs from \(t_c\) by at most \(D_o\). On a compact cylinder \([-T,T]\times S^1\), \(T>D_o\), interpolate linearly between the two time maps, and interpolate linearly between the angular lifts of the true map and the identity. This gives a homotopy through maps sending neither end circle across the target time zero. Its relative degree at \((0,0)\) is that of the identity, namely one; equivalently use the local target fundamental class in the interior and the relative endpoint condition. Some true launch reaches that target. This uses no local uniqueness, convexity of the shooting image, or HRT phase choice.
+
+Write the resulting ray as \((t(r),r,\phi(r))\). The other two rays given by threefold rotation have exactly the same time and arclength profile. They have distinct angles in each radial shell, attain the other two marks and have horizontal tangent vectors separated by \(120^\circ\) at the regular centre, giving full spacetime force balance. The global graph \(t=t(r)\) is strictly spacelike by \(|dt/dr|<H/N\), and can be oriented as a Cauchy section through the entire zero-time boundary in the assumed ordinary product development. For example a causal curve between two points of this graph would have to cross the same spacelike temporal graph a second time; the future time orientation gives strictly positive derivative of its defining function at every crossing. At the centre \(t(r)=t_c+O(r^2)\), and smooth Cauchy approximation near the centre is not needed for the length or BV arguments. The three rays are embedded on this graph and divide it into three sectors with the required traces.
+
+\subsection{A planar contraction on the true graph}\label{a-planar-contraction-on-the-true-graph}
+
+Use \((s,\zeta)\) as spatial coordinates on this graph, with \(s=s(r)\) the proper arclength on the selected ray and \(\zeta=\theta-\phi(r)\). Let \(S=s(r_0)\). Evaluate \(A,H,p,v\) along the actual ray when using a subscript \(0\) or omitting the angular argument in \(p,v\). Put \(x(\zeta)=H(t,r,\phi+\zeta)/H(t,r,\phi)\) and \(y(\zeta)=A(t,r,\phi+\zeta)/A(t,r,\phi)\). Because \(H/N\) is independent of angle, the intrinsic quadratic form can be written
+\[ q=B(ds+P\,d\zeta)^2+d^2 d\zeta^2,\quad B=(1-v^2)x^2+v^2y^2,\quad P=p y^2/B,\quad d^2=A_0^2(1-v^2)x^2y^2/B . \]
+This follows directly from \(d\theta=d\zeta+(p/A_0^2)ds\). In particular \(B(0)=1\) and the geodesic's angular Euler equation is the exact identity \(\partial_\zeta\sqrt B(0)=\dot p\). The angular shift of the physical geodesic is part of the metric; simply straightening a drawn spiral without it would give an incorrect first variation.
+
+Write \(m=\sin(3\zeta)/3\) and \(h=\sin^2(3\zeta/2)\). On the inner core put \(w=s\); on the exterior put
+\[ w=s+p(s)m-2\epsilon(s-S)h. \]
+Define \(F=w(\cos\zeta,\sin\zeta)\) on the entire graph. This is continuous at the core boundary since \(p(S)=0\) and extends over the centre as a Lipschitz map. On each actual ray \(F\) is a Euclidean unit radial ray parametrized by \(s\). On the core \(B=1,P=0,d=A\ge s\), because \(s\le\int_0^r\sup_t H(t,y)dy\); hence \(F\) is a contraction there. Off the core the differential of \(F\) has squared norm form \((w_sds+w_\zeta d\zeta)^2+w^2d\zeta^2\). Subtracting this from \(q\) gives a positive semidefinite quadratic form when
+\[ B-w_s^2\ge0,\qquad d^2-w^2\ge0,\qquad (B-w_s^2)(d^2-w^2)\ \ge\ B(w_\zeta-Pw_s)^2. \]
+Since \(w_s>0\) below, a zero first minor forces the mixed residual to vanish. The determinant test in the coframe \((ds+P d\zeta,d\zeta)\), then gives the claimed bound.
+
+Here are explicit estimates. Reduce \(\zeta\) modulo \(2\pi/3\) to \(|\zeta|\le\pi/3\). Then \(\zeta^2\le(\pi^2/9)h\), \(|\zeta-m|\le3\zeta^2/2\), \(|m|\le(2/3)\sqrt h\), \(|h'|\le3\sqrt h\). The log ratios \(x,y\) have absolute values at most \(\mu|\zeta|\). The same is true for \(\log d_0\), \(d_0=\sqrt B\), because it lies between \(x\) and \(y\). The derivative \((\log d_0)'\) is the weighted mean of \((\log x)',(\log y)'\) with weights proportional to \((1-v^2)x^2,v^2y^2\). Its second derivative is the same mean of second derivatives plus twice the variance of the first derivatives. Thus \(|d_0''|\le 2(\mu+3\mu^2)\), \(1/2<d_0<2\). Taylor at the ray and \(|\dot p|\le\mu\) give \(d_0\ge1+\dot p\,m-\epsilon h\). It follows that \(w_s\ge1-(7/3)\epsilon\) and \(B-w_s^2\ge\epsilon h\). Also \(|p|\le\epsilon(s-S)\), \(|w|\le(1+\epsilon)s\), and
+\[ |P-p|\le |p|\left|\exp(2\log y-2\log d_0)-1\right|\le 8\mu|p|\,|\zeta| . \]
+Since \(m'=1-2h\), one has \(w_\zeta-pw_s=-p(2-2\epsilon)h-p\dot p\,m-2\epsilon(s-S)h'\). Combining these bounds yields \(|w_\zeta-Pw_s|\le10\epsilon s\sqrt h\). The angular scale satisfies \(d\ge A_0 \sqrt{1-v^2}\exp(-\pi\mu)\) and hence \(d\ge4s\) using the circumference and arclength bounds above. Thus \(d^2-w^2\ge [16-(1+\epsilon)^2]s^2\), more than sufficient since \(B\le4\) and \(400\epsilon\le0.4\). The determinant test applies even on the three rays, where both \(B-w_s^2\) and \(w_\zeta-Pw_s\) vanish. The locally Lipschitz definitions on the two sides of \(s=S\) agree, and any tangent contained in the seam also satisfies the contraction inequality. Therefore \(F\) does not increase intrinsic lengths anywhere on the slice.
+
+\subsection{BV calibration, finite rim and the entropy dictionaries}\label{bv-calibration-finite-rim-and-the-entropy-dictionaries}
+
+Choose three vectors \(z_i\) forming a Euclidean equilateral triangle of side one with the following signed differences. For each outward radial ray of the drawn tripod, choose the two adjacent chamber constants so that the difference of their boundary-oriented scalar potentials equals \(s\) along that ray in the orientation pointing outward. In formulas the difference of the vectors is the corresponding outward radial unit vector with sign fixed by which chamber has that outward-oriented boundary. The three requirements are compatible because the three radial unit vectors sum to zero. Set \(u_i=z_i\cdot F\). Then \(|d(u_i-u_j)|\le1\) in the tangential comass sense. Sum Stokes' theorem \(\int_{\partial E_i}du_i=0\) over any three finite-perimeter chambers on a compact cutoff disk. The weighted interface integral is the signed sum of \(d(u_i-u_j)\), bounded in absolute value by total proper interface length; the physical rim integral depends only on prescribed traces. The chosen tripod realizes equality on all three interfaces. The identity extends to rectifiable reduced boundaries by Lipschitz pullback of the potentials (equivalently use integral-current Stokes). Consequently the tripod has minimum spatial partition length on this particular carrying graph, including against competitors of other topology.
+
+At the matched cutoff \(R\), the true graph has clock \(t(R)=O(e^{-2R})\) while the physical rim is fixed to zero. To obtain the exact-rim test slice, let the new graph agree through \(R-1\) and ramp \(t(r)\) smoothly to zero in \([R-1,R]\), with slope \(O(e^{-2R})\) in that unit band. The end is stationary and angular independent so the intrinsic quadratic form dominates \((1-O(e^{-2R}))q\) throughout the full disk. For any admissible competing partition of length \(O(R)\) this induces an \(O(R e^{-2R})\) calibration loss; larger competitors already obey the required lower bound. Use the original \(F\) and its potentials on the unchanged parameter disk. The marks have shifted from angular positions \(\phi(R)+2\pi j/3\) to \(2\pi j/3\), an \(O(e^{-2R})\) coordinate difference. At the cutoff \(|F_\zeta|\le C R\) from its explicit formula, so the calibration boundary integral changes \(O(R e^{-2R})\). Alternatively the physical endpoint cost is \(O(e^{-R})\) by the FG spatial upper. This proves \(M_{3,R}\ge |Y|_R-o(1)\) with the physical fixed rim, independently of any finite-wall saddle. Apply the upper bound \(M_{3,R}\le |G|_R+|e|_R+O(e^{-R})\) for each genuine ideal phase separately. On every curve just one radial logarithm is charged per ideal endpoint, with the common regulator and no change to relative homology. In the holographic interpretation require the least-extremal-web dictionary for \(S_3\), the HRT dictionary for \(S(C)\), and the covariant reflected-entropy dictionary \(S_R/2=|e|/(4G_N)\) separately, all at leading classical order. No universal quantum entropy inequality follows from this construction.
+
+\subsection{Long nonlinear pumps with smooth Einstein stress}\label{long-nonlinear-pumps-with-smooth-einstein-stress}
+
+To see that the assumptions allow length scales beyond a fixed compact perturbation, take \(H_0=1\), \(A_0=\sinh r\) and \(g_0=-N_0^2dt^2+dr^2+A_0^2d\theta^2\). For fixed \(k>1\), let \(N_0=\cosh(kr)\) on \(r\le S_0+L+1\); solve \(N_0''-N_0=\rho\ge0\) in the extension, choosing \(\rho\) equal to the old value at first and then flatly zero for large \(r\). It has regular positive stationary asymptotics \(c_+ e^r+c_-e^{-r}\). The static NCC tensor on \(\mathbb H^2\) is \(\mathrm{Hess}\,N_0-N_0 h\). Its two eigenvalues divided by \(N_0\) on the pump exceed \(\min(k^2-1,k-1)>0\). Outside it the radial inequality follows from \(\rho\ge0\) and the angular inequality from \((N_0'\cosh r-N_0\sinh r)'=\rho\cosh r\ge0\).
+
+Use a smooth radial plateau \(\psi_L\) supported in \(S_0<r<S_0+L\) with uniformly bounded first two derivatives and fixed-width end tapers. Take smooth bounded compact-time waveforms \(B_i(u)\) with bounded first two derivatives and \(u=N_0(r)t\). For a genuinely varying phase, one can choose \(B_1(0)=B_2(0)=0\) and vary their ratio on an accessible interval around zero. Set
+\[ \Omega=1-\delta\psi_L(r)\,[ B_1(u)\cos3\theta+B_2(u)\sin3\theta],\qquad g=\Omega^{-2}g_0. \]
+These metrics have only the required discrete rotational symmetry for generic two waveforms, with no reflection preserving every time and shell. Their cones are unchanged, initial spatial metric is the original, and they may have either sign of time-jet curvatures. Normalized orthonormal Hessians of \(\Omega\) are \(O(\delta)\) uniformly in \(L\) on the pump: both \(N_0'/N_0,N_0''/N_0\) are bounded, radial derivatives of the waveforms involve bounded \(u\) where their derivatives are supported, normalized time derivatives bring a cancelling factor \(1/N_0\), and the angular frame operations are uniformly controlled on \(r\ge S_0\). Thus the null-Ricci conformal law \(\mathrm{Ric}_g(k',k')=\mathrm{Ric}_{0}(k',k')+\Omega^{-1}\mathrm{Hess}_{0}\Omega(k',k')\) for any common null vector \(k'\) preserves NCC for fixed sufficiently small \(\delta\), independently of \(L\). Choose it also small enough for the angular log-jet bounds. Choose \(S_0\) large so \(A=A_0/\Omega\ge16 h^*r\) on the whole varying exterior. Choose the central angular-independent radius sufficiently large that the stated circumference bound already holds at its outer edge. The centre core obeys the areal inequality, all coefficient and true causal slab conditions hold for this regular smooth product, and the analytic comparison applies to every physical phase satisfying the ordinary HRT/divider existence assumptions at its designated ideal marks.
+
+These are ordinary Einstein geometries with negative cosmological constant, specifying the smooth conserved classical matter stress tensor by \(8\pi G_N T_{ab}=\mathrm{Ric}_{ab}-\frac12\mathrm{Scal}\,g_{ab}-g_{ab}\) in unit AdS radius. Null convergence gives the null energy condition for this stress. No specific microscopic dual is identified. The duration available at a large shell includes \(|t|\lesssim c/N_0(r)\) for a fixed small \(c>0\) within the pump (integrate \(N_0^{-1}\) over the next bounded radial interval). Hence waveforms supported at accessible \(u\) can produce nonzero temporal change of order \(\delta\) on a length interval of order \(L\). A mere product of pointwise pump amplitude by total proper support length would give no uniform comparison. This construction does not prove the signal on unrestricted asymptotically AdS Einstein matter or for arbitrary angular markings.
+
+
+
+\section{Limits, provenance and verification}
+The source of each comparison is an actual stationary witness. The near-static results permit arbitrary finite words at a fixed marking and their neighborhoods depend on that marking. The areal and threefold calibration results concern their specified three-mark configurations. Interval insertion is local in scale. It can be repeated only after checking the hypotheses at each fixed resulting stage, choosing the next scale sufficiently small for that stage. Its geodesic gluing preserves an existing core's homology on other topologies, while the binary-budget proof here uses disk topology.
+
+The entire boundary curve is fixed in each maximin test. Allowing that curve to vary away from the transition events enlarges the test class. This paper uses no equality between that enlarged supremum and the full-rim value, and no universal equality with least-extremal webs. The common scheme is essential. At leading classical order, an entropy inference would additionally require
+\[
+ S(C)_{\rm fin,cl}=\frac{\Lren(G)}{4G_N},\qquad
+ S_R(A{:}B)_{\rm fin,cl}=\frac{2\Lren(e)}{4G_N},\qquad
+ S_3(A{:}B{:}C)_{\rm fin,cl}=\frac{W_{\mathrm{ext,ren}}}{4G_N}.
+\]
+The reflected-entropy normalization follows the doubled canonical-purification surface \cite{df}. Covariant examples \cite{reflected} and the multi-entropy replica proposal \cite{soap} do not remove the separate analytic-continuation and saddle-selection obligations. A smooth conserved Einstein stress tensor provides a classical geometric example. A specific microscopic matter theory or CFT dual requires further input.
+
+\paragraph{Source coverage.}
+This reconstruction used the entire original proof source, 10,194 lines and 751,135 bytes, with complete MAIN through G102 and SCHEDULED through G192, together with their 2 December 2026 handoff and extraction audit. The substantive proof blocks used here are original TeX 18--133, 923--1842, 8678--9025 and 9660--10113. The two later branches were searched for corrections to these constructions, particularly COMMON:G39 and the later compactness and endpoint qualifications. The preserved vacuum source was read at its corrected version 1 and the separate full-rim-gap source at version 0. Direct access to the public repository failed in this review, so comparison with its current files relies on these preserved manuscript editions and the coordinator's identification of the two existing papers. Earlier extracted PDFs and missing historical scratch files were not used as proof evidence.
+
+The Naskar and Ju--Zhao final journal proofs were read. Fujiki--Tasuki's v2 text was checked through a \href{https://borowiecki.dev/pdf/2606.12526}{mirror reproduction} when official full-text access failed. These comparisons do not assert byte identity between preprints and journal versions.
+
+\paragraph{Internal checks.}
+The interval-fork action has been differentiated symbolically. Its critical point is $(X,T,Z)=(0,0,\sqrt3)$ and its Hessian in $(X,T,\log Z)$ is $\operatorname{diag}(1/2,-1,3/2)$. The calibration comasses, the relative-cut lower bounds, the small-interval limit order and the stated theorem dependencies were independently challenged within this AI-assisted review. All arguments needed for the claimed extensions are written here or explicitly attributed to the preserved vacuum theorem. The typeset document and its cross-references were checked after assembly. This source is a standalone \LaTeX{} article with an embedded bibliography, compiled with an existing pdfLaTeX installation through reference resolution. The saved PDF text and page layout were inspected. These checks are internal reviews. Independent external specialist review and final human scientific responsibility remain pending.
+
+\paragraph{AI assistance.}
+The human coordinator selected the problem, provided resources and directed the work. OpenAI ChatGPT contributed substantive mathematical reconstruction, adversarial proof checks, primary-source comparison and manuscript writing under that direction. Earlier manuscript work used OpenAI ChatGPT in Pro mode according to interface verification. The exact backend model and build were not independently verified. The email-only byline is supplied as requested. Publication and submission require separate human approval.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{signal} V.~Balasubramanian, M.~J.~Kang, C.~Cummings, C.~Murdia and S.~F.~Ross, \emph{Purely GHZ-like entanglement is forbidden in holography}, Phys. Rev. Lett. \textbf{136}, 031602 (2026), \href{https://arxiv.org/abs/2509.03621}{arXiv:2509.03621v3}, Sec.~III, Eqs.~(11)--(12).
+
+\bibitem{soap} A.~Gadde, V.~Krishna and T.~Sharma, \emph{New multipartite entanglement measure and its holographic dual}, Phys. Rev. D \textbf{106}, 126001 (2022), \href{https://arxiv.org/abs/2206.09723}{arXiv:2206.09723}, Eq.~(30) and Sec.~IV.A.
+
+\bibitem{wall} A.~C.~Wall, \emph{Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy}, Class. Quantum Grav. \textbf{31}, 225007 (2014), \href{https://arxiv.org/abs/1211.3494}{arXiv:1211.3494v4}, Thm.~3 and Cor.~6(e); Sec.~3.6, Thm.~15; Sec.~3.7.2, Thm.~17.
+
+\bibitem{hh} M.~Headrick and V.~E.~Hubeny, \emph{Covariant bit threads}, JHEP \textbf{07} (2023) 180, \href{https://doi.org/10.1007/JHEP07(2023)180}{journal version}, Secs.~3.1, 7.1, 8.1; \href{https://arxiv.org/abs/2208.10507}{arXiv:2208.10507v1}, Secs.~2.1, 6.1, 7.1. Journal Eq.~(8.2) is preprint Eq.~(7.2).
+
+\bibitem{causality} M.~Headrick, V.~E.~Hubeny, A.~Lawrence and M.~Rangamani, \emph{Causality \& holographic entanglement entropy}, JHEP \textbf{12} (2014) 162, \href{https://arxiv.org/abs/1408.6300}{arXiv:1408.6300}.
+
+\bibitem{screen} B.~Grado-White, D.~Marolf and S.~J.~Weinberg, \emph{Radial cutoffs and holographic entanglement}, JHEP \textbf{01} (2021) 009, \href{https://arxiv.org/abs/2008.07022}{arXiv:2008.07022v2}.
+
+\bibitem{df} S.~Dutta and T.~Faulkner, \emph{A canonical purification for the entanglement wedge cross-section}, JHEP \textbf{03} (2021) 178, \href{https://arxiv.org/abs/1905.00577}{arXiv:1905.00577}, Eqs.~(1.3)--(1.4).
+
+\bibitem{reflected} M.~Afrasiar, H.~Chourasiya, V.~Raj and G.~Sengupta, \emph{Covariant holographic reflected entropy in AdS$_3$/CFT$_2$}, Phys. Lett. B \textbf{835}, 137590 (2022), \href{https://arxiv.org/abs/2209.02654}{arXiv:2209.02654v2}.
+
+\bibitem{density} A.~Braides, S.~Conti and A.~Garroni, \emph{Density of polyhedral partitions}, Calc. Var. PDE \textbf{56}, 28 (2017), \href{https://doi.org/10.1007/s00526-017-1108-x}{doi:10.1007/s00526-017-1108-x}.
+
+\bibitem{restricted} D.~Marolf, A.~C.~Wall and Z.~Wang, \emph{Restricted Maximin surfaces and HRT in generic black hole spacetimes}, JHEP \textbf{05} (2019) 127, \href{https://arxiv.org/abs/1901.03879}{arXiv:1901.03879}, Sec.~2.
+
+\bibitem{vacuum-project} \emph{A tripartite holographic signal bound for moving partitions of the vacuum AdS$_3$ disk}, project manuscript, corrected source version 1, 17 November 2026. \url{https://github.com/cosmosgeek0/Holography}.
+
+\bibitem{gap-project} \emph{A strict gap between full-rim maximin and least-extremal webs in smooth AdS$_3$ matter}, project manuscript, source version 0, 2 December 2026. \url{https://github.com/cosmosgeek0/Holography}.
+
+\bibitem{paired} G.~Lawlor and F.~Morgan, \emph{Paired calibrations applied to soap films, immiscible fluids, and surfaces or networks minimizing other norms}, Pacific J. Math. \textbf{166} (1994), 55--82, \href{https://doi.org/10.2140/pjm.1994.166.55}{doi:10.2140/pjm.1994.166.55}.
+
+\bibitem{staffa} B.~Staffa, \emph{Bumpy Metrics Theorem for Geodesic Nets}, \href{https://arxiv.org/abs/2107.12446}{arXiv:2107.12446v6}.
+\bibitem{naskar} J.~Naskar, \emph{Mixed-state extension of the holographic signal inequality}, Phys. Rev. D \textbf{114} (2026), 106016, \href{https://doi.org/10.1103/q2gy-kdfm}{doi:10.1103/q2gy-kdfm}; associated preprint \href{https://arxiv.org/abs/2605.26617}{arXiv:2605.26617}.
+\bibitem{multicone} X.-X.~Ju and Y.~Zhao, \emph{The holographic multi-entropy cone}, JHEP \textbf{09} (2026) 253, \href{https://doi.org/10.1007/JHEP09(2026)253}{doi:10.1007/JHEP09(2026)253}; associated preprint \href{https://arxiv.org/abs/2606.15173}{arXiv:2606.15173}, Secs.~2.2--2.3, Thm.~2.3, Secs.~3 and 5.
+\bibitem{heavyquench} K.~Fujiki and K.~Tasuki, \emph{Saddle Incompatibility Generates Genuine Multientropy in Heavy Local Quenches}, \href{https://arxiv.org/abs/2606.12526v2}{arXiv:2606.12526v2}, Eqs.~(17), (20)--(24), Appendix~C and Supplement~III.A.
+\end{thebibliography}
+\end{document}
