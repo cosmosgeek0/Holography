@@ -1,5 +1,7 @@
 # Holography
 
+**Local junctions and six-mark controls.** The paper derives the four-arm examples in which changing the endpoint radii or freezing the clock changes the local length comparison. Exact divider and six-endpoint tests show where a stationary network can lose to a competing forest. [Read the PDF](local-junction-six-mark-controls.pdf) · [LaTeX](local-junction-six-mark-controls.tex).
+
 ## A tripartite holographic signal bound for moving partitions of the vacuum AdS₃ disk
 
 For a moving spacelike boundary circle in the global AdS₃ vacuum, the paper constructs a stationary geodesic network whose renormalized length is bounded above by the combined lengths of the two selected cuts. The comparison allows disconnected boundary regions and treats tied choices of cuts individually. The boundary entropy interpretation uses the additional assumptions stated in the paper.

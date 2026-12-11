@@ -1,0 +1,4 @@
+Paired frame: exact exp[2(K-T)] = 128000000000000000000/68247312965034424281
+E9: exact c product <1, both H products >27/10, middle modulus product 51/50.
+Final deformed input: tau_L<0.908 and tau_R<0.905, so R<T.
+E14: strict exact divider comparisons passed (D=10+sqrt(99)<20).

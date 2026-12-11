@@ -1,0 +1,675 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,microtype}
+\usepackage{tikz}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdftitle={Local clock stability and topology selection in Lorentzian geodesic networks}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{example}[proposition]{Example}
+\newcommand{\ren}{\mathrm{ren}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\AdS}{\mathrm{AdS}_3}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ip}[2]{g(#1,#2)}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\allowdisplaybreaks[2]
+\title{Local clock stability and topology selection\\in Lorentzian geodesic networks\thanks{Private reconstruction of previously checked project work. Not approved for submission.}}
+\author{\texttt{admin@cosmosgeek.org} \quad \texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A balanced Lorentzian geodesic network is not selected by its force equations alone. We collect explicit, reproducible tests of three additional steps in a network comparison. In a finite Minkowski four-gate model, the spatial Hessian after optimizing the junction time is positive when the two radii within each bank agree; with the same four unit directions but unequal radii it has a strictly negative mixed directional value, $559/60-3\sqrt3-2\sqrt7$. A frozen piecewise affine clock, by contrast, gives a positive angle defect and a linear decrease of the sum of intrinsic gate distances in an equal-radius model whose optimized straight-spoke value increases quadratically. The distinction between paying a connector and separating two previously paired paths is made explicit. In the vacuum $\AdS$ disk, we give finite-part actions and chiral frame checks for six cyclic marks with word $ABCACB$. A four-junction tree can beat a binary-cut budget that the two-tripod forest misses, but on a different input the two-tripod forest beats the stationary tree. A signed chiral action can also have a negative middle step. Finally, an exact static example corrects an incomplete divider list: two relative ends on the same HRT spine together with a bridge give a smaller cost than the old alternatives. These are local variational results and topology-resolved controls, not a general covariant entropy theorem or a computation of the global least-extremal saddle. The accompanying replay distinguishes exact identities from floating-point diagnostics.
+\end{abstract}
+
+\section{The comparison problem and the tests}
+For a pure full-boundary tripartition $A,B,C$, the proposed geometric duals of the multi-entropy and reflected entropy motivate the signal inequality $S_3(A:B:C)\le S(C)+S_R(A:B)/2$ \cite{signal,soap,df}. The static result of \cite{signal} is based on a binary separating surface and a relative cross-section. In the covariant setting one must distinguish an actual spacetime-stationary network from an interface minimized on a chosen slice. Binary maximin \cite{wall,restricted} does not, just by application to each edge, establish the analogous statement at a free junction.
+
+We use $W_{\mathrm{ext},\ren}$ for the infimum of the renormalized lengths of admissible stationary three-color webs. A regular web here is a finite embedded network of spacelike geodesic edges with unit tension and one proper ideal end at each marked transition, a common acausal spatial section through the prescribed full boundary curve, and the required partition traces. At an interior junction the sum of outgoing proper unit vectors vanishes. A \emph{binary budget} $R$ is the sum of lengths of a selected ordinary Hubeny--Rangamani--Takayanagi (HRT) surface $G$ and a selected relative $A:B$ divider $e$ of its complementary wedge, with the distinguished label changed as appropriate. The divider has nonbranching geodesic components, with orthogonal free ends on $G$ and the prescribed relative homology. Both binary selections must be made in their actual phases, including the choice of wedge at a tie. A divider in a different wedge is not interchangeable. A chosen topology or a local root of its junction equations supplies neither the infimum over all webs nor a lower bound on $W_{\mathrm{ext},\ren}$.
+
+The common theme of the tests is the order of operations: a spatial displacement with a frozen clock is different from one followed by time maximization; a paid split is different from removing an accidental contact; a stationary root is different from a selected minimum; and a list of formal relative cuts is different from a complete admissible phase list. Sections~\ref{sec:local}--\ref{sec:frozen} use a flat finite model with specified weights and no ideal-boundary data. Sections~\ref{sec:vac}--\ref{sec:e14} use exact vacuum geometry and a common endpoint subtraction. We do not extend the local model to matter or claim new results for the global vacuum theorem already in \cite{projectvac}. The latter is an input for interpreting admissible stationary forests, not the subject of a new proof here.
+
+\section{Four fixed gates: time elimination and radial asymmetry}\label{sec:local}
+\subsection{Geometry and the optimized one-pin action}
+Use coordinates $(x,y,t)$ with metric $g=\dd x^2+\dd y^2-\dd t^2$. Fix $0<\lambda\le1$, $0<a<\lambda$, and set
+\[
+ b=\sqrt{1-a^2},\qquad c=\sqrt{1-a^2/\lambda^2},\qquad l=\sqrt{c^2+T^2}.
+\]
+For a real parameter $T$, consider the outgoing unit spacelike directions
+\begin{equation}\label{eq:germs}
+ R_\pm=(a,\pm b,0),\qquad L_\pm=(-a/\lambda,\pm l,\pm T),
+ \qquad (w_i)=(1,1,\lambda,\lambda).
+\end{equation}
+The weighted vector sum vanishes. Put gate events $Q_i=r_i U_i$ with $r_i>0$, where $U_i$ denotes the four directions in the displayed order. The same-bank products are $2a^2-1$ and $2a^2/\lambda^2-1$. The mixed products are $-a^2/\lambda\pm bl$. Hence the exact condition for strict spacelike separation of all distinct points on the four rays is
+\begin{equation}\label{eq:cone}
+ b^2T^2<\frac{a^2(1+\lambda)^2}{\lambda^2}.
+\end{equation}
+Indeed for points $sU_i,uU_j$ with $s,u\ge0$ the squared interval is $(s-u)^2+2su[1-g(U_i,U_j)]$. Necessity follows at equal nonzero parameters, and sufficiency follows for every such pair, including different radial lengths. The largest mixed product is $-a^2/\lambda+bl$; squaring the positive comparison $bl<1+a^2/\lambda$ gives \eqref{eq:cone}. Adjacent directions in the spatial cyclic order have products strictly between $-1$ and $1$. Their two-dimensional Gram matrices are positive, so their sector planes define a strictly spacelike continuous piecewise linear graph. This local common graph does not specify an exterior completion.
+
+Let $p=(z,t)$, $z=(x,y)$. Near the fused origin define
+\begin{equation}\label{eq:F}
+ F(z,t)=\sum_i w_i\sqrt{g(Q_i-p,Q_i-p)},\qquad
+ \Phi(z)=\max_{t\in I(z)}F(z,t),
+\end{equation}
+where $I(z)$ is the intersection of open intervals on which all four radicands are positive. We take the straight segments only. The first variation at zero is $-\sum_i w_i U_i^\flat=0$. At fixed $z$ a summand with spatial separation $d>0$ and endpoint time $t_i$ has second derivative $-w_i d^2/[d^2-(t_i-t)^2]^{3/2}$. Thus the time critical point at zero is a strict maximum, and the implicit function theorem gives a unique smooth maximum $t_*(z)$ for small $z$. Strict concavity identifies it with the maximum over the entire interval $I(z)$. The strict pairwise bounds of the original fan persist for the four perturbed directions; the same sector construction gives a local common acausal graph through the moved pin. No additional gates or outer boundary constraints are imposed.
+
+Writing $J=\operatorname{diag}(1,1,-1)$ in these coordinates, differentiation gives
+\begin{equation}\label{eq:schur}
+ H=D^2F(0)=\sum_i\frac{w_i}{r_i}
+       [J-(JU_i)(JU_i)^t],\qquad
+ D^2\Phi(0)=H_{zz}-H_{zt}H_{tt}^{-1}H_{tz}.
+\end{equation}
+For the first identity, differentiate the squared interval twice and use $g(Q_i,Q_i)=r_i^2$; the second follows from differentiating $F_t(z,t_*(z))=0$. In particular a positive time-eliminated Hessian is not a positive spacetime Hessian.
+
+\begin{proposition}[Equal-within-bank radii]\label{prop:equal}
+Suppose $r_{R+}=r_{R-}=R_0$ and $r_{L+}=r_{L-}=L_0$, with both radii positive. Under \eqref{eq:cone} the clock-optimized single-pin action has a strict spatial local minimum at zero. If $R_0=L_0=r$, the two eigenvalues of its Hessian are
+\begin{align}
+ \Phi_{xx}(0)&=\frac{2}{r}(1+\lambda)(1-a^2/\lambda),\label{eq:xx}\\
+ \Phi_{yy}(0)&=\frac{2}{r}\frac{a^2(1+\lambda)^2/\lambda-\lambda b^2T^2}
+                                      {1+\lambda+\lambda T^2}.\label{eq:yy}
+\end{align}
+The transverse stiffness vanishes as the mixed-ray spacelike deficit tends to zero at fixed $a,\lambda,r$.
+\end{proposition}
+\begin{proof}
+Let $A=1/R_0$, $B=\lambda/L_0$ and $D=A+(1+T^2)B$. By sign symmetry the $x$ couplings to $y,t$ vanish. Direct summation in \eqref{eq:schur} gives
+\[
+ H_{xx}=2(Ab^2+Bc^2),\quad H_{yy}=2[a^2 A+(a^2/\lambda^2-T^2)B],
+ \quad H_{yt}=2B lT,\quad H_{tt}=-2D.
+\]
+The spatial Schur complement is diagonal, and expansion of its $y$ entry gives
+\begin{equation}\label{eq:generalS}
+ S_{yy}=\frac{2}{D}\left[(aA-aB/\lambda)^2+AB\left(\frac{a^2(1+\lambda)^2}{\lambda^2}-b^2T^2\right)\right].
+\end{equation}
+The first entry is positive and the second is strictly positive by \eqref{eq:cone}. Setting $A=1/r$, $B=\lambda/r$ proves \eqref{eq:xx}--\eqref{eq:yy}. With $\Delta=1+a^2/\lambda-bl>0$, the numerator in \eqref{eq:yy} equals $\lambda\Delta[2(1+a^2/\lambda)-\Delta]$. This proves the asserted loss of coercivity as $|T|$ approaches $a(1+\lambda)/(\lambda b)$ from below, even at bounded boosts.
+\end{proof}
+
+\subsection{A paid connector: an axial bound and a local split test}
+There is a related but different two-hub problem. Attach the $R$ gates to $p_R=(x_R,y_R,t_R)$ and the $L$ gates to $p_L=(x_L,y_L,t_L)$. Count a new connector with tension $2a$ in addition to the four original legs. The clock peak is the supremum of the straight-segment action over eligible hub times. In the algebraic model eligibility means the individual intervals of all legs and the connector are spacelike (allowing a contracted zero connector at coincidence). Our comparison uses the common-clock trial only; an exterior graph or further nonlocal constraints on clocks could restrict it. The model is not automatically a physical three-label Young network. In the unit case $\lambda=1,a=1/2$ the three tensions at each resolved port are one.
+
+At $y_R=y_L=t_R=t_L=0$, for arbitrary radii the action is
+\begin{align}
+ E_0={}&\sum_{\pm}\sqrt{(ar_{R\pm}-x_R)^2+b^2r_{R\pm}^2}\notag\\
+ &+\lambda\sum_{\pm}\sqrt{(-ar_{L\pm}/\lambda-x_L)^2+c^2r_{L\pm}^2}
+ +2a|x_R-x_L|.\label{eq:axis}
+\end{align}
+Each leg term is strictly convex in its one spatial hub variable. Its tangent at the origin gives the paired slopes $-2a$ and $2a$. Consequently
+\begin{equation}\label{eq:axisbound}
+ E_0\ge\sum_{\pm}r_{R\pm}+\lambda\sum_{\pm}r_{L\pm}
+   +2a(|x_R-x_L|-(x_R-x_L)),
+\end{equation}
+with equality in the baseline bound only at the fused origin. For equal radii within each bank, reflection makes $t_R=t_L=0$ the maximizer for every axial position: each paired leg sum is even and strictly concave in its own time and the connector reaches its maximum at equal times. With arbitrary radii the zero-clock action remains a lower test for the clock peak, provided the tested clock is allowed. At the fused origin, $F_t=0$ even with arbitrary radii. For a small forward split $d=x_R-x_L\ge0$ and equal within-bank radii, minimize \eqref{eq:axis} at fixed $d$. The leg quadratic coefficients are $A_x=2b^2/R_0$, $B_x=2\lambda c^2/L_0$; the constrained positive Hessian gives a smooth minimizing translation near the origin. The first-order saving of the legs cancels $2ad$, so
+\begin{equation}\label{eq:neck}
+ \min_{x_R-x_L=d}E_0=2R_0+2\lambda L_0+
+     \frac{A_x B_x}{2(A_x+B_x)}d^2+O(d^3).
+\end{equation}
+The coefficient comes from minimizing $\tfrac12(A_x x_R^2+B_x x_L^2)$ subject to $x_R-x_L=d$. In particular for $a=1/2,\lambda=1,R_0=L_0=1$ it is $3/8$. A backward opening adds a positive linear penalty. There is no strictly positive \emph{linear} forward stiffness.
+
+The same sign holds locally in all spatial splitting directions for this relaxed fixed-gate peak. To see this, eliminate just the common clock from the four leg sum, writing the spatial variables as $q=(x_R,x_L,(y_R+y_L)/2)$ and $w=y_R-y_L$. On $w=0$ the reduced quadratic part has entries $2Ab^2,2Bc^2,S_{yy}$ by \eqref{eq:generalS}. The first derivative is $-2a\dd(x_R-x_L)$. The smooth Taylor expansion and Young's inequality therefore bound the clock-maximized leg sum below by
+\[
+ 2R_0+2\lambda L_0-2a(x_R-x_L)+c_1|q|^2-Cw^2
+\]
+for some $c_1>0,C>0$. At the common clock the connector costs $2a|d_*|$, $d_*=(x_R-x_L,w)$. Since $2a(|d_*|-(d_*)_x)\ge a w^2/|d_*|$ for $d_*\ne0$ (also true on the negative axis), a small ball $|d_*|<\rho$ with $a/\rho>C$ gives a strict local lower bound of the baseline plus $c_1|q|^2+(a/\rho-C)w^2$. At coincidence use the zero limit. Maximizing over independent hub times cannot make this bound smaller \emph{in the declared model}. It makes no assertion that every common-clock two-hub trial has an admissible ambient extension, or that the external arcs may be kept fixed in a global deformation.
+
+\subsection{Exact unequal-radius countertest}\label{sec:unequal}
+The radius condition in Proposition~\ref{prop:equal} is essential. Use $\lambda=1,a=1/2,T=1$, so that the same four directions are
+\[
+ R_\pm=(1/2,\pm\sqrt3/2,0),\qquad L_\pm=(-1/2,\pm\sqrt7/2,\pm1).
+\]
+Both within-bank products are $-1/2$ and the two mixed values are $(-1\pm\sqrt{21})/4<1$. The fan meets \eqref{eq:cone}. With all radii one, \eqref{eq:xx}--\eqref{eq:yy} give $S=\operatorname{diag}(3,1/6)$. Now keep directions, weights and time-optimization rule but change the radii to $(1,1/4,1/4,1)$. In coordinate order $(x,y,t)$, \eqref{eq:schur} gives
+\[
+ H=\begin{pmatrix}
+ 15/2 & (3\sqrt3+3\sqrt7)/4 & -3/2\\
+ (3\sqrt3+3\sqrt7)/4 & -5/2 & 5\sqrt7/2\\
+ -3/2 & 5\sqrt7/2 & -15
+ \end{pmatrix}.
+\]
+Eliminating time yields the exact matrix
+\begin{equation}\label{eq:unequal}
+ S=\begin{pmatrix}153/20&3\sqrt3/4+\sqrt7/2\\
+                   3\sqrt3/4+\sqrt7/2&5/12\end{pmatrix}.
+\end{equation}
+For $v=(1,-2)$ its second derivative is
+\begin{equation}\label{eq:negative}
+ v^tSv=\frac{559}{60}-3\sqrt3-2\sqrt7<-\frac{41}{60}<0,
+\end{equation}
+where $\sqrt3>5/3$ and $\sqrt7>5/2$ suffice. Thus $\Phi(ev)-\Phi(0)=\tfrac12 e^2 v^tSv+o(e^2)<0$ for sufficiently small nonzero $e$. Both diagonal entries are positive; an axis-only test cannot reveal the instability. At equal radii the same directional value is $11/3$. The optimized clocks are well defined by \eqref{eq:F} and the original strict cone condition gives the local carrier as above. Flat spacetime satisfies weak null convergence, $\operatorname{Ric}(k,k)=0$ on null vectors. This is not a strict-curvature assertion, nor does it impose the binary homology or selected phases of an entropy problem.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Gate radii & $\Phi(0)$ & $v^tSv$ & centered numerical quotient\\
+\midrule
+$(1,1,1,1)$ & $4$ & $11/3$ & $3.666666666732$\\
+$(1,1/4,1/4,1)$ & $5/2$ & $-1.170988378169\ldots$ & $-1.170988385579$\\
+\bottomrule
+\end{tabular}
+\caption{The exact sign reversal at fixed directions. The last column uses $e=10^{-5}$ and independent time-derivative bisection at $z=\pm ev,0$. The values being compared are changes within each configuration, not the two different baseline lengths.}\label{tab:hess}
+\end{table}
+
+\section{Frozen clock versus optimized straight spokes}\label{sec:frozen}
+\subsection{The angle-deficient carrier}
+Restore the parameters of \eqref{eq:germs}--\eqref{eq:cone}, take $r_i=1$ and $T\ne0$. Let $f_0$ be the continuous homogeneous piecewise affine clock on the spatial plane with values $0,0,T,-T$ at the four gates and zero at the origin. Interpolate linearly in each of the four adjacent projected sectors. The adjacent Gram determinants $1-g(U_i,U_j)^2>0$ show that the induced metric $h=\dd x^2+\dd y^2-\dd f_0^2$ is positive definite in every sector. In particular the slopes are bounded by a common constant less than one, even across the seams (integrate along line segments). Each sector is intrinsically Euclidean and glues isometrically to its neighbors along its rays. Write
+\[
+ \alpha=\arccos a,\qquad \beta=\arccos(a/\lambda),\qquad
+ \theta=\arccos(bl-a^2/\lambda).
+\]
+The two same-bank sector angles are $2\alpha,2\beta$; the two mixed angles are $\theta$. The total intrinsic cone angle is
+\begin{equation}\label{eq:omega}
+ \Omega(T)=2(\alpha+\beta+\theta),\qquad 0<\Omega(T)<2\pi\quad(T\ne0).
+\end{equation}
+At zero boost $\theta_0=\pi-\alpha-\beta$. Increasing $|T|$ strictly increases $l$, and therefore decreases $\theta$; this proves the strict inequality. The carrier is not a flat or nonpositively curved cone, despite the flat ambient spacetime. Moreover no differentiable graph contains all four original germs at their common origin: its differential annihilates $(a,\pm b)$, hence is zero, contrary to its required value $T$ on the $L_+$ ray.
+
+Move the spatial pin to $(e,0)$ for small $e>0$ while leaving $f_0$ fixed. The pin time is zero in the right sector. In the intrinsic cone the shorter angular distance to either left ray is $\delta=\alpha+\theta<\pi-\beta<\pi$ (the other route is longer by $2\beta$). Develop the wedge along this shorter angular arc into the Euclidean plane. The chord lies in the wedge since $\delta<\pi$, and minimizes among all paths: a path in the punctured cone lifts to a sector development, and any shorter arc with angular change less than $\pi$ has the smaller cosine-law distance; angular changes at least $\pi$ cannot be joined by a straight chord in the development without crossing the apex or leaving the angular lift. Such paths have infimum at least the sum of radii. Equivalently a shortest path on the complete Euclidean cone either hits its apex or is a straight chord in a development with angular change less than $\pi$. The same argument gives the distances to the two right rays, with angle $\alpha$. Summing the four intrinsic shortest distances gives exactly
+\begin{align}
+ D_{f_0}(e)&=2\sqrt{1-2ae+e^2}+2\lambda\sqrt{1-2e\cos\delta+e^2}\notag\\
+ &=2+2\lambda-\kappa(T)e+O(e^2),\label{eq:frozen}\\
+ \kappa(T)&=2(a+\lambda\cos\delta)>0.\notag
+\end{align}
+At $T=0$, $\cos\delta=\cos(\pi-\beta)=-a/\lambda$; at $T\ne0$ the angle decreases strictly, so $\kappa>0$. The optimizing paths generally bend at the creases of $f_0$; they are not four ambient straight chords. The cost here is a sum of route distances with the prescribed weights, not a global partition minimum counting shared arcs once.
+
+Instead allow the clock to optimize along the four straight spatial spokes through the moved pin. For these fixed projections and a given hub time the affine clock on each edge maximizes proper length, by strict concavity in the clock slope. The reflection $(y,t)\mapsto(-y,-t)$ and the strict concavity in \eqref{eq:F} imply the optimal hub clock is zero. Thus
+\begin{align}
+ \Phi(e,0)&=2\sqrt{1-2ae+e^2}+2\lambda\sqrt{1+2ae/\lambda+e^2}\notag\\
+ &=2+2\lambda+B_0e^2+O(e^3),\qquad
+ B_0=(1+\lambda)(1-a^2/\lambda)>0.\label{eq:reopt}
+\end{align}
+For sufficiently small $e$ the optimized spokes again have a local acausal graph by the sector argument. Equations \eqref{eq:frozen} and \eqref{eq:reopt} show that a pin-dependent time maximum is not a frozen-clock intrinsic distance bound. In the explicit case $(\lambda,a,T)=(1,1/2,1/2)$, $l=1$ and $\theta=\arccos(\sqrt3/2-1/4)\simeq0.9071092958$. Then $\Omega\simeq6.0030087964$, $\kappa\simeq0.2516434537$, and $B_0=3/2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,font=\small]
+% projection
+\begin{scope}[xshift=-3.6cm]
+\draw[gray!45,thin] (0,-1.38)--(0,1.38) (-1.4,0)--(1.4,0);
+\fill[blue!8] (0,0)--(.72,1.25)--(-.72,1.42)--cycle;
+\fill[blue!8] (0,0)--(.72,-1.25)--(-.72,-1.42)--cycle;
+\draw[thick,blue!65!black] (0,0)--(.72,1.25) (0,0)--(.72,-1.25);
+\draw[thick,orange!80!black] (0,0)--(-.72,1.42) (0,0)--(-.72,-1.42);
+\fill (0,0) circle(1.6pt) node[below left]{$0$};
+\fill (.27,0) circle(1.8pt) node[above right]{$e$};
+\node[above right] at (.72,1.25) {$R_+$};\node[below right] at (.72,-1.25) {$R_-$};
+\node[above left] at (-.72,1.42) {$L_+$};\node[below left] at (-.72,-1.42) {$L_-$};
+\node[align=center] at (0,-2.20) {Projected fan\\four affine clock sectors};
+\end{scope}
+% development
+\begin{scope}[xshift=2.8cm]
+\fill[orange!8] (0,0)--(60:1.5)--(112:1.5)--cycle;
+\draw[gray,dashed] (0,0)--(1.65,0);
+\draw[thick,blue!65!black] (0,0)--(60:1.5) node[above right]{$R_+$};
+\draw[thick,orange!80!black] (0,0)--(112:1.5) node[above left]{$L_+$};
+\draw[gray] (.43,0) arc (0:60:.43);
+\node at (30:.61) {$\alpha$};
+\draw[gray] (60:.62) arc (60:112:.62);
+\node at (86:.86) {$\theta$};
+\draw[thick,teal!70!black] (.27,0)--(112:1.5);
+\fill (.27,0) circle(1.8pt) node[below right]{$e$};
+\fill (0,0) circle(1.6pt);
+\node[align=center] at (0,-2.20) {Upper sector development\\intrinsic angle $\alpha+\theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{Schematic projection and development of the frozen graph. All gate radii in the intrinsic cone are one. The developed chord (green) measures the intrinsic route, not an ambient straight chord in the original three-dimensional coordinates. Angles shown are schematic.}\label{fig:cone}
+\end{figure}
+
+The small-boost refinement of the recorded calculation makes the effect quantitative. With $a,\lambda$ fixed in the strict interior, $\sin\theta_0=a(b/\lambda+c)>0$, so expansion of $l=\sqrt{c^2+T^2}$ and of $\arccos$ gives
+\begin{align*}
+ \theta_0-\theta &=\frac{bT^2}{2c\sin\theta_0}+O(T^4),\\
+ 2\pi-\Omega&=\frac{bT^2}{c\sin\theta_0}+O(T^4),\\
+ \kappa(T)&=\frac{\lambda b}{\sin\theta_0}T^2+O(T^4).
+\end{align*}
+The coefficient of $e^2$ in \eqref{eq:frozen} tends to $B_0$ at $T=0$. The implicit local minimizer for small nonzero $T$ is positive and obeys
+\begin{equation}\label{eq:quartic}
+ e_*(T)=\frac{\lambda b}{2B_0\sin\theta_0}T^2+O(T^4),\qquad
+ D_{f_0}(e_*)-(2+2\lambda)=-\frac{\lambda^2 b^2 T^4}{4B_0\sin^2\theta_0}+O(T^6).
+\end{equation}
+For $\lambda=1,a=1/2$ this reduces to $e_*=T^2/3+O(T^4)$ and a deficit $-T^4/6+O(T^6)$. The higher-order terms follow by Taylor expansion of the analytic square roots in $e,T^2$ near zero. This is a singular change in the clock-constrained response even as the boost tends to zero.
+
+\subsection{Correction: two material paths need not pay a connector}
+The later G65 amendment concerns a different variational class. Suppose the same four gates are at common radius $r$, and the two same-bank pairs are two separate material paths that happen to meet at the origin. No positive-tension connector is required by the trace or routing. At initial clock zero move their centers to
+\[
+ p_R(u)=(uar,0,0),\qquad p_L(u)=(-uar/\lambda,0,0),\qquad 0\le u\le1.
+\]
+Keep every gate event fixed, and join each pair to its own center. The two paid lengths, including their respective tensions, are
+\begin{align}
+ A(u)&=2r\sqrt{b^2+(1-u)^2a^2},\notag\\
+ B(u)&=2\lambda r\sqrt{c^2+(1-u)^2a^2/\lambda^2}.\label{eq:separation}
+\end{align}
+Each strictly decreases for $0<u<1$. At $u=1$ the paths are straight between their own paired gates (as the common time of each pair's midpoint is zero). They are stationary as single straight chords, but they are not an equal-tension branching web. To verify the causal property of the deformation, parameterize each half from its center by $\xi,\eta\in[0,1]$. Its horizontal coordinate is $ar[u+(1-u)\xi]$ or $-ar[u+(1-u)\eta]/\lambda$. Its vertical and time coordinates depend only on $\xi$ or $\eta$, not $u$. Within a bank the $(y,t)$ squared interval is respectively $b^2r^2(\sigma\xi-\sigma'\xi')^2$ or $c^2r^2(\sigma\eta-\sigma'\eta')^2$ for signs $\sigma,\sigma'$. This is positive for distinct points on its two arms, or distinct parameters on one arm. Across the banks the nonnegative horizontal separation increases with $u$, while the other coordinates stay fixed; the original strict separation from \eqref{eq:cone} is preserved, and the previously common centers become strictly separated for $u>0$. These paths are simple and disjoint after opening and have a common Lipschitz spacelike carrier on the finite fan (strict secant bounds persist by compactness and the local ray geometry). Nothing here constructs a prescribed outer-rim continuation.
+
+At $u=0$, $(A+B)'=-2ra^2(1+1/\lambda)$. Adding a required connector of tension $2a$ between the separated centers would charge $2a\cdot ur a(1+1/\lambda)$, canceling this derivative exactly. This is the paid versus uncharged distinction in \eqref{eq:neck}, not a contradiction between the two calculations. The later fixed-clock two-grade pull-through (G72) uses more general allowed initial common clocks. Here we use only its zero-clock specialization already in the written record. Neither a forced change of material pairings nor an extra charged wall can be deleted by this local argument.
+
+\section{Six ordered marks in the vacuum disk}\label{sec:vac}
+\subsection{Definitions and elementary costs}
+Use unit AdS radius and the universal-cover global vacuum with no quotient, brane or extra end. A Poincar\'e boundary chart contains six distinct marks with $u_i=x_i+t_i$ and $v_i=x_i-t_i$ increasing in the same order, $i=1,\ldots,6$. Assume they are part of a smooth strictly spacelike full boundary Cauchy circle with the prescribed cyclic labels. The local metric is $z^{-2}(\dd z^2+\dd u\,\dd v)$, $z>0$. We define $s_{ij}=(u_i-u_j)(v_i-v_j)>0$ for distinct marks. Every ideal end is subtracted once in the same defining function; all formulas below are finite parts. In the Poincar\'e chart the subtraction is $\log(1/\epsilon_i)$ at mark $i$; a common coordinate wall has all $\epsilon_i=\epsilon$. Finite-part signs alone have no entropy significance. An endpoint conformal rescaling shifts every candidate by the same decoration at each end it uses.
+
+Represent a bulk event by the determinant-one matrix
+\[
+ Q(z,u,v)=z^{-1}\begin{pmatrix}z^2+uv&u\\v&1\end{pmatrix},
+ \qquad P_i=\binom{u_i}{1}(v_i,1).
+\]
+Write $\mathcal B$ for the polarization of determinant, so $\mathcal B(Q,Q)=1$ and the tangent metric is $-\mathcal B$. Then $2\mathcal B(P_i,P_j)=s_{ij}$. A proper unit geodesic with initial point $Q$ and outgoing tangent $U$ is $Q\cosh l+U\sinh l$. The normalized terminal ray determines $U=P_i/\mathcal B(Q,P_i)-Q$ when $\mathcal B(Q,P_i)>0$. Its finite part is $\log(2\mathcal B(Q,P_i))$, by matching its $e^l$ coefficient to the radial cutoff. Ordinary boundary chords have length $L_{ij}=\log s_{ij}$. A point on chord $jk$ is $(e^hP_j+e^{-h}P_k)/\sqrt{s_{jk}}$; optimizing its pairing with $P_i$ gives the orthogonal foot at $e^{2h}=s_{ik}/s_{ij}$. The corresponding relative arm has length
+\begin{equation}\label{eq:normal}
+ B(i;jk)=\log\frac{2\sqrt{s_{ij}s_{ik}}}{\sqrt{s_{jk}}}.
+\end{equation}
+The letter $B$ in $B(i;jk)$ denotes this cost, not the boundary party. For disjoint ordered spines $ij,kl$, their ordinary common perpendicular has length
+\begin{equation}\label{eq:bridge}
+ d(ij,kl)=\arcosh\frac{\sqrt{s_{ik}s_{jl}}+\sqrt{s_{il}s_{jk}}}{\sqrt{s_{ij}s_{kl}}}.
+\end{equation}
+Indeed pair their exponential parameterizations, giving four positive terms proportional to $e^{h\pm k}$ and $e^{-h\pm k}$. Minimization sets opposite terms equal. The resulting pairing is the displayed expression, with both endpoint derivatives zero; its spacelike branch has the indicated orthogonality. In this ordered disk setting the geometric use of a relative segment still requires that it lies in the selected wedge and has the right component and trace. In static examples below those properties are directly checked.
+
+At a trivalent unit junction $\sum_i U_i=0$ gives $g(U_i,U_j)=-1/2$. Consequently if $P_i=e^{a_i}(Q+U_i)/2$ for the three ideal rays, then $s_{ij}=3e^{a_i+a_j}/4$. The tripod cost is
+\begin{equation}\label{eq:tripod}
+ Y_{ijk}=\tfrac12\log(s_{ij}s_{ik}s_{jk})+c_Y,\qquad
+ c_Y=3\log(2/\sqrt3),\qquad c_*=\log(27/16).
+\end{equation}
+The three ordered chiral endpoints in either projective circle can be independently mapped to the same static triple; transporting the equilateral balanced tripod gives this solution. The relative decoration is recovered in \eqref{eq:tripod} without a static-cutoff assumption. In particular $L_{ij}+B(k;ij)=Y_{ijk}+c_*/2$. A double-Y with pairs $ij|kl$ and positive common-perpendicular length $d>\log3$ is obtained by moving each of its hubs inward along that perpendicular by $h_0=\artanh(1/2)=\tfrac12\log3$. Each external pair's unit outward sum has magnitude $2\tanh h_0=1$ opposite the internal edge. The two pairs' total external increments are $4\log\cosh h_0$, and the remaining edge costs $d-2h_0$. Its finite part is therefore
+\begin{equation}\label{eq:doubleY}
+ H_{ij|kl}=L_{ij}+L_{kl}+d(ij,kl)-c_*.
+\end{equation}
+These local formulas use the proper positive internal branch. When a stationary tree has the coherent planar leaf order and positive internal lengths, its global interpretation can use the previously established full-rim separation lemmas of \cite[Sec.~4]{projectvac}. This input is specified in Sec.~\ref{sec:admissible}; we do not infer a global section merely from the formula \eqref{eq:bridge} or from local balance.
+
+\subsection{Topology before optimization}
+Label consecutive open arcs from $12$ as $A,B,C,A,C,B$. In the regular disk class with one incident edge per marked end, no cycles or interior isolated chambers, all free vertices trivalent and all walls separating different labels, the possible reduced forest types are
+\begin{equation}\label{eq:types}
+ \begin{gathered}
+ D_0=(12)(36)(45),\quad \mathcal T=Y_{234}+Y_{561},\\
+ U=L_{12}+H_{34|56},\quad V=L_{45}+H_{23|16},\\
+ K_\alpha=((34),5,2,(61)),\qquad K_\beta=((23),1,4,(56)).
+ \end{gathered}
+\end{equation}
+The last notation lists the leaf sets incident to four vertices on a path. These are combinatorial possibilities, not an assertion that every type has a positive-length physical stationary realization for every marking. One way to check the list is to assign the three labels distinct elements of $\mathbb Z_2^2$. At each marked leaf their nonzero difference is one of $p,q,r=p+q$. In cyclic order the jumps are $p,p,q,r,r,q$, with $p=A+B,q=B+C$. Every tree has total jump zero. Every internal edge has nonzero jump equal to the sum of either side's leaves; otherwise its two adjacent labels would agree. In a plane tree the split across an edge separates consecutive blocks. A forest of three pairs must therefore use precisely the three equal-jump pairs. In a two-tripod split each noninterleaved triple must have all three jumps, leaving $234$ and $561$. For a pair plus quartet, the pair must have equal jumps; pair $36$ separates the other four into two disconnected intervals and cannot have a connected complementary quartet. Pair $12$ or $45$ gives the displayed unique quartet with nonzero middle jump. A full six-leaf trivalent tree has four vertices. A central vertex with three cherries (pairs of adjacent leaves) is impossible, since each of the two cyclic adjacent perfect matchings contains $12$ or $45$, a zero-jump pair. A path has two disjoint cherries from $23,34,56,61$. Requiring the middle split to be a consecutive triple with nonzero sum leaves the two displayed paths: $23$ can pair with $56$ with leaf $1$ on its side; pairing with $61$ forces a zero-jump triple $234$. The possibility $34,56$ similarly forces a zero-jump triple, and $34,61$ gives the reflected path. The two other pairs overlap. This enumeration excludes irregular higher valences, edge collapse as a new type, boundary branching and additional topology; those require separate arguments. For the comparisons below we need only explicit admissible competitors, not a complete classification of all possible extrema.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.96,font=\small,line cap=round]
+\foreach \shift/\typ in {0/0,6/1}{
+\begin{scope}[xshift=\shift cm]
+\draw[gray!55] (0,0) circle(1.65);
+\foreach \i in {1,2,3,4,5,6}{\coordinate (m\i) at ({150-60*(\i-1)}:1.65);\fill (m\i) circle(1.6pt);\node at ({150-60*(\i-1)}:1.93){\i};}
+\foreach \i/\lab in {1/A,2/B,3/C,4/A,5/C,6/B}{\node[gray!85] at ({120-60*(\i-1)}:1.43){\lab};}
+\ifnum\typ=0
+\coordinate (a) at (0.65,.64);\coordinate (b) at (-.65,-.64);
+\draw[very thick,teal!65!black] (m2)--(a)--(m3) (m4)--(a) (m5)--(b)--(m6) (m1)--(b);
+\fill (a) circle(2pt) (b) circle(2pt);
+\node at (0,-2.2){$\mathcal T=Y_{234}+Y_{561}$};
+\else
+\coordinate (v0) at (.8,.53);\coordinate (v1) at (.05,.26);\coordinate (v2) at (-.08,-.26);\coordinate (v3) at (-.8,-.53);
+\draw[very thick,blue!65!black] (m2)--(v0)--(m3) (v0)--(v1)--(v2)--(v3) (m1)--(v1) (m4)--(v2) (m5)--(v3)--(m6);
+\foreach \p in {v0,v1,v2,v3}{\fill (\p) circle(2pt);}
+\node at (0,-2.2){$K_\beta=((23),1,4,(56))$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\caption{Abstract disk topology, not the coordinates of an extremal saddle. The boundary labels are written on their open intervals. The same six leaves can support two tripods or a connected four-junction tree. Every candidate must preserve the cyclic traces.}\label{fig:topologies}
+\end{figure}
+
+\section{Chiral reconstruction of a caterpillar and branch competition}\label{sec:chiral}
+\subsection{The selected \texorpdfstring{$A$}{A} row and its five formal cuts}
+For the word above the two noncrossing ordinary HRT pairings for distinguished $A$ are $12+45$ and $15+24$. Write $A0$ for the former, and $R$ for its budget with the three-component divider
+\begin{equation}\label{eq:raw}
+ R=L_{12}+L_{45}+B(3;12)+d(12,45)+B(6;45).
+\end{equation}
+The complementary parent has two free spines and fixed ports $3,6$. Both spines require even incidence of divider feet: their two neighboring complement arcs have matching labels. Reduced relative cuts have no closed contractible component and no returning arc to one spine (such an arc can be removed by recoloring; in vacuum there is also no nontrivial perpendicular geodesic from a spine to itself). There is at most one common perpendicular between distinct ordered spines, by \eqref{eq:bridge}. Each fixed port has one incident arm. Therefore the possible nonbranching reduced port types are
+\begin{center}
+\small
+\begin{tabularx}{.92\linewidth}{@{}lX@{}}
+\toprule
+Divider & Length, not including the common $L_{12}+L_{45}$\\
+\midrule
+Direct & $L_{36}$\\
+Both to $12$ & $B(3;12)+B(6;12)$\\
+Both to $45$ & $B(3;45)+B(6;45)$\\
+Chain $\beta$ & $B(3;12)+d(12,45)+B(6;45)$\\
+Chain $\alpha$ & $B(3;45)+d(12,45)+B(6;12)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Any type still must pass joint acausality, foot order, wedge side and trace tests. A comparison against a superset of formal competitors can certify that an admissible row is no longer than all reduced physical competitors; it cannot certify that the other formal competitors are themselves physical. At ties the selected row has its own wedge. Section~\ref{sec:e14} explains why the five-row argument cannot be reused for an odd-incidence wedge.
+
+\subsection{Frame construction and the exact action}
+For one ordered real chiral list $x_1<\cdots<x_6$ write $d_{ij}=x_j-x_i$ ($i<j$), and define
+\begin{align}
+ a&=\frac{d_{23}d_{14}}{d_{13}d_{24}},& b&=\frac{d_{14}d_{56}}{d_{15}d_{46}},&
+ c&=\frac{d_{12}d_{45}}{d_{24}d_{15}},\\[-2pt]
+ P&=d_{23}d_{13}d_{24}d_{15}d_{46}d_{56}.\label{eq:inv}
+\end{align}
+These $a,b,c$ are cross-ratios, unrelated to the flat-model parameters; $0<a,b<1,c>0$. Subscripts $L,R$ below indicate the $u,v$ lists, respectively, not the bank labels. For the path $K_\beta$, take moduli $(X,Y,Z)>0$, write
+\[
+ A(w)=\operatorname{diag}(w^{-1/2},w^{1/2}),\qquad
+ O(\vartheta)=\begin{pmatrix}\cos(\vartheta/2)&\sin(\vartheta/2)\\-\sin(\vartheta/2)&\cos(\vartheta/2)\end{pmatrix},
+\]
+and construct four frames
+\begin{equation}\label{eq:frames}
+ F_0=I,\quad F_1=A(X),\quad F_2=F_1 O(\pi/3)A(Y),\quad F_3=F_2 O(-\pi/3)A(Z).
+\end{equation}
+The leaf data $(j_i,q_i)$ for marks $1,\ldots,6$ are
+\[
+ (1,\sqrt3),\quad (0,1/\sqrt3),\quad (0,-1/\sqrt3),\quad
+ (2,-\sqrt3),\quad (3,-\sqrt3),\quad (3,\sqrt3).
+\]
+With $F_{j_i}(q_i,1)^t=(n_i,d_i)^t$, the reflected boundary coordinate is $-n_i/d_i$. For two chiral lists in this frame use $J_2=\operatorname{diag}(-1,1)$, $G_j=J_2F_jJ_2$, and bulk points
+\begin{equation}\label{eq:paired}
+ Q_j=G_j^L(G_j^R)^t.
+\end{equation}
+For the finite affine controls assume $d_i^Ld_i^R>0$ and $Q_{j,22}>0$ in the chosen chart, with both coordinate lists increasing. The coordinates of $Q_j$ are $(u,v,z)=(Q_{12},Q_{21},1)/Q_{22}$. More generally one must retain coherent representatives of the ideal rays on both projective circles, not flip a single denominator sign upon crossing a pole.
+
+A simultaneous frame step of the form $O(\vartheta)A(w_Lw_R)$ after pairing is a rotation conjugate of a diagonal displacement, because the left and right rotation angles agree (the reflection reverses their signs). The intended proper internal lengths are
+\begin{equation}\label{eq:means}
+ -\tfrac12\log(X_LX_R),\quad -\tfrac12\log(Y_LY_R),\quad -\tfrac12\log(Z_LZ_R).
+\end{equation}
+These formulas describe the prescribed forward direction only when all are positive. The norm of a reversed diagonal displacement is the absolute value, but reversing its direction changes the force equation. At each frame the forward unit tangent for a positive step is $O(\vartheta)D O(\vartheta)^t$ with $D=\operatorname{diag}(1,-1)$, the backward tangent is $-D$ in the frame at the arriving node, and a terminal ray has tangent $2ww^t/(w^tw)-I$, $w=(-q,1)^t$. Here the outgoing rotations in the reflected frames are $0,-\pi/3,\pi/3$. Substituting the leaf data shows that the two leaves at node 0 sum to $-D$, the two at node 3 sum to $D$, and each intermediate leaf plus its forward tangent sums to $D$. Thus all four local force sums vanish for the intended positive branch. This is a direct matrix verification, not an assumption that the node is a local minimum.
+
+The same formula yields the action without solving for four bulk positions numerically. The product of the six squared local spinor norms is $4096/9$. If $D_w=3+w-Y+wY$, multiplication of the two-by-two frames gives the following six absolute brackets (determinants of the two unnormalized endpoint spinors), in the order of $P$ in \eqref{eq:inv}:
+\begin{equation}\label{eq:brackets}
+ \frac2{\sqrt3},\quad\frac{3+X}{\sqrt{3X}},\quad
+ \frac{D_X}{2\sqrt{XY}},\quad\frac{\sqrt3D_Z}{2\sqrt{YZ}},\quad
+ \frac{3+Z}{\sqrt Z},\quad 2\sqrt3 .
+\end{equation}
+For example the first pair uses the two leaves of $F_0$ and has determinant $2/\sqrt3$ in absolute value. The others follow by canceling common determinant-one factors in \eqref{eq:frames} and inserting $A(w)$ and $O(\pm\pi/3)$; the product is $(3+X)(3+Z)D_XD_Z/(XYZ)$. Each marked index occurs twice in $P$, so dividing this product by $\prod_i d_i^2$ gives $P$ on a finite affine static chart. Invariance of the determinant pairing in \eqref{eq:paired} gives
+\[
+ 2\mathcal B(Q_{j_i},P_i)=\frac{w_i^tw_i}{d_i^Ld_i^R},
+ \qquad w_i=(-q_i,1)^t,
+\]
+which gives both the finite ray offset and its chiral half-sum. For the ordered finite branch the frame relations with the cross-ratios are
+\begin{equation}\label{eq:abc}
+ a=\frac{4X(3+Y)}{(3+X)D_X},\qquad b=\frac{4Z(3+Y)}{(3+Z)D_Z},\qquad
+ c=\frac{4Y(3-X)(3-Z)}{3D_XD_Z}.
+\end{equation}
+These follow from the same determinant differences: $d_{ij}$ is the absolute bracket divided by $|d_id_j|$ in the common ordered affine list; insert into \eqref{eq:inv}. The relations also make sense as signed scalar data outside the positive-static-length domain, as discussed below.
+
+Adding the signed internal sum $-\log(XYZ)$ to the six offsets in the static list gives the chiral action
+\begin{equation}\label{eq:K}
+ K_\sigma=\log\frac{4096P}{9(3+X)(3+Z)D_XD_Z},\qquad \sigma=L,R.
+\end{equation}
+For actual paired frames with positive means, correct ray representatives and coherent branch, $K=(K_L+K_R)/2$ by the preceding calculation. For the formal signed parameters use \eqref{eq:K} as an algebraic expression only. Similarly for the chain and two-tripod costs,
+\begin{align}
+ k&=\sqrt{1+c}, & R_\sigma&=\log[4P(1+k)^2],\label{eq:R}\\
+ \mathcal T_\sigma&=\log\left[P\frac{(1-a)(1-b)}{c}\right]+2c_Y.\label{eq:T}
+\end{align}
+For \eqref{eq:R}, the bridge in \eqref{eq:bridge} contributes $\sum_\sigma\log[(1+k_\sigma)/\sqrt{c_\sigma}]$. To verify the splitting of the bridge, let the chiral ratios for the quartet $12|45$ be $r_\sigma=1/\sqrt{c_\sigma}$ and $q_\sigma=\sqrt{(1+c_\sigma)/c_\sigma}$. Then its hyperbolic cosine is $q_Lq_R+r_Lr_R$ and explicitly,
+\[
+ \cosh d=\frac{k_L k_R+1}{\sqrt{c_L c_R}}
+        =\cosh\left(\sum_\sigma\log\frac{1+k_\sigma}{\sqrt{c_\sigma}}\right).
+\]
+The last equality follows by using $(k_\sigma-1)(k_\sigma+1)=c_\sigma$. Adding the ordinary and normal costs and collecting factors gives \eqref{eq:R}. For \eqref{eq:T}, \eqref{eq:tripod} gives the product $d_{23}d_{24}d_{34}d_{56}d_{15}d_{16}$ and the constant $2c_Y$ in a static list; substitution of \eqref{eq:inv} gives the stated expression. The physical mixed costs are the averages of the respective chiral costs, in one endpoint scheme. These facts depend on the displayed topology and on the use of the appropriate relative phase, not on an equality between all chiral saddle selections.
+
+\subsection{Scalar maximization and the signed branch}\label{sec:scalar}
+The comb-coordinate calculation is related to the Casimir and geodesic-network methods in \cite[Sec.~5.1.2]{kraus} and the integral representations in \cite{rosenhaus}. We use an explicit real scalar function, not a presumed equivalence of a general conformal block and a physical separating saddle. Put
+\[
+ \varphi(s,t,r)=\log\frac{s(1-s)t(1-t)r(1-r)}{(1-as)(1-bt)+cr},\qquad 0<s,t,r<1.
+\]
+The critical point is unique in this box. Indeed for $A_0=(1-as)(1-bt)>0$, differentiation in $r$ gives $A_0(1-2r)=cr^2$, and the maximizing value is $r=1/(1+\sqrt{1+c/A_0})$. The profiled function is
+\[
+ \log[s(1-s)t(1-t)]-2\log(\sqrt{A_0}+\sqrt{A_0+c}).
+\]
+In coordinates $p=\log(1-as)$ and $q=\log(1-bt)$ the first summand is, up to constants, $\log(1-e^p)+\log(e^p-1+a)$ plus the corresponding terms in $q$. Each is strictly concave on its interval. The coupling is $-\log c-2\arsinh(e^{(p+q)/2}/\sqrt c)$, concave because the second derivative of $\arsinh(e^w/\sqrt c)$ is positive. The profiled potential tends to $-\infty$ at the boundary of its rectangle, so there is one interior maximum. The other stationarity equations are
+\[
+ \frac{2s-1}{s(1-s)}=\frac{ar}{(1-as)(1-r)},\qquad
+ \frac{2t-1}{t(1-t)}=\frac{br}{(1-bt)(1-r)}.
+\]
+Put $X=3(2s-1)$, $Z=3(2t-1)$ and $Y=3(1-2r)$. These equations give \eqref{eq:abc}, $0<X,Y,Z<3$, and
+\begin{equation}\label{eq:signdomain}
+ Y<\min(U_*(X),U_*(Z)),\qquad U_*(w)=\frac{3-w}{1+w}.
+\end{equation}
+For detail, $s=(3+X)/6$, $r=(3-Y)/6$; solving the first equation for $a$ gives its expression in \eqref{eq:abc}, and
+\[
+ 1-a=\frac{(3-X)[3-X-Y(1+X)]}{(3+X)D_X}.
+\]
+The $b$ identity is identical with $Z$ replacing $X$. Since $a,b<1$, these yield \eqref{eq:signdomain}. The $r$ equation then gives $c$ as in \eqref{eq:abc}. Substitution into the original potential gives $\exp(\max\varphi)=(3+X)(3+Z)D_XD_Z/5184$. In particular the action \eqref{eq:K} is exactly
+\[
+ \log P-6\log 2-\max\varphi+4c_Y.
+\]
+The trial $s=t=1/2$, $r=1/(1+k)$ has denominator no larger than $1+cr$, so $\max\varphi\ge -4\log2-2\log(1+k)$. Hence
+\begin{equation}\label{eq:scalarbound}
+ R_\sigma-K_\sigma\ge 2c_*.
+\end{equation}
+This is a signed scalar bound throughout $0<a,b<1,c>0$. It is a bound on a physical tree only after positivity and admissibility checks. In particular the critical variables need not be less than one; negative signed internal lengths are not realized by taking their absolute values in a stationary force solution.
+
+\subsection{Phase inequalities, and a test that they are insufficient alone}
+For the $A0$ HRT pair, its competition with $15+24$ gives $c_Lc_R\le1$, by ordinary chord length comparison. In the chain-$\beta$ phase the same-spine comparisons give the necessary tests
+\begin{equation}\label{eq:phase}
+ H_a^LH_a^R\ge1,\quad H_b^LH_b^R\ge1,\quad
+ H_a=\frac{(1-a)(1+c-a)}{a(1+k)^2},\quad H_b=\frac{(1-b)(1+c-b)}{b(1+k)^2}.
+\end{equation}
+These are necessary comparisons when the two same-spine cuts are physically allowed. We retain that explicit availability hypothesis when using the phase inequalities below. A formal negative-cost row should not be assumed physical. In the ordered vacuum parent of $A0$ the same-spine normal intervals are noncrossing. For example in each projective list take $(x_1,\ldots,x_6)=(0,1,x,L,\infty,y)$ with $L=(1+c)/c$, $x=(1+c)/(1+c-a)$ and $y=-L(1-b)/b$. Here $1<x<L$, $y<0$. The normal from $x$ to $01$ completes to $(x/(2x-1),x)$, and the normal from $y$ to $01$ completes to $(y,y/(2y-1))$, disjoint endpoint pairs in the same cyclic order in both chiralities. On the spine $L\infty$, the complete normal pairs are $(x,2L-x)$ and $(y,2L-y)$, nested in both lists. The relevant half segments end perpendicularly in their bank and have the required ordering on that bank. This order test identifies the candidate relative components; it is not by itself a proof of compatibility with every point of an independently prescribed full rim. The exact static realizations have this order, and the moving-branch calculations use the physical comparison hypotheses just stated. Formula \eqref{eq:normal} and the bridge expression then give the same-spine-$12$ minus chain length as $\frac12\log(H_b^LH_b^R)$, and the analogous difference for $45$ uses $H_a$. The inequalities are product constraints, not separate static phase constraints in each chirality.
+
+The following exact input invalidates the inference of positive middle length from these scalar tests alone:
+\begin{equation}\label{eq:negativecore}
+ (X,Y,Z)_L=(149/100,3/5,149/100),\qquad
+ (X,Y,Z)_R=(10^{-6},17/10,10^{-6}).
+\end{equation}
+Both triples satisfy \eqref{eq:signdomain}. Substitution in \eqref{eq:abc} and \eqref{eq:phase} gives $c_Lc_R\simeq0.9620616631<1$ and both $H$-products $\simeq2.7862677123>1$. Yet $Y_LY_R=51/50$, so the signed middle step is $-\log(51/50)/2<0$. The strict signs can be checked without rounding: the exact product is
+\[
+ c_Lc_R=\frac{87213766857459690425}{90652990557403039974}<1.
+\] Here $a=b$ in each chirality. Bounding $k_L<26/25$ and $k_R<181/50$ by squaring and substituting these upper bounds into the denominators in \eqref{eq:phase} gives $H_a^LH_a^R=H_b^LH_b^R>27/10$. The displayed decimals are rounded. On this scalar input \eqref{eq:R}--\eqref{eq:T} give $R-\mathcal T\simeq9.5359965588>0$. This is a warning about a logical implication from phase comparisons, not a claim of a negative physical length or a violating entropy saddle.
+
+\subsection{The geometry test and the alternative forest}\label{sec:admissible}
+Here is the precise boundary between the branchwise formula and a physical comparison. The earlier explicit sufficient mixed-frame test (recorded as E10 and completed in E13) is
+\begin{equation}\label{eq:separator}
+ X_LX_R<1,\quad Z_LZ_R<1,\quad
+ Y_LY_R<\min\{1,U_*(X_L),U_*(X_R),U_*(Z_L),U_*(Z_R)
+                         \}.
+\end{equation}
+It is used with \eqref{eq:signdomain}, coherently oriented projective rays and the prescribed strictly spacelike full rim. The bounds on the three products give positive internal lengths. The additional separator bounds identify opposite wedge components for the two halves even when a single chiral affine coordinate crosses its pole. To explain their origin, normalize at the middle step, so the two central junctions are $I,A(Y_LY_R)$ and the middle geodesic has radial endpoints $1,(Y_LY_R)^{-1/2}$. In the associated projective frames (suppress a common reflection), the six slopes in each chirality are
+\[
+ \frac1{\sqrt3},\quad\frac{\sqrt3(X-1)}{X+3},\quad
+ -\frac{\sqrt3(1+X)}{3-X},\quad -\frac{\sqrt3}{Y},\quad
+ \frac{3+Z}{\sqrt3(1-Z)Y},\quad\frac{U_*(Z)}{\sqrt3Y}.
+\]
+A separator interval with endpoints $(-\alpha_\sigma,\beta_\sigma)$ can be chosen in the two gaps between the left and right sets if
+\[
+ \sqrt3/U_*(X_\sigma)<\alpha_\sigma<\sqrt3/Y_\sigma,
+ \qquad 1/\sqrt3<\beta_\sigma<U_*(Z_\sigma)/(\sqrt3Y_\sigma).
+\]
+Writing $P_m=Y_LY_R$, the product range for $\alpha_L\beta_R$ is $(1/U_*(X_L),U_*(Z_R)/P_m)$; similarly for $\beta_L\alpha_R$. Condition \eqref{eq:separator} guarantees both products can independently be chosen strictly between 1 and $1/P_m$. They put the central nodes on opposite sides of the separator. In paired projective bases the diagonal entries are positive and the crossed pairings have a strict common sign on each half, with opposite signs on the other. The signs are determined by coherent cyclic order, not by the sign of an individual affine denominator. For each outer vertex the balance equation is a positive sum of the neighboring point and its two ideal rays, obtained from the tangent formula preceding \eqref{eq:normal}; the positive-sine interpolation on the edges transmits the halfspace inequalities. Thus opposite halves obey $2\mathcal B(Q,Q')>2\sqrt{Q_{11}Q_{22}Q'_{11}Q'_{22}}\ge2$. Completion of either half by the virtual central ray is a double-Y. Its opposite-arm pairing has the form
+\[
+ C\cosh s\cosh t+\tfrac12 S\sinh(s+t)+j\sinh s\sinh t,
+ \qquad C=\cosh l,\quad S=\sinh l,
+\]
+where $l>0$ is the internal proper length and $j$ is the pairing of transported ray tangents. For $j\ge0$ it is at least $C$. For $j<0$ rewrite it as $A\cosh(s+t)+\tfrac12 S\sinh(s+t)+D_1\cosh(s-t)$ with $A=(C+j)/2$, $D_1=(C-j)/2>0$. The virtual ray is the positive central-axis continuation to infinity on the left half, or to zero on the right half; the displayed projective slopes exclude coincidence with the respective ordinary ends. With coherent signs its pairing with each end of that half is positive. Hence the corresponding opposite-ray leading coefficient is positive, so $A+S/2>0$, making the first two terms nondecreasing on the nonnegative half-line. This is the opposite-arm test within a half. An arm against the internal edge gives $\cosh s\cosh t+\frac12\sinh s\sinh t$. These are explicit edge-pair checks, not tests at the vertices only.
+
+For the full-rim conclusion we use the already published vacuum separation result \cite[Sec.~4, Lemmas ``Ordering along a tree'', ``Separation in the determinant model'', and ``Full rim and spatial homology'']{projectvac}, in the following precise form. Given a finite colorable plane tree of proper unit spacelike edges with positive internal lengths, true Kirchhoff balance and coherent ideal rays on a smooth strictly spacelike boundary circle, that tree is globally acausal on the proper universal-cover lift and extends to a carrying graph spanning the entire circle. The statement also applies to noninterleaved forest components. Its mechanism is positivity of the scalar $-\partial_s^2+1$ Green kernel on the abstract tree (so every point is a positive combination of the assigned ideal rays), monotone kernel ratios along a path in the cyclic leaf order, and separation by the polarized determinant. The time lift must be in the same temporal strip as the prescribed boundary. This is stronger than a small force residual or $\mathcal B>1$ computed modulo an unspecified time winding. At exact positive frame data the force check in \eqref{eq:paired} and the plane topology in \eqref{eq:types} meet these hypotheses. At numerically obtained nodes these checks are diagnostics, not exact proofs of the existence of an exact root. The two-tripod forest $\mathcal T$ uses two noninterleaving triples, equivalently the disjoint interval wedges $24$ and $51$, with exterior color $A$; it is a physical competitor with exactly the same six subtractions. These applications of the earlier vacuum result do not furnish a new proof of that result here.
+
+A useful branch-selection calculation from the original record explains why the alternative forest matters. Define
+\[
+ \tau_\sigma=e^{R_\sigma-\mathcal T_\sigma}=
+       \frac{27}{16}\frac{c(1+k)^2}{(1-a)(1-b)}.
+\]
+If $\tau_L\tau_R\ge1$, then $\mathcal T\le R$, independent of the sign of the middle step. If it is smaller, the explicit positive-step and separator tests can be obtained from the phase constraints. Indeed $H_a<(1-a)/a$ and \eqref{eq:phase} imply $a_L+a_R<1$, and likewise for $b$. Formula \eqref{eq:abc} gives $a>12X/(3+X)^2$, hence
+\[
+ X<3 f(a),\qquad f(a)=\frac{1-\sqrt{1-a}}{1+\sqrt{1-a}}.
+\]
+Since $f$ is increasing and $f(a)f(1-a)\le(3-2\sqrt2)^2$ (write the product as $[(s-1)/(s+1)]^2$ for $s=\sqrt a+\sqrt{1-a}\le\sqrt2$), $X_LX_R<9(3-2\sqrt2)^2<1$, and similarly for $Z$. Furthermore, the identities after \eqref{eq:signdomain} yield
+\[
+ Q_w=\frac{3+w}{3-w-Y(1+w)}=\frac{3+U_*(w)}{2(U_*(w)-Y)}>1,
+ \qquad \tau=\frac94Y Q_XQ_Z(1+k)^2>9Y Q_XQ_Z.
+\]
+Thus even the relaxed condition $\tau_L\tau_R<4$ gives $P_m<4/81$. If $P_m\ge U_*(w)$ for any outer modulus on either side, its $Q_w>3/(2P_m)$ would imply $\tau_L\tau_R>243/2$, a contradiction. This proves \eqref{eq:separator} under these scalar hypotheses. The earlier sufficient test and the scalar action bound can therefore be used together for branch comparison, or the public vacuum theorem can be used directly without enumerating these branches. The specific formulas remain useful for validating an implementation and for comparing known competitors; they do not identify the global minimizing topology.
+
+\subsection{Numerical controls and an independent boundary evaluation}
+The original computation uses $p_j=(t_j,x_j,\log z_j)$ at each bulk vertex, with objective the sum of the ideal ray finite parts and internal lengths. For a boundary leaf $i$ attached to $j$, its term and gradient (in these coordinates) are
+\[
+ \log(A/z_j),\quad \bigl(-2(t_j-t_i)/A,\;2(x_j-x_i)/A,\;2z_j^2/A-1\bigr),
+ \quad A=z_j^2+(x_j-x_i)^2-(t_j-t_i)^2.
+\]
+For an internal edge $jk$ the term is $\arcosh M$, where
+\[
+ M=\frac{z_j^2+z_k^2+(x_j-x_k)^2-(t_j-t_k)^2}{2z_jz_k}.
+\]
+The gradient is $\partial M/\sqrt{M^2-1}$; for endpoint $j$ its numerator is
+\[
+ \left(-\frac{t_j-t_k}{z_jz_k},\frac{x_j-x_k}{z_jz_k},\frac{z_j}{z_k}-M\right).
+\] The original solver finds a root of the full gradient, not a minimum in all spacetime variables. Its scaled residual multiplies the two boundary-coordinate derivatives at each vertex by $z_j$. A central-difference Jacobian of the analytic gradient and a residual-decreasing line search are used. All three calibrating roots (tripod, static double-Y and a Lorentz-boosted double-Y) reproduce the analytic values to floating-point accuracy.
+
+The following fixtures use $x=(-5,-3,-3+h,1,3,3+h)$, $t=(0,0,\eta h,0,0,-\eta h)$, so both chiral lists are increasing for the stated $0\le\eta<1$. For the asymmetric fixture use \eqref{eq:frames} with left moduli $(0.1,0.2,0.01)$ and right $(0.01,0.4,0.1)$, for which the lists of denominator signs are $(+,+,+,+,+,-)$ on both sides. The orders and these signs can be verified in rational arithmetic: write a slope as $\sqrt3 h$, apply $A(w)$ by $h\mapsto h/w$, and apply $O(\pm\pi/3)$ by $h\mapsto(3h\pm1)/(3(1\mp h))$, retaining the sign of $1\mp h$ in the denominator. Start at the local leaf $h=q_i/\sqrt3$ and apply the frame factors right to left. The resulting reflected coordinates $-\sqrt3 h$ increase on both lists. Also the bottom rows of both reflected frames have nonnegative entries with positive second entry: for $G_2$ the first entry is positive, and for $G_3$ its sign is the sign of $1-Y$. Here both $Y<1$, so every $Q_{22}>0$. Formula \eqref{eq:paired} gives a stationary solution analytically with intended internal lengths $3.45387763949,1.26286432215,3.45387763949$. The independent boundary calculation uses \eqref{eq:inv}--\eqref{eq:abc} without Newton vertex coordinates: for each $Y$ solve the $a$ and $b$ equations by their smaller quadratic roots and bisect the $c$ equation. For example the $X$ root is
+\[
+ X=\frac{3a(3-Y)}{m+\sqrt{m^2-3a^2(1+Y)(3-Y)}},\qquad m=(2-a)(3+Y).
+\]
+The unique interior scalar maximum justifies the target branch. The recorded implementation verifies residuals of all three equations and \eqref{eq:signdomain} for the specific fixtures; it is not asserted to be an interval-certified algorithm for ill-conditioned arbitrary data.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rr rrr rr@{}}
+\toprule
+$h$&$\eta$&$K_{\ren}$&$R_{\ren}$&$\mathcal T_{\ren}$&$R-K$&$K-\mathcal T$\\
+\midrule
+ .10&0& 2.078718& 3.176788& 3.176453&1.098069&-1.097734\\
+ .03&0&-0.361232& 0.701039& 0.777617&1.062271&-1.138849\\
+ .01&0&-2.567772&-1.515988&-1.417076&1.051784&-1.150696\\
+ .01&.10&-2.577823&-1.526038&-1.427127&1.051784&-1.150696\\
+ .01&.25&-2.632312&-1.580528&-1.481615&1.051784&-1.150697\\
+ .01&.50&-2.855457&-1.803676&-1.704759&1.051781&-1.150698\\
+\multicolumn{2}{@{}l}{Paired frames}&19.812974&20.931745&19.498528&1.118772&0.314446\\
+\bottomrule
+\end{tabular}
+\caption{Six-mark finite parts in the same Poincar\'e subtraction scheme. Values are rounded floating-point replays of the original fixtures; $K=K_\beta$, $R$ is the chain budget \eqref{eq:raw}. Six regulated ideal ends contribute the same $6\log(10^8)$ to every row if one uses the original code's $\epsilon=10^{-8}$. The asymmetric paired data have $\mathcal T<K<R$; the last deformed Newton case has $K<R<\mathcal T$.}\label{tab:fixtures}
+\end{table}
+
+All six Newton inputs and the paired-frame input have positive computed internal means and pass the recorded separator test. At $(h,\eta)=(.01,.5)$, the computed internal lengths are $(5.3848240821,2.4215925581,6.0798444315)$; the scaled force residual in the original run is about $1.25\times10^{-14}$. The next formal $A0$ divider is longer by $3.6992667555$. The minimum pairing between distinct chain components is $82.0606991$ and the minimum nonincident web-edge pairing exceeds $5.42$. For the asymmetric input $R-K\simeq1.11877157666$ and the nonincident pairing exceeds $1.90$. The computed angles and pair extrema are finite numerical tests. For instance the minimum of the pairing on two geodesic segments is sought from the expression
+\[
+ \frac{A+B u+C v+Duv}{\sqrt{(1-u^2)(1-v^2)}},\qquad u=\tanh s,\quad v=\tanh t.
+\]
+The interior conditions are $u=-(B+Dv)/(A+Cv)$, $v=-(C+Du)/(A+Bu)$ when the denominators are nonzero; eliminating $u$ gives $(AC-BD)v^2+(A^2+C^2-B^2-D^2)v+(AC-BD)=0$. Edge and limiting-ray endpoints must also be tested. The code evaluates such candidates with tolerances, including degeneracy branches. This is not interval arithmetic and does not independently prove full-rim compatibility of approximate roots or resolve near-null limits.
+
+Two of the order tests can also be separated from numerical root finding. From \eqref{eq:K} and \eqref{eq:T}, the chiral exponential of $K_\sigma-\mathcal T_\sigma$ is the rational expression
+\[
+ \frac{192c}{(3+X)(3+Z)D_XD_Z(1-a)(1-b)}.
+\]
+For the asymmetric rational moduli, the two factors are respectively
+\[
+ \frac{2000000000}{2396545981},\qquad \frac{64000000000}{28477364301}.
+\]
+Their product is
+\[
+ \frac{128000000000000000000}{68247312965034424281}>1,
+\]
+so $K-\mathcal T>0$ on the positive-frame branch. The difference is approximately $0.314446100553$. The strict budget margin also follows from \eqref{eq:scalarbound}. For the final deformed input, both chiralities have $c=1/8$, and the pairs $(a,b)$ are
+\[
+ (a_L,b_L)=(9/806,3/1604),\qquad (a_R,b_R)=(3/802,9/1612).
+\] Using $k<1061/1000$ in the expression for $\tau$ gives the rational upper bounds $\tau_L<908/1000$ and $\tau_R<905/1000$, so $R<\mathcal T$ exactly as a comparison of the chain expression with the two-tripod forest. The root and phase diagnostics in Table~\ref{tab:fixtures} are retained separately. At zero time in this family, $h\downarrow0$ gives $a,b\to0$ and $c=1/8$; hence
+\[
+ R-\mathcal T\longrightarrow\log[27(17+12\sqrt2)/1024]<0,
+\]
+using $\sqrt2<3/2$. This explains why a two-tripod-only budget test fails in this connected-block regime. It does not mean the physical signal fails or that all other forest types have been numerically excluded.
+
+A further boundary check uses the Killing charges. For a leaf with derivative $p_i=\partial_{u_i}K$ its chiral triple is $(p_i,u_ip_i-1/2,u_i^2p_i-u_i)$. The offsets $-1/2,-u_i$ encode the endpoint decoration: the infinitesimal chiral dilation and special-conformal transformation change the finite part by half the logarithm of their endpoint derivative. On an actual stationary branch the three Ward sums vanish by the infinitesimal isometries, and each internal edge's charge sum has Casimir $q_0^2-q_-q_+=1/4$ for unit length tension. The internal subsets are $23,123,56$. This is the tree-charge mechanism of \cite{kraus}, here with all six ends ideal and matched regulator. Directly at a computed vertex $p_i=(v_i-v_j)/[z_j^2+(u_i-u_j)(v_i-v_j)]$. The verification evaluates the Ward and Casimir residuals for both chiralities. The current replay found maximum absolute length/gap discrepancy $7.82\times10^{-13}$ against the independent boundary evaluation and charge discrepancy $1.19\times10^{-10}$. Last digits depend on numerical precision. None of these residuals is a theorem of global saddle selection. In the paired positive-frame fixture the exact balance derivation gives the branch independently; its smaller admissible two-tripod forest demonstrates that even that exact stationary branch is not selected merely by stationarity. Conversely the deformed row shows a case in which a two-tripod-only comparison would miss the chain budget, while the computed caterpillar has a large positive margin to it.
+
+\section{The omitted odd-incidence divider}\label{sec:e14}
+\subsection{Why the enumeration changes}
+For distinguished $B$, let $B0$ be $G=23+16$ and $B1$ be $12+36$. For distinguished $C$, $C0=34+56$ and $C1=36+45$. The $A1$ row has one fixed port in each of two disconnected complementary wedges. In $B0$, the remaining fixed ports $4,5$ lie in one parent with two free spines, each having opposite neighboring complement colors, and hence \emph{odd} incidence. Relative arcs are nonbranching and each fixed port is used once. In a reduced cut there is at most one interspine bridge, and no returning arc or redundant closed loop, as above. If there is no bridge, each fixed port must go to a different spine, and the cyclic order allows only the noncrossing matching. If a bridge is present, the fixed ports can pair directly or \emph{both} go to either one of the free spines: the latter produces incidences $(3,1)$ or $(1,3)$. Parity does not exclude either. The original list omitted these last two possibilities. The $C0$ list follows by a shift of indices by three, exchanging $B,C$. For comparison, $B1,C1$ have an isolated single-party wedge and one even free spine in the remaining wedge; the two remaining fixed ports can pair or both end on that spine. This describes possible reduced relative component types. Every entry is still tested for physical embedding and the prescribed trace. In particular the corrected list does not change the five possibilities for $A0$ used in Sec.~\ref{sec:chiral}.
+
+\subsection{An exact static regression}
+Set all times zero and use
+\begin{equation}\label{eq:e14}
+ (x_1,\ldots,x_6)=(0,9/5,2,2+\delta^2,2+\delta,4),\qquad \delta=1/100.
+\end{equation}
+For every $0<\delta<1$ the ordered marking is the stated word. The $B0$ HRT pairing wins because its product of two interval gaps is $4/5$, whereas the alternative has $18/5$. At equal time both ordinary HRT candidates are the usual static geodesics; their comparison is in a single common regulator. We compare divider costs only, because the ordinary spine lengths are identical for all rows. Transform by the orientation-reversing real projective coordinate $q=(x-9/5)/(x-2)$ extended by reflection to the hyperbolic half-plane. It sends $23$ to the vertical axis and $16$ to the semicircle with endpoints $0.9,1.1$. The interspine normal is part of the circle of radius $\sqrt{0.99}$ centered at zero. The two normals from $4,5$ to the axis have radii $1+0.2/\delta^2>1+0.2/\delta>1.1$; their required portions have distinct feet and cannot intersect that bridge or the other spine. Reading the wedge boundary, the bridge separates the complementary arc $12$ from the three arcs $34,45,56$ and the two normals isolate the $45$ region from $34,56$. These are exactly the required $A,C,A,C$ traces. Thus the omitted cut is physical, not a formal match with crossed arcs. The bridge has hyperbolic cosine 10 by \eqref{eq:bridge} (or direct orthogonal-circle geometry), and exponential length $D=10+\sqrt{99}$.
+
+In the original endpoint scheme, the normal costs from $x=2+s$ to $23$ and $16$ have exponentials
+\[
+ U(s)=2s(1+5s),\qquad V(s)=2-s^2/2,
+\]
+by \eqref{eq:normal}. The direct $45$ cost has exponential $\delta^2(1-\delta)^2$. This gives all four candidate expressions in Table~\ref{tab:e14}. The second old row with ports to different spines is the noncrossing matching $4\to23,5\to16$. All listed lengths subtract one logarithm at each of ports $4,5$.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Divider type & Exponential of finite part & Value\\
+\midrule
+Both to $23$ plus bridge & $D\,U(\delta^2)U(\delta)$ & $-9.38670331151$\\
+Direct $45$ plus bridge & $D\,\delta^2(1-\delta)^2$ & $-6.23721819756$\\
+$4\to23$, $5\to16$ & $U(\delta^2)V(\delta)$ & $-7.82357113613$\\
+Both to $16$ plus bridge & $D\,V(\delta^2)V(\delta)$ & $4.37949220443$\\
+\bottomrule
+\end{tabular}
+\caption{Corrected $B0$ divider list for \eqref{eq:e14}. Even if some formal competitor is inadmissible, the first is explicitly admissible and shorter than every other formal cost. The comparison of the exponentials is exact. The decimals are finite-part evaluations, not total regulated lengths.}\label{tab:e14}
+\end{table}
+The strict comparison with the old direct row is equivalent to $4\delta(1+5\delta^2)(1+5\delta)<(1-\delta)^2$, true at $\delta=1/100$. For the old split row it is equivalent to $D U(\delta)<V(\delta)$, which follows from $D<20$ and $20U(1/100)=0.42<2-1/20000$. The remaining row is strictly larger since each $V$ exceeds the corresponding $U$ here. Thus no floating-point comparison is needed. More generally as $\delta\downarrow0$ after the endpoint subtraction, the omitted row scales as $3\log\delta+O(1)$, the first two old alternatives as $2\log\delta+O(1)$. It is an asymptotically significant missing relative phase, not a small normalization error. Reversal of the cyclic marking exchanges the two spines, and shifting indices by three supplies the corresponding $C0$ case. The correction does not purport to invalidate the physical signal inequality.
+
+\subsection{How the corrected row relates to the topology switch}
+We retain the original E14 repair to the scalar comparison, rather than apply the $A0$ table outside its domain. For the $B0$ omitted row let $R_N$ denote the \emph{full} budget including both spines. In each chiral list projectively normalize the original labels to $(0,\infty,x,y,1,b)$, $x>y>1>b>0$ (use coherent representatives, and suppress the common endpoint factors). For the relabelled comb order $(5,4,3,2,1,6)$ the parameters of \eqref{eq:inv} are $a=(x-y)/(x-1)$, $b$, $c=y-1$. In this order the appropriate caterpillar is $K_\alpha$ of \eqref{eq:types}, and the two-tripod forest is unchanged. The exponentials of the chiral costs of the new row and the old direct-plus-bridge row differ by the factor $(1-a)^2/(4a)$ (old divided by new): in this chart $e^{L_{45}}=(y-1)^2$, while the two normal factors to $23$ multiply to $4(x-y)(x-1)$. For the following scalar repair require the old direct-plus-bridge cut to be an admissible comparison in the ordered parent. Its $45$ elementary cap and the bridge have separated complete endpoints in both chiralities; at equal time this yields the required spatial separation. In the normalization $x_3=0,x_2=\infty,x_6=1,x_1=d>1$ the full normal has ends $\pm\sqrt d$ while $0<x_4<x_5<1$, so the $45$ cap is separated from the bridge in the indicated interval order. In the moving case we use the physically admissible row, not an unverified formal assignment. If the new cut is selected, the necessary test from the old direct row is
+\[
+ \frac{4a_L}{(1-a_L)^2}\frac{4a_R}{(1-a_R)^2}\le1.
+\]
+For $m=(1-a_L)(1-a_R)$, $n=a_La_R$ this gives $m\ge4\sqrt n$, $m/n\ge16$, and $a_L+a_R<1$. For the residual quartet in $U=L_{12}+H_{34|56}$ its chiral ratio is
+\[
+ u=\frac{(x-b)(1-a)}{(1-b)a}>\frac{1-a}{a}.
+\]
+Thus $\sqrt{u_Lu_R}\ge4$, ensuring its positive double-Y internal branch: in \eqref{eq:bridge} the cross term gives $\cosh d\ge1+2\sqrt{u_Lu_R}$ by Cauchy--Schwarz applied to the two chiral Ptolemy relations, so $d>\log3$. Its leaf sets do not interleave with the extra $12$ chord, and the exact plane-tree realization has the common-rim interpretation of Sec.~\ref{sec:admissible}. The chord, normal and double-Y formulas give
+\begin{align}
+ e^{R_{N,\sigma}}&=4b(x-y)(x-1)(\sqrt x+\sqrt{x-b})^2,\label{eq:RN}\\
+ e^{U_\sigma}&=(x-y)(1-b)(x-1)
+  [\sqrt{y-b}+\sqrt{(x-b)(1-a)}]^2e^{-c_*}.
+\end{align}
+For example the bridge's exponential is $(\sqrt x+\sqrt{x-b})^2/b$ in the given gauge. All factors suppressed at infinity multiply both rows by the same factor. It follows that $e^{R_{N,\sigma}-U_\sigma}\ge4e^{c_*} b/(1-b)$. If the $U$ comparison is insufficient ($U>R_N$), then $b_L+b_R<1$, by multiplying the last lower bounds and taking the half-sum of logs. Both outer mean lengths are now positive by the bound following \eqref{eq:phase}.
+
+Let $R_F$ denote the formal chain expression for this relabelled comb, with
+\[
+ e^{R_{F,\sigma}}=4b(x-y)(x-1)(1+\sqrt y)^2.
+\]
+The active $B0$ ordinary phase implies $[b_L/(x_L-b_L)][b_R/(x_R-b_R)]\le1$. Set $t_\sigma=(x_\sigma-b_\sigma)/x_\sigma$, so $t_L+t_R\ge1$. Since $1<y<x$,
+\[
+ \frac{\sqrt x+\sqrt{x-b}}{1+\sqrt y}\ge\frac{1+\sqrt{t_\sigma}}2.
+\]
+The product of the right sides is at least $(1+t_L+t_R)/4\ge1/2$. Taking the chiral average of \eqref{eq:RN} relative to $R_F$ proves $R_N\ge R_F-\log2$. If the two-tripod forest also fails to fit the new budget, then $e^{2(R_F-\mathcal T)}<4$, precisely the relaxed separator test in Sec.~\ref{sec:admissible}. Under these comparison hypotheses the signed branch has positive means and meets the explicit separator condition; its scalar comparison is $R_N-K\ge2c_*-\log2>0$ for the coherently realized branch. This is the recorded correction to the explicit six-mark comparison route. It uses the actual ordinary phase and the availability of the displayed physical competitors, not parity alone. The general previously published vacuum bound makes the phase-by-phase argument unnecessary for proving existence of some short stationary forest. The correction remains a useful test of an implementation that tries to enumerate relative phases or identify specific short topologies.
+
+\section{What the controls do and do not establish}
+There are several distinct levels of comparison. First, the Hessian and frozen-cone formulas are exact statements about fixed finite gate data in flat spacetime. They compare two spatial/temporal variational operations, or two explicitly defined routing costs. They are not global deformation theorems with a prescribed full rim. Second, the chiral formula and the paired frames compare specified vacuum topologies, not an arbitrary time-dependent matter geometry. The static E14 regression has a physical relative cut with a lower cost than the incomplete list, but no claim that a specific caterpillar is the globally least stationary web follows. Third, the selected geometric budget $R$ and an actual stationary admissible web give $W_{\mathrm{ext},\ren}\le L_{\ren}(W)$; if $L_{\ren}(W)\le R$, this is an upper bound for the proposed geometric comparison, not an evaluation of $W_{\mathrm{ext},\ren}$. Full-rim maximin is a different order of optimizations, and its equality to this least-extremal quantity is not assumed. No interchange of removal of a cutoff with an infimum over webs is proved here.
+
+For the original entropy question in a common finite-part scheme, one would need, at leading classical order, the separate dictionary assumptions
+\[
+ S^{\ren}(C)=\frac{L_{\ren}(G)}{4G_N},\quad
+ S_R^{\ren}(A:B)=\frac{2L_{\ren}(e)}{4G_N},\quad
+ S_3^{\ren}(A:B:C)=\frac{W_{\mathrm{ext},\ren}}{4G_N}.
+\]
+The complementary HRT interpretation assumes pure full-boundary data. Replica continuation, relative and multiway saddle selection, and a microscopic dual are separate physical requirements. The flat countertests lack this boundary information. All vacuum comparisons here use one ordinary disk and coherent causal lifts; no quotient, winding, black-hole or nontrivial relative homology sector is claimed covered by the explicit six-mark library. The full time-dependent matter problem is not solved by the results in this paper.
+
+\paragraph{Relation to prior methods.}
+The static signal comparison is due to \cite{signal}; the extremal soap-film assignment is proposed in \cite{soap}. The binary maximin and restricted-maximin theorems \cite{wall,restricted} and the covariant bit-thread relative construction \cite{hh} concern binary representatives, not arbitrary force-balanced weighted fans with variable gate positions. The reflected-entropy normalization is from \cite{df}. The tree Casimirs and chiral comb formalism are prior methods \cite{kraus,rosenhaus}; our finite-part and sign tests use explicit all-ideal unit-tension data rather than a general identification with a conformal block. Unequal-time tripod and winding formulas in heavy local quenches \cite{quench} are also prior geometry, with different saddle and completion requirements. The broader moving-vacuum comparison, including general full-rim embedding of positive harmonic trees, is given in the already public project paper \cite{projectvac}; the project also preserves separate results on maximin gaps, pinned-geodesic curvature, stable calibrated webs and concave threadings. The present article's purpose is to expose the exact local failures, the opposite six-mark cost orderings, the signed-core limitation and the omitted relative phase with reproducible inputs, rather than duplicate those general results. We make no exhaustive priority claim for the diagnostics.
+
+\appendix
+\section{Provenance and reproduction}\label{app:source}
+The complete original MAIN (1,440,544 bytes, through G102), separate SCHEDULED (1,292,721 bytes, through G192) and proof source (751,135 bytes, 10,194 lines) were available in this reconstruction. The branches share a prefix and then diverge; section numbers are qualified accordingly. The selected calculations are traceable to the following ranges (one-based original lines, not page numbers):
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Written source & Relevant calculations\\\midrule
+COMMON:E4--E7, 173--209 & Topology, Newton controls, Killing charges, static and paired frames\\
+COMMON:E8--E11, 223--269 & Signed action, negative middle step, separator, topology switch\\
+COMMON:E12--E14, 271--320 & Phase list and projective proof, omitted divider, corrected comparisons\\
+MAIN:G64--65, 758--760 & Paid neck, unequal gates, cone deficit\\
+SCHEDULED:G64-local, 638--684 & Axis inequality, equal pair and unequal gate Hessians\\
+SCHEDULED:G65-local, 686--742 & Frozen cone and small-boost expansion\\
+SCHEDULED:G64-amend, 1371--1436 & Common-radius null-deficit identity\\
+SCHEDULED:G65-amend, 1509--1661; G72, 1977--1997 & Two separate material paths, not a paid connector; constant-clock refinement\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The canonical record's editorial line 88 explicitly distinguishes the models of the two G65 labels. The preserved geometry package's README and GEOMETRY notes give detailed source pointers, proof limits and the earlier comparison to all five public TeX texts at commit \texttt{c0f0d23c9162a7d3d3dee26bda2e4cda05767c53} of \cite{projectvac}. The current public repository fetch and full-text HTML for the older comb and quench references were unavailable; bibliographic metadata and earlier recorded comparisons supply the attributions, while all the calculations here are written out. The comparison to the five project papers therefore uses that saved release audit rather than claiming a new live byte-level diff. The local G64 supplement was available as \texttt{G64-unequal-radii.zip}, containing its \texttt{README.md} (the recovered unequal-radii note) and \texttt{check\_pin.py}. The six-endpoint geometry package was available under the filename \texttt{Holography-checks.zip}. The two exact ZIP hashes are supplied in the accompanying supplement. No standalone historical November G64 or G65 Python program bytes were recovered; the current scripts explicitly distinguish reconstruction from original. The spindle, Fenchel-weight and mirror-rail scratch constructions remain outside the accessible exact evidence and are not invoked in any argument.
+
+The current replay used Python 3.13.5 and NumPy 2.3.5. With assertions enabled, extract the two supplemental archives, then run \texttt{python3 -B check\_pin.py} in the G64 directory and \texttt{python3 -B verify.py} in the geometry directory. The former checks the exact rational radical coefficients in \eqref{eq:unequal} and the strict signs, then independently bisects the time maximum using decimal arithmetic. The latter checks the unchanged original \texttt{caterpillar\_stationarity.py}, runs all ten original controls, compares boundary-only formulas and Ward/Casimir residuals, and includes the E14 and frozen-clock checks. In particular no new scan, new network solver or new physical example is needed. The source package also contains additional diagnostics outside this article; they are not extra claims of this paper. The previous reported historical random sweep counts are not treated as reproduced results. Tables~\ref{tab:hess}, \ref{tab:fixtures}, \ref{tab:e14} reproduce verified outputs, with the exact comparisons supported by the derivations in the text. This turn performed direct mathematical reconstruction and code replay, not an external review or a new independent agent review.
+
+\paragraph{AI use and responsibility.}
+The project was directed by a human coordinator and substantially assisted by OpenAI ChatGPT. Original work was carried out with ChatGPT Pro assistance according to the project record. ChatGPT also reconstructed the present proofs, compared sources, prepared the article and replayed the saved calculations. The exact model/backend build of earlier work is not independently established. The byline supplies the two requested contact addresses only; human authorship, acceptance of scientific responsibility, independent specialist review and publication approval are separate requirements. No external posting was made by this reconstruction.
+
+\begin{thebibliography}{99}\small
+\bibitem{signal} V.~Balasubramanian, M.~J.~Kang, C.~Cummings, C.~Murdia and S.~F.~Ross, \emph{Purely GHZ-like entanglement is forbidden in holography}, Phys. Rev. Lett. \textbf{136}, 031602 (2026), \href{https://arxiv.org/html/2509.03621v3}{arXiv:2509.03621v3}, Sec.~III, Eqs.~(11)--(12).
+\bibitem{soap} A.~Gadde, V.~Krishna and T.~Sharma, \emph{A new multi-partite entanglement measure and its holographic dual}, Phys. Rev. D \textbf{106}, 126001 (2022), \href{https://arxiv.org/abs/2206.09723v3}{arXiv:2206.09723v3}, Sec.~IV.A.
+\bibitem{wall} A.~C.~Wall, \emph{Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy}, Class. Quantum Grav. \textbf{31}, 225007 (2014), \href{https://arxiv.org/abs/1211.3494v4}{arXiv:1211.3494v4}.
+\bibitem{restricted} D.~Marolf, A.~C.~Wall and Z.~Wang, \emph{Restricted maximin surfaces and HRT in generic black hole spacetimes}, JHEP \textbf{05} (2019) 127, \href{https://arxiv.org/abs/1901.03879}{arXiv:1901.03879}.
+\bibitem{hh} M.~Headrick and V.~E.~Hubeny, \emph{Covariant bit threads}, JHEP \textbf{07} (2023) 180, \href{https://arxiv.org/abs/2208.10507}{arXiv:2208.10507}, journal Secs.~7.1, 8.1.
+\bibitem{df} S.~Dutta and T.~Faulkner, \emph{A canonical purification for the entanglement wedge cross-section}, JHEP \textbf{03} (2021) 178, \href{https://arxiv.org/abs/1905.00577}{arXiv:1905.00577}.
+\bibitem{kraus} P.~Kraus, A.~Maloney, H.~Maxfield, G.~S.~Ng and J.-q.~Wu, \emph{Witten diagrams for torus conformal blocks}, JHEP \textbf{09} (2017) 149, \href{https://arxiv.org/abs/1706.00047}{arXiv:1706.00047}, Sec.~5.1.2.
+\bibitem{rosenhaus} V.~Rosenhaus, \emph{Multipoint conformal blocks in the comb channel}, JHEP \textbf{02} (2019) 142. \href{https://arxiv.org/abs/1810.03244}{arXiv:1810.03244}.
+\bibitem{quench} K.~Fujiki and K.~Tasuki, \emph{Saddle incompatibility generates genuine multientropy in heavy local quenches}, \href{https://arxiv.org/abs/2606.12526v2}{arXiv:2606.12526v2}, Eqs.~(17), (20)--(24), Appendix C and Supplement III.A (prior comparison recorded in the original vacuum review).
+\bibitem{projectvac} \emph{A tripartite holographic signal bound for moving partitions of the vacuum $\AdS$ disk}, corrected project source, Secs.~2--6, \href{https://github.com/cosmosgeek0/Holography/blob/main/Vacuum%20tripartite%20signal.tex}{Vacuum tripartite signal.tex}. Related project manuscripts and computational supplement: \url{https://github.com/cosmosgeek0/Holography}.
+\end{thebibliography}
+\end{document}
