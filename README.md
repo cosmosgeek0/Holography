@@ -37,3 +37,7 @@ The comparisons persist near specified static and moving-boundary configurations
 The final control pairs left parameters (0.1, 0.2, 0.01) with right parameters (0.01, 0.4, 0.1). Its renormalization-independent comparison with the two separate static solutions gives an absolute length discrepancy below 3 × 10⁻¹⁴ in the recovery run. The maximum scaled force residual is about 9.53 × 10⁻¹³. The smallest reported nonincident pair cosh is 1.9091883092, and the chain comparison minus the saddle length is 1.1187715767. The last digits can vary by platform.
 
 These are floating-point checks for specified configurations. They supply reproducible controls for the stationary equations. Global minimality, admissibility for arbitrary boundary data and an entropy inequality all require separate arguments.
+
+## Geometry checks and a corrected divider
+
+[Solver tests, rational counterexamples and source guide](six-endpoint-geometry-checks.zip). At the paired-frame input a forest of two tripods costs less than the stationary tree. At the deformed input the tree fits the specified budget while that forest exceeds it. The supplement also reproduces the corrected missing divider for the B0 and C0 wedge tables and a rational finite-knot example. A pair of timelike points appears under linear interpolation in the latter example, limiting its certificate to the discrete model.
