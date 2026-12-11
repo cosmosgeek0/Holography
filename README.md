@@ -41,3 +41,7 @@ These are floating-point checks for specified configurations. They supply reprod
 ## Geometry checks and a corrected divider
 
 [Solver tests, rational counterexamples and source guide](six-endpoint-geometry-checks.zip). At the paired-frame input a forest of two tripods costs less than the stationary tree. At the deformed input the tree fits the specified budget while that forest exceeds it. The supplement also reproduces the corrected missing divider for the B0 and C0 wedge tables and a rational finite-knot example. A pair of timelike points appears under linear interpolation in the latter example, limiting its certificate to the discrete model.
+
+## When a balanced junction moves downhill
+
+[Unequal-radius counterexample](unequal-radii.md) · [Reconstructed checker](unequal_radii_check.py). Four fixed spacelike directions remain force-balanced as two endpoint distances shrink. After optimizing the junction time, the spatial second derivative in direction (1, −2) changes from 11/3 to 559/60 − 3√3 − 2√7, about −1.171. This isolates exactly where the equal-radius assumption matters in the flat local calculation.
