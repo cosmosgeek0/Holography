@@ -29,3 +29,11 @@ The paper treats three ideal transitions in a stationary disk and finite partiti
 The comparisons persist near specified static and moving-boundary configurations. Calibration gives further examples with threefold symmetry. A local construction computes how inserting a short third-color interval changes the comparison.
 
 [Read the PDF](stable-calibrated-webs.pdf) · [Editable LaTeX](stable-calibrated-webs.tex)
+
+## Six-endpoint stationary network in AdS₃
+
+[Original numerical solver and controls](caterpillar_stationarity.py). For the boundary ordering A, B, C, A, C, B, the program constructs a connected four-junction geodesic network in the Poincaré patch. It solves the Lorentzian stationarity equations and reports the junctions, bulk segment lengths, force residual, separation tests and comparisons with a specified chain of cuts. Run `python3 caterpillar_stationarity.py` with NumPy installed. It prints one JSON object per case. The tripod and other analytic controls run first.
+
+The final control pairs left parameters (0.1, 0.2, 0.01) with right parameters (0.01, 0.4, 0.1). Its renormalization-independent comparison with the two separate static solutions gives an absolute length discrepancy below 3 × 10⁻¹⁴ in the recovery run. The maximum scaled force residual is about 9.53 × 10⁻¹³. The smallest reported nonincident pair cosh is 1.9091883092, and the chain comparison minus the saddle length is 1.1187715767. The last digits can vary by platform.
+
+These are floating-point checks for specified configurations. They supply reproducible controls for the stationary equations. Global minimality, admissibility for arbitrary boundary data and an entropy inequality all require separate arguments.
